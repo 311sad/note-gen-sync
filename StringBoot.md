@@ -149,6 +149,66 @@ optional.filter(s -> s.length() > 5)
 
 ## [2.Stream](http://2.Stream) API+Lambda
 
+Lambda 表達式本質上是匿名函數的簡潔寫法，主要用來實作只有單一抽象方法的介面（Functional Interface）
+
+```
+// 傳統匿名類別（很囉嗦）
+Comparator<Integer> cmp = new Comparator<Integer>() {
+    public int compare(Integer a, Integer b) {
+        return Integer.compare(a, b);
+    }
+};
+
+// Lambda（超簡潔）
+Comparator<Integer> cmp = (a, b) -> Integer.compare(a, b);
+
+// 甚至更短（型別推斷 + 方法參考）
+Comparator<Integer> cmp = Integer::compare;
+```
+
+&nbsp;
+
+**Stream 是 Java 8 引入的一种对集合（Collection）或数组等数据源进行函数式处理的高级抽象接口。**
+
+它**不是数据结构**，也不是存储数据的容器，而是**对数据的一种“视图”或“管道”**，允许你以声明式（而不是命令式）的方式对数据进行过滤、映射、排序、分组、聚合等操作。在执行一次操作（消费）后就会消失。
+
+
+| 目的      | Stream 方法                                   | Lambda / 方法參考 範例                                                 | 說明                            |
+| ------- | ------------------------------------------- | ---------------------------------------------------------------- | ----------------------------- |
+| 過濾      | `filter()`                                  | `x -> x > 0` 或 `Objects::nonNull`                                | 保留符合條件的元素                     |
+| 轉換      | `map()`                                     | `x -> x * 2` 或 `String::toUpperCase`                             | 一對一轉換                         |
+| 攤平巢狀    | `flatMap()`                                 | `list -> list.stream()`                                          | 把多層集合變成單層                     |
+| 排序      | `sorted()`                                  | `(a,b) -> a.compareTo(b)` 或 `Comparator.naturalOrder()`          | 需實作 Comparable 或提供 Comparator |
+| 去重      | `distinct()`                                | —                                                                | 依 equals() 去重                 |
+| 取前 N 個  | `limit(n)`                                  | —                                                                | 分頁常用                          |
+| 跳過前 N 個 | `skip(n)`                                   | —                                                                | 分頁常用                          |
+| 收集結果    | `collect()`                                 | `Collectors.toList()` / `toSet()` / `joining()` / `groupingBy()` | 終端操作                          |
+| 匹配檢查    | `anyMatch()` / `allMatch()` / `noneMatch()` | `x -> x.startsWith("A")`                                         | 短路求值（找到就停）                    |
+| 找第一個    | `findFirst()`                               | —                                                                | 返回 Optional                   |
+
+
+stream+optional写法
+
+```
+List<String> roles = userOpt
+    .stream()                                  // Optional → Stream（最多1个元素）
+    .flatMap(u -> u.getRoles().stream())
+    .map(Role::getName)
+    .toList();
+```
+
+除了.stream()是将optional对象转化为stream对象其他都是stream方法
+
+&nbsp;
+
+ 
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 &nbsp;
 
 ---
