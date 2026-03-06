@@ -199,11 +199,11 @@ List<String> roles = userOpt
 
 除了.stream()是将optional对象转化为stream对象其他都是stream方法
 
-&nbsp;
-
- 
+ [stream详细笔记](https://github.com/311sad/note-gen-sync/blob/main/stream.md) 
 
 &nbsp;
+
+stream
 
 &nbsp;
 
