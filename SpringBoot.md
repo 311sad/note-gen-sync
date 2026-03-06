@@ -1,159 +1,176 @@
-# 学前准备
-
-## 一、Java基础语法
-
-## 二、面向对象编程
-
-特点：封装、继承、多态（现今可能多个抽象）
-
-封装隐藏提供接口，保证安全性
-
-继承实现代码复用与层级关系，减少代码重复使用，提高开发效率与代码可读性
-
-多态提升代码的可拓展性
-
-抽象 降低复杂性，定义规范
-
-## 三、集合框架与泛型
-
-![image.png](https://raw.githubusercontent.com/311sad/1/main/22a99ec8-2b73-419d-8256-32de5d3fd2ad.png?token=BBQZXCDTWVEI6XASN2NLKVTJVJQA4)
-
-上图为java集合的框架，他们一般是通过接口的形式来实现，这种方式有一种好处：统一使用规范。这就意味着程序员只要掌握同一的方法名称就可以使用这些集合，list顺序存储，set检索较快，map为键值对存储，其各个子类也有各自的特点。
-
-```
-java.util
-├── Collection（单值集合根接口）
-│   ├── List（有序、可重复）
-│   │   ├── ArrayList（数组实现，查询快）
-│   │   ├── LinkedList（双向链表，增删快，也实现了Deque）
-│   │   └── Vector（线程安全，基本不用）
-│   ├── Set（无序、唯一）
-│   │   ├── HashSet（基于HashMap，O(1)查找）
-│   │   ├── LinkedHashSet（有序版HashSet）
-│   │   └── TreeSet（红黑树实现，按自然顺序/自定义Comparator排序）
-│   └── Queue / Deque（队列/双端队列）
-│       ├── PriorityQueue（堆实现优先级队列）
-│       └── ArrayDeque（推荐用作栈/队列）
-└── Map（键值对集合，独立于Collection）
-    ├── HashMap（数组+链表+红黑树，JDK8+）
-    ├── LinkedHashMap（有序Map，插入/访问顺序）
-    ├── TreeMap（红黑树，按key排序）
-    ├── Hashtable（线程安全，过时）
-    └── ConcurrentHashMap（高并发首选，JDK8+分段锁→CAS+同步块）
-```
-
-**一句话记忆**：
-
-- 需要**顺序 + 重复** → List（ArrayList 99%场景首选）
-- 需要**唯一** → Set（HashSet 普通去重，TreeSet 需要排序）
-- 需要**键值对** → Map（HashMap 普通，LinkedHashMap 保持插入顺序）
-- 需要**线程安全** → ConcurrentHashMap / Collections.synchronizedXXX（ Hashtable 已过时）
-
-**必须掌握的泛型写法（集合中最常用）**
-
-
-| 写法                     | 含义                  | 使用场景                        | 注意事项 / 陷阱                         |
-| ---------------------- | ------------------- | --------------------------- | --------------------------------- |
-| List<String>           | 只能存 String          | 普通列表                        | —                                 |
-| List<?>                | 任意类型（只读安全）          | 方法参数（不知道具体类型，只读）            | 不能 add（除 null 外）                  |
-| List<? extends Number> | Number 或其子类（上界通配符）  | 只读集合（如打印、计算总和）              | 能 get 为 Number，不能 add（除 null）     |
-| List<? super Integer>  | Integer 或其父类（下界通配符） | 可写集合（如添加元素）                 | 能 add Integer 及其子类，get 出来是 Object |
-| List<T>                | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
-
-
-**PECS 原则（面试高频）**：  
-**Producer Extends** → 生产者用 ? extends T（只读，从集合取数据）  
-**Consumer Super** → 消费者用 ? super T（只写，向集合放数据）
-
-### 3. 必须熟练掌握的常用操作（能手写出来）
-
-Java
-
-```
-// List 常用操作
-List<String> list = new ArrayList<>();
-list.add("A"); list.add("B");
-list.add(1, "C");              // 指定位置插入
-list.remove("A");              // 按元素移除
-list.remove(0);                // 按索引移除
-list.set(0, "Z");              // 修改
-String first = list.get(0);
-boolean has = list.contains("B");
-int index = list.indexOf("C");
-list.sort(Comparator.naturalOrder());   // JDK8+ 排序
-
-// 遍历方式（4种都要会）
-for (String s : list) {}                  // 增强for
-Iterator<String> it = list.iterator();
-while (it.hasNext()) { it.next(); }
-list.forEach(System.out::println);        // Lambda
-for (int i = 0; i < list.size(); i++) {}
-
-// Set（去重）
-Set<String> set = new HashSet<>();
-set.add("A"); set.add("A");   // 只会存一个
-
-// Map 常用
-Map<String, Integer> map = new HashMap<>();
-map.put("age", 18);
-map.putIfAbsent("score", 100);         // JDK8+
-Integer age = map.get("age");
-Integer defaultVal = map.getOrDefault("height", 170);
-map.computeIfAbsent("key", k -> computeValue(k));  // 懒加载
-map.forEach((k, v) -> System.out.println(k + ":" + v));
-map.keySet(); map.values(); map.entrySet();
-```
-
-## 四、optional、Lambda + Stream API
-
----
-
-# springboot简介
-
-Spring Boot是一个构建在Spring框架顶部的项目。它提供了一种简便，快捷的方式来设置，配置和运行基于Web的简单应用程序。它用于创建独立的基于Spring的应用程序，因为它需要最少的Spring配置，因此可以运行。
-
-## Spring Boot的优点
-
-它创建**独立 Spring应用程序**，这些应用程序可以使用Java -jar 启动。  
-借助不同的嵌入式 HTTP服务器(例如 Tomcat，Jetty 等)，它可以轻松测试Web应用程序。我们不需要部署WAR文件。  
-它提供了有用的' starter 'POM，以简化我们的Maven配置。  
-它提供了production-ready功能，例如metrics, health checks和externalized configuration.。  
-**不需要 XML 配置。**  
-它提供了一个用于开发和测试Spring Boot应用程序的 CLI 工具。  
-它提供了许多插件。  
-它还最大限度地减少了编写多个样板代码(必须在几乎没有任何改动的情况下将其包含在许多地方)，XML配置和注释的情况。  
-它提高生产力并减少开发时间。
-
-简单来说，springboot框架提供了一个现成的应用程序编写框架，可以避免程序员进行重复的代码编写与环境配置，同时它具有完善的体系，多样的插件与测试工具。	此外，Spring Boot 还内置了内嵌的Tomcat、Jetty等Web服务器，使得开发者可以更加专注于业务逻辑的实现。
-
-## Spring Boot的限制
-
-Spring Boot可以使用应用程序中不会使用的**依赖项**。这些依赖性增加了应用程序的大小。
-
-**依赖项**指的是在项目构建过程中所引入的第三方库或框架。
-
-Spring Boot 作为后端开发框架时，功能强大且使用便捷，主要利用了以下方面：
-
-- 简化的配置和依赖管理。
-- 内嵌的 Web 服务器（如 Tomcat）。
-- 自动化的配置和启动流程。
-- 丰富的插件和 starter 依赖项。
-- 对 RESTful API、数据库、安全、日志、测试等后端开发常用功能的支持
-
-## SpringBoot的体系结构
-
-![Spring Boot Architecture](https://www.cainiaojc.com/static/upload/210423/1633000.png)
-
-**展示层:** 表示层负责处理HTTP请求，将JSON参数转换为对象，并对请求进行身份验证并将其传输到业务层。简而言之，它由**视图**即前端部分组成。
-
-**业务层:** 业务层处理所有**业务逻辑** >。它由服务类组成，并使用数据访问层提供的服务。它还执行**授权**和**验证**。
-
-**持久层:** 持久层包含所有**存储逻辑**，并将业务对象与数据库行进行相互转换。
-
-**数据库层:** 在数据库层中， **CRUD** (创建，检索，更新，删除）
-
-## **Spring Initializr**
-
-&nbsp;
-
-**Spring Initializr是Spring guan官方提供的jvm项目脚手架工具，可以一键生成规范的Spring Boot项目框架，**它提供了用于创建基于JVM的项目的可扩展API。
+IyDlrabliY3lh4blpIcKCiMjIOS4gOOAgUphdmHln7rnoYDor63ms5UKCiMj
+IOS6jOOAgemdouWQkeWvueixoee8lueoiwoK54m554K577ya5bCB6KOF44CB
+57un5om/44CB5aSa5oCB77yI546w5LuK5Y+v6IO95aSa5Liq5oq96LGh77yJ
+CgrlsIHoo4XpmpDol4/mj5DkvpvmjqXlj6PvvIzkv53or4HlronlhajmgKcK
+Cue7p+aJv+WunueOsOS7o+eggeWkjeeUqOS4juWxgue6p+WFs+ezu++8jOWH
+j+WwkeS7o+eggemHjeWkjeS9v+eUqO+8jOaPkOmrmOW8gOWPkeaViOeOh+S4
+juS7o+eggeWPr+ivu+aApwoK5aSa5oCB5o+Q5Y2H5Luj56CB55qE5Y+v5ouT
+5bGV5oCnCgrmir3osaEg6ZmN5L2O5aSN5p2C5oCn77yM5a6a5LmJ6KeE6IyD
+CgojIyDkuInjgIHpm4blkIjmoYbmnrbkuI7ms5vlnosKCiFbaW1hZ2UucG5n
+XShodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vMzExc2FkLzEv
+bWFpbi8yMmE5OWVjOC0yYjczLTQxOWQtODI1Ni0zMmRlNWQzZmQyYWQucG5n
+P3Rva2VuPUJCUVpYQ0RUV1ZFSTZYQVNOMk5MS1ZUSlZKUUE0KQoK5LiK5Zu+
+5Li6amF2YembhuWQiOeahOahhuaetu+8jOS7luS7rOS4gOiIrOaYr+mAmui/
+h+aOpeWPo+eahOW9ouW8j+adpeWunueOsO+8jOi/meenjeaWueW8j+acieS4
+gOenjeWlveWkhO+8mue7n+S4gOS9v+eUqOinhOiMg+OAgui/meWwseaEj+WR
+s+edgOeoi+W6j+WRmOWPquimgeaOjOaPoeWQjOS4gOeahOaWueazleWQjeen
+sOWwseWPr+S7peS9v+eUqOi/meS6m+mbhuWQiO+8jGxpc3Tpobrluo/lrZjl
+gqjvvIxzZXTmo4DntKLovoPlv6vvvIxtYXDkuLrplK7lgLzlr7nlrZjlgqjv
+vIzlhbblkITkuKrlrZDnsbvkuZ/mnInlkIToh6rnmoTnibnngrnjgIIKCmBg
+YApqYXZhLnV0aWwK4pSc4pSA4pSAIENvbGxlY3Rpb27vvIjljZXlgLzpm4bl
+kIjmoLnmjqXlj6PvvIkK4pSCICAg4pSc4pSA4pSAIExpc3TvvIjmnInluo/j
+gIHlj6/ph43lpI3vvIkK4pSCICAg4pSCICAg4pSc4pSA4pSAIEFycmF5TGlz
+dO+8iOaVsOe7hOWunueOsO+8jOafpeivouW/q++8iQrilIIgICDilIIgICDi
+lJzilIDilIAgTGlua2VkTGlzdO+8iOWPjOWQkemTvuihqO+8jOWinuWIoOW/
+q++8jOS5n+WunueOsOS6hkRlcXVl77yJCuKUgiAgIOKUgiAgIOKUlOKUgOKU
+gCBWZWN0b3LvvIjnur/nqIvlronlhajvvIzln7rmnKzkuI3nlKjvvIkK4pSC
+ICAg4pSc4pSA4pSAIFNldO+8iOaXoOW6j+OAgeWUr+S4gO+8iQrilIIgICDi
+lIIgICDilJzilIDilIAgSGFzaFNldO+8iOWfuuS6jkhhc2hNYXDvvIxPKDEp
+5p+l5om+77yJCuKUgiAgIOKUgiAgIOKUnOKUgOKUgCBMaW5rZWRIYXNoU2V0
+77yI5pyJ5bqP54mISGFzaFNldO+8iQrilIIgICDilIIgICDilJTilIDilIAg
+VHJlZVNldO+8iOe6oum7keagkeWunueOsO+8jOaMieiHqueEtumhuuW6jy/o
+h6rlrprkuYlDb21wYXJhdG9y5o6S5bqP77yJCuKUgiAgIOKUlOKUgOKUgCBR
+dWV1ZSAvIERlcXVl77yI6Zif5YiXL+WPjOerr+mYn+WIl++8iQrilIIgICAg
+ICAg4pSc4pSA4pSAIFByaW9yaXR5UXVldWXvvIjloIblrp7njrDkvJjlhYjn
+uqfpmJ/liJfvvIkK4pSCICAgICAgIOKUlOKUgOKUgCBBcnJheURlcXVl77yI
+5o6o6I2Q55So5L2c5qCIL+mYn+WIl++8iQrilJTilIDilIAgTWFw77yI6ZSu
+5YC85a+56ZuG5ZCI77yM54us56uL5LqOQ29sbGVjdGlvbu+8iQogICAg4pSc
+4pSA4pSAIEhhc2hNYXDvvIjmlbDnu4Qr6ZO+6KGoK+e6oum7keagke+8jEpE
+Szgr77yJCiAgICDilJzilIDilIAgTGlua2VkSGFzaE1hcO+8iOacieW6j01h
+cO+8jOaPkuWFpS/orr/pl67pobrluo/vvIkKICAgIOKUnOKUgOKUgCBUcmVl
+TWFw77yI57qi6buR5qCR77yM5oyJa2V55o6S5bqP77yJCiAgICDilJzilIDi
+lIAgSGFzaHRhYmxl77yI57q/56iL5a6J5YWo77yM6L+H5pe277yJCiAgICDi
+lJTilIDilIAgQ29uY3VycmVudEhhc2hNYXDvvIjpq5jlubblj5HpppbpgInv
+vIxKREs4K+WIhuautemUgeKGkkNBUyvlkIzmraXlnZfvvIkKYGBgCgoqKuS4
+gOWPpeivneiusOW/hioq77yaCgotIOmcgOimgSoq6aG65bqPICsg6YeN5aSN
+Kiog4oaSIExpc3TvvIhBcnJheUxpc3QgOTkl5Zy65pmv6aaW6YCJ77yJCi0g
+6ZyA6KaBKirllK/kuIAqKiDihpIgU2V077yISGFzaFNldCDmma7pgJrljrvp
+h43vvIxUcmVlU2V0IOmcgOimgeaOkuW6j++8iQotIOmcgOimgSoq6ZSu5YC8
+5a+5Kiog4oaSIE1hcO+8iEhhc2hNYXAg5pmu6YCa77yMTGlua2VkSGFzaE1h
+cCDkv53mjIHmj5LlhaXpobrluo/vvIkKLSDpnIDopoEqKue6v+eoi+WuieWF
+qCoqIOKGkiBDb25jdXJyZW50SGFzaE1hcCAvIENvbGxlY3Rpb25zLnN5bmNo
+cm9uaXplZFhYWO+8iCBIYXNodGFibGUg5bey6L+H5pe277yJCgoqKuW/hemh
+u+aOjOaPoeeahOazm+Wei+WGmeazle+8iOmbhuWQiOS4reacgOW4uOeUqO+8
+iSoqCgoKfCDlhpnms5UgICAgICAgICAgICAgICAgICAgICB8IOWQq+S5iSAg
+ICAgICAgICAgICAgICAgIHwg5L2/55So5Zy65pmvICAgICAgICAgICAgICAg
+ICAgICAgICAgfCDms6jmhI/kuovpobkgLyDpmbfpmLEgICAgICAgICAgICAg
+ICAgICAgICAgICAgfAp8IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gfCAtLS0t
+LS0tLS0tLS0tLS0tLS0tIHwgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
+IHwgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHwKfCBMaXN0
+PFN0cmluZz4gICAgICAgICAgIHwg5Y+q6IO95a2YIFN0cmluZyAgICAgICAg
+ICB8IOaZrumAmuWIl+ihqCAgICAgICAgICAgICAgICAgICAgICAgIHwg4oCU
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgfAp8IExpc3Q8Pz4g
+ICAgICAgICAgICAgICAgfCDku7vmhI/nsbvlnovvvIjlj6ror7vlronlhajv
+vIkgICAgICAgICAgfCDmlrnms5Xlj4LmlbDvvIjkuI3nn6XpgZPlhbfkvZPn
+sbvlnovvvIzlj6ror7vvvIkgICAgICAgICAgICB8IOS4jeiDvSBhZGTvvIjp
+maQgbnVsbCDlpJbvvIkgICAgICAgICAgICAgICAgICB8CnwgTGlzdDw/IGV4
+dGVuZHMgTnVtYmVyPiB8IE51bWJlciDmiJblhbblrZDnsbvvvIjkuIrnlYzp
+gJrphY3nrKbvvIkgIHwg5Y+q6K+76ZuG5ZCI77yI5aaC5omT5Y2w44CB6K6h
+566X5oC75ZKM77yJICAgICAgICAgICAgICB8IOiDvSBnZXQg5Li6IE51bWJl
+cu+8jOS4jeiDvSBhZGTvvIjpmaQgbnVsbO+8iSAgICAgfAp8IExpc3Q8PyBz
+dXBlciBJbnRlZ2VyPiAgfCBJbnRlZ2VyIOaIluWFtueItuexu++8iOS4i+eV
+jOmAmumFjeespu+8iSB8IOWPr+WGmembhuWQiO+8iOWmgua3u+WKoOWFg+e0
+oO+8iSAgICAgICAgICAgICAgICAgfCDog70gYWRkIEludGVnZXIg5Y+K5YW2
+5a2Q57G777yMZ2V0IOWHuuadpeaYryBPYmplY3QgfAp8IExpc3Q8VD4gICAg
+ICAgICAgICAgICAgfCDms5vlnovmlrnms5Uv57G75Lit55qE57G75Z6L5Y+C
+5pWwICAgICAgICB8IOiHquWumuS5ieW3peWFt+exu+OAgeazm+Wei+aWueaz
+le+8jOiHqumAguW6lOS9v+eUqOexu+Wei++8jHN1byd5J3AgfCDigJQgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICB8CgoKKipQRUNTIOWOn+WI
+me+8iOmdouivlemrmOmike+8iSoq77yaICAKKipQcm9kdWNlciBFeHRlbmRz
+Kiog4oaSIOeUn+S6p+iAheeUqCA/IGV4dGVuZHMgVO+8iOWPquivu++8jOS7
+jumbhuWQiOWPluaVsOaNru+8iSAgCioqQ29uc3VtZXIgU3VwZXIqKiDihpIg
+5raI6LS56ICF55SoID8gc3VwZXIgVO+8iOWPquWGme+8jOWQkembhuWQiOaU
+vuaVsOaNru+8iQoKIyMjIDMuIOW/hemhu+eGn+e7g+aOjOaPoeeahOW4uOeU
+qOaTjeS9nO+8iOiDveaJi+WGmeWHuuadpe+8iQoKSmF2YQoKYGBgCi8vIExp
+c3Qg5bi455So5pON5L2cCkxpc3Q8U3RyaW5nPiBsaXN0ID0gbmV3IEFycmF5
+TGlzdDw+KCk7Cmxpc3QuYWRkKCJBIik7IGxpc3QuYWRkKCJCIik7Cmxpc3Qu
+YWRkKDEsICJDIik7ICAgICAgICAgICAgICAvLyDmjIflrprkvY3nva7mj5Ll
+haUKbGlzdC5yZW1vdmUoIkEiKTsgICAgICAgICAgICAgIC8vIOaMieWFg+e0
+oOenu+mZpApsaXN0LnJlbW92ZSgwKTsgICAgICAgICAgICAgICAgLy8g5oyJ
+57Si5byV56e76ZmkCmxpc3Quc2V0KDAsICJaIik7ICAgICAgICAgICAgICAv
+LyDkv67mlLkKU3RyaW5nIGZpcnN0ID0gbGlzdC5nZXQoMCk7CmJvb2xlYW4g
+aGFzID0gbGlzdC5jb250YWlucygiQiIpOwppbnQgaW5kZXggPSBsaXN0Lmlu
+ZGV4T2YoIkMiKTsKbGlzdC5zb3J0KENvbXBhcmF0b3IubmF0dXJhbE9yZGVy
+KCkpOyAgIC8vIEpESzgrIOaOkuW6jwoKLy8g6YGN5Y6G5pa55byP77yINOen
+jemDveimgeS8mu+8iQpmb3IgKFN0cmluZyBzIDogbGlzdCkge30gICAgICAg
+ICAgICAgICAgICAvLyDlop7lvLpmb3IKSXRlcmF0b3I8U3RyaW5nPiBpdCA9
+IGxpc3QuaXRlcmF0b3IoKTsKd2hpbGUgKGl0Lmhhc05leHQoKSkgeyBpdC5u
+ZXh0KCk7IH0KbGlzdC5mb3JFYWNoKFN5c3RlbS5vdXQ6OnByaW50bG4pOyAg
+ICAgICAgLy8gTGFtYmRhCmZvciAoaW50IGkgPSAwOyBpIDwgbGlzdC5zaXpl
+KCk7IGkrKykge30KCi8vIFNldO+8iOWOu+mHje+8iQpTZXQ8U3RyaW5nPiBz
+ZXQgPSBuZXcgSGFzaFNldDw+KCk7CnNldC5hZGQoIkEiKTsgc2V0LmFkZCgi
+QSIpOyAgIC8vIOWPquS8muWtmOS4gOS4qgoKLy8gTWFwIOW4uOeUqApNYXA8
+U3RyaW5nLCBJbnRlZ2VyPiBtYXAgPSBuZXcgSGFzaE1hcDw+KCk7Cm1hcC5w
+dXQoImFnZSIsIDE4KTsKbWFwLnB1dElmQWJzZW50KCJzY29yZSIsIDEwMCk7
+ICAgICAgICAgLy8gSkRLOCsKSW50ZWdlciBhZ2UgPSBtYXAuZ2V0KCJhZ2Ui
+KTsKSW50ZWdlciBkZWZhdWx0VmFsID0gbWFwLmdldE9yRGVmYXVsdCgiaGVp
+Z2h0IiwgMTcwKTsKbWFwLmNvbXB1dGVJZkFic2VudCgia2V5IiwgayAtPiBj
+b21wdXRlVmFsdWUoaykpOyAgLy8g5oeS5Yqg6L29Cm1hcC5mb3JFYWNoKChr
+LCB2KSAtPiBTeXN0ZW0ub3V0LnByaW50bG4oayArICI6IiArIHYpKTsKbWFw
+LmtleVNldCgpOyBtYXAudmFsdWVzKCk7IG1hcC5lbnRyeVNldCgpOwpgYGAK
+CiMjIOWbm+OAgW9wdGlvbmFs44CBTGFtYmRhICsgU3RyZWFtIEFQSQoKLS0t
+CgojIHNwcmluZ2Jvb3TnroDku4sKClNwcmluZyBCb2905piv5LiA5Liq5p6E
+5bu65ZyoU3ByaW5n5qGG5p626aG26YOo55qE6aG555uu44CC5a6D5o+Q5L6b
+5LqG5LiA56eN566A5L6/77yM5b+r5o2355qE5pa55byP5p2l6K6+572u77yM
+6YWN572u5ZKM6L+Q6KGM5Z+65LqOV2Vi55qE566A5Y2V5bqU55So56iL5bqP
+44CC5a6D55So5LqO5Yib5bu654us56uL55qE5Z+65LqOU3ByaW5n55qE5bqU
+55So56iL5bqP77yM5Zug5Li65a6D6ZyA6KaB5pyA5bCR55qEU3ByaW5n6YWN
+572u77yM5Zug5q2k5Y+v5Lul6L+Q6KGM44CCCgojIyBTcHJpbmcgQm9vdOea
+hOS8mOeCuQoK5a6D5Yib5bu6Kirni6znq4sgU3ByaW5n5bqU55So56iL5bqP
+KirvvIzov5nkupvlupTnlKjnqIvluo/lj6/ku6Xkvb/nlKhKYXZhIC1qYXIg
+5ZCv5Yqo44CCICAK5YCf5Yqp5LiN5ZCM55qE5bWM5YWl5byPIEhUVFDmnI3l
+iqHlmago5L6L5aaCIFRvbWNhdO+8jEpldHR5IOetiSnvvIzlroPlj6/ku6Xo
+vbvmnb7mtYvor5VXZWLlupTnlKjnqIvluo/jgILmiJHku6zkuI3pnIDopoHp
+g6jnvbJXQVLmlofku7bjgIIgIArlroPmj5DkvpvkuobmnInnlKjnmoQnIHN0
+YXJ0ZXIgJ1BPTe+8jOS7peeugOWMluaIkeS7rOeahE1hdmVu6YWN572u44CC
+ICAK5a6D5o+Q5L6b5LqGcHJvZHVjdGlvbi1yZWFkeeWKn+iDve+8jOS+i+Wm
+gm1ldHJpY3MsIGhlYWx0aCBjaGVja3PlkoxleHRlcm5hbGl6ZWQgY29uZmln
+dXJhdGlvbi7jgIIgIAoqKuS4jemcgOimgSBYTUwg6YWN572u44CCKiogIArl
+roPmj5DkvpvkuobkuIDkuKrnlKjkuo7lvIDlj5HlkozmtYvor5VTcHJpbmcg
+Qm9vdOW6lOeUqOeoi+W6j+eahCBDTEkg5bel5YW344CCICAK5a6D5o+Q5L6b
+5LqG6K645aSa5o+S5Lu244CCICAK5a6D6L+Y5pyA5aSn6ZmQ5bqm5Zyw5YeP
+5bCR5LqG57yW5YaZ5aSa5Liq5qC35p2/5Luj56CBKOW/hemhu+WcqOWHoOS5
+juayoeacieS7u+S9leaUueWKqOeahOaDheWGteS4i+WwhuWFtuWMheWQq+Wc
+qOiuuOWkmuWcsOaWuSnvvIxYTUzphY3nva7lkozms6jph4rnmoTmg4XlhrXj
+gIIgIArlroPmj5Dpq5jnlJ/kuqflipvlubblh4/lsJHlvIDlj5Hml7bpl7Tj
+gIIKCueugOWNleadpeivtO+8jHNwcmluZ2Jvb3TmoYbmnrbmj5Dkvpvkuobk
+uIDkuKrnjrDmiJDnmoTlupTnlKjnqIvluo/nvJblhpnmoYbmnrbvvIzlj6/k
+u6Xpgb/lhY3nqIvluo/lkZjov5vooYzph43lpI3nmoTku6PnoIHnvJblhpnk
+uI7njq/looPphY3nva7vvIzlkIzml7blroPlhbfmnInlrozlloTnmoTkvZPn
+s7vvvIzlpJrmoLfnmoTmj5Lku7bkuI7mtYvor5Xlt6XlhbfjgIIJ5q2k5aSW
+77yMU3ByaW5nIEJvb3Qg6L+Y5YaF572u5LqG5YaF5bWM55qEVG9tY2F044CB
+SmV0dHnnrYlXZWLmnI3liqHlmajvvIzkvb/lvpflvIDlj5HogIXlj6/ku6Xm
+m7TliqDkuJPms6jkuo7kuJrliqHpgLvovpHnmoTlrp7njrDjgIIKCiMjIFNw
+cmluZyBCb29055qE6ZmQ5Yi2CgpTcHJpbmcgQm9vdOWPr+S7peS9v+eUqOW6
+lOeUqOeoi+W6j+S4reS4jeS8muS9v+eUqOeahCoq5L6d6LWW6aG5KirjgILo
+v5nkupvkvp3otZbmgKflop7liqDkuoblupTnlKjnqIvluo/nmoTlpKflsI/j
+gIIKCioq5L6d6LWW6aG5KirmjIfnmoTmmK/lnKjpobnnm67mnoTlu7rov4fn
+qIvkuK3miYDlvJXlhaXnmoTnrKzkuInmlrnlupPmiJbmoYbmnrbjgIIKClNw
+cmluZyBCb290IOS9nOS4uuWQjuerr+W8gOWPkeahhuaetuaXtu+8jOWKn+iD
+veW8uuWkp+S4lOS9v+eUqOS+v+aNt++8jOS4u+imgeWIqeeUqOS6huS7peS4
+i+aWuemdou+8mgoKLSDnroDljJbnmoTphY3nva7lkozkvp3otZbnrqHnkIbj
+gIIKLSDlhoXltYznmoQgV2ViIOacjeWKoeWZqO+8iOWmgiBUb21jYXTvvInj
+gIIKLSDoh6rliqjljJbnmoTphY3nva7lkozlkK/liqjmtYHnqIvjgIIKLSDk
+uLDlr4znmoTmj5Lku7blkowgc3RhcnRlciDkvp3otZbpobnjgIIKLSDlr7kg
+UkVTVGZ1bCBBUEnjgIHmlbDmja7lupPjgIHlronlhajjgIHml6Xlv5fjgIHm
+tYvor5XnrYnlkI7nq6/lvIDlj5HluLjnlKjlip/og73nmoTmlK/mjIEKCiMj
+IFNwcmluZ0Jvb3TnmoTkvZPns7vnu5PmnoQKCiFbU3ByaW5nIEJvb3QgQXJj
+aGl0ZWN0dXJlXShodHRwczovL3d3dy5jYWluaWFvamMuY29tL3N0YXRpYy91
+cGxvYWQvMjEwNDIzLzE2MzMwMDAucG5nKQoKKirlsZXnpLrlsYI6Kiog6KGo
+56S65bGC6LSf6LSj5aSE55CGSFRUUOivt+axgu+8jOWwhkpTT07lj4LmlbDo
+vazmjaLkuLrlr7nosaHvvIzlubblr7nor7fmsYLov5vooYzouqvku73pqozo
+r4HlubblsIblhbbkvKDovpPliLDkuJrliqHlsYLjgILnroDogIzoqIDkuYvv
+vIzlroPnlLEqKuinhuWbvioq5Y2z5YmN56uv6YOo5YiG57uE5oiQ44CCCgoq
+KuS4muWKoeWxgjoqKiDkuJrliqHlsYLlpITnkIbmiYDmnIkqKuS4muWKoemA
+u+i+kSoqID7jgILlroPnlLHmnI3liqHnsbvnu4TmiJDvvIzlubbkvb/nlKjm
+lbDmja7orr/pl67lsYLmj5DkvpvnmoTmnI3liqHjgILlroPov5jmiafooYwq
+KuaOiOadgyoq5ZKMKirpqozor4EqKuOAggoKKirmjIHkuYXlsYI6Kiog5oyB
+5LmF5bGC5YyF5ZCr5omA5pyJKirlrZjlgqjpgLvovpEqKu+8jOW5tuWwhuS4
+muWKoeWvueixoeS4juaVsOaNruW6k+ihjOi/m+ihjOebuOS6kui9rOaNouOA
+ggoKKirmlbDmja7lupPlsYI6Kiog5Zyo5pWw5o2u5bqT5bGC5Lit77yMICoq
+Q1JVRCoqICjliJvlu7rvvIzmo4DntKLvvIzmm7TmlrDvvIzliKDpmaTvvIkK
+CiMjICoqU3ByaW5nIEluaXRpYWxpenIqKgoKJm5ic3A7CgoqKlNwcmluZyBJ
+bml0aWFsaXpy5pivU3ByaW5nIGd1YW7lrpjmlrnmj5DkvpvnmoRqdm3pobnn
+m67ohJrmiYvmnrblt6XlhbfvvIzlj6/ku6XkuIDplK7nlJ/miJDop4TojIPn
+moRTcHJpbmcgQm9vdOmhueebruahhuaetu+8jCoq5a6D5o+Q5L6b5LqG55So
+5LqO5Yib5bu65Z+65LqOSlZN55qE6aG555uu55qE5Y+v5omp5bGVQVBJ44CC
