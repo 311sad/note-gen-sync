@@ -54,11 +54,11 @@ java.util
 
 | 写法                     | 含义                  | 使用场景                        | 注意事项 / 陷阱                         |
 | ---------------------- | ------------------- | --------------------------- | --------------------------------- |
-| List&nbsp;&nbsp;     | 只能存 String          | 普通列表                        | —                                 |
+| List<String>           | 只能存 String          | 普通列表                        | —                                 |
 | List<?>                | 任意类型（只读安全）          | 方法参数（不知道具体类型，只读）            | 不能 add（除 null 外）                  |
 | List<? extends Number> | Number 或其子类（上界通配符）  | 只读集合（如打印、计算总和）              | 能 get 为 Number，不能 add（除 null）     |
 | List<? super Integer>  | Integer 或其父类（下界通配符） | 可写集合（如添加元素）                 | 能 add Integer 及其子类，get 出来是 Object |
-| List&nbsp;&nbsp;     | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
+| List<T>                | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
 
 
 **PECS 原则（面试高频）**：  
@@ -103,6 +103,10 @@ map.computeIfAbsent("key", k -> computeValue(k));  // 懒加载
 map.forEach((k, v) -> System.out.println(k + ":" + v));
 map.keySet(); map.values(); map.entrySet();
 ```
+
+## 四、optional、Lambda + Stream API
+
+---
 
 # springboot简介
 
