@@ -1,3 +1,107 @@
+# 学前准备
+
+## 一、Java基础语法
+
+## 二、面向对象编程
+
+特点：封装、继承、多态（现今可能多个抽象）
+
+封装隐藏提供接口，保证安全性
+
+继承实现代码复用与层级关系，减少代码重复使用，提高开发效率与代码可读性
+
+多态提升代码的可拓展性
+
+抽象 降低复杂性，定义规范
+
+## 三、集合框架与泛型
+
+![image.png](https://raw.githubusercontent.com/311sad/1/main/6ef678a3-8dd4-47c4-96cd-f36c12a4d9c6.png?token=BBQZXCFNAFYOCPE2V66M7HDJVBFYY)上图为java集合的框架，他们一般是通过接口的形式来实现，这种方式有一种好处：统一使用规范。这就意味着程序员只要掌握同一的方法名称就可以使用这些集合，list顺序存储，set检索较快，map为键值对存储，其各个子类也有各自的特点。
+
+```
+java.util
+├── Collection（单值集合根接口）
+│   ├── List（有序、可重复）
+│   │   ├── ArrayList（数组实现，查询快）
+│   │   ├── LinkedList（双向链表，增删快，也实现了Deque）
+│   │   └── Vector（线程安全，基本不用）
+│   ├── Set（无序、唯一）
+│   │   ├── HashSet（基于HashMap，O(1)查找）
+│   │   ├── LinkedHashSet（有序版HashSet）
+│   │   └── TreeSet（红黑树实现，按自然顺序/自定义Comparator排序）
+│   └── Queue / Deque（队列/双端队列）
+│       ├── PriorityQueue（堆实现优先级队列）
+│       └── ArrayDeque（推荐用作栈/队列）
+└── Map（键值对集合，独立于Collection）
+    ├── HashMap（数组+链表+红黑树，JDK8+）
+    ├── LinkedHashMap（有序Map，插入/访问顺序）
+    ├── TreeMap（红黑树，按key排序）
+    ├── Hashtable（线程安全，过时）
+    └── ConcurrentHashMap（高并发首选，JDK8+分段锁→CAS+同步块）
+```
+
+**一句话记忆**：
+
+- 需要**顺序 + 重复** → List（ArrayList 99%场景首选）
+- 需要**唯一** → Set（HashSet 普通去重，TreeSet 需要排序）
+- 需要**键值对** → Map（HashMap 普通，LinkedHashMap 保持插入顺序）
+- 需要**线程安全** → ConcurrentHashMap / Collections.synchronizedXXX（ Hashtable 已过时）
+
+**必须掌握的泛型写法（集合中最常用）**
+
+
+| 写法                     | 含义                  | 使用场景                        | 注意事项 / 陷阱                         |
+| ---------------------- | ------------------- | --------------------------- | --------------------------------- |
+| List<String>           | 只能存 String          | 普通列表                        | —                                 |
+| List<?>                | 任意类型（只读安全）          | 方法参数（不知道具体类型，只读）            | 不能 add（除 null 外）                  |
+| List<? extends Number> | Number 或其子类（上界通配符）  | 只读集合（如打印、计算总和）              | 能 get 为 Number，不能 add（除 null）     |
+| List<? super Integer>  | Integer 或其父类（下界通配符） | 可写集合（如添加元素）                 | 能 add Integer 及其子类，get 出来是 Object |
+| List<T>                | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
+
+
+**PECS 原则（面试高频）**：  
+**Producer Extends** → 生产者用 ? extends T（只读，从集合取数据）  
+**Consumer Super** → 消费者用 ? super T（只写，向集合放数据）
+
+### 3. 必须熟练掌握的常用操作（能手写出来）
+
+Java
+
+```
+// List 常用操作
+List<String> list = new ArrayList<>();
+list.add("A"); list.add("B");
+list.add(1, "C");              // 指定位置插入
+list.remove("A");              // 按元素移除
+list.remove(0);                // 按索引移除
+list.set(0, "Z");              // 修改
+String first = list.get(0);
+boolean has = list.contains("B");
+int index = list.indexOf("C");
+list.sort(Comparator.naturalOrder());   // JDK8+ 排序
+
+// 遍历方式（4种都要会）
+for (String s : list) {}                  // 增强for
+Iterator<String> it = list.iterator();
+while (it.hasNext()) { it.next(); }
+list.forEach(System.out::println);        // Lambda
+for (int i = 0; i < list.size(); i++) {}
+
+// Set（去重）
+Set<String> set = new HashSet<>();
+set.add("A"); set.add("A");   // 只会存一个
+
+// Map 常用
+Map<String, Integer> map = new HashMap<>();
+map.put("age", 18);
+map.putIfAbsent("score", 100);         // JDK8+
+Integer age = map.get("age");
+Integer defaultVal = map.getOrDefault("height", 170);
+map.computeIfAbsent("key", k -> computeValue(k));  // 懒加载
+map.forEach((k, v) -> System.out.println(k + ":" + v));
+map.keySet(); map.values(); map.entrySet();
+```
+
 # springboot简介
 
 Spring Boot是一个构建在Spring框架顶部的项目。它提供了一种简便，快捷的方式来设置，配置和运行基于Web的简单应用程序。它用于创建独立的基于Spring的应用程序，因为它需要最少的Spring配置，因此可以运行。
@@ -30,4 +134,20 @@ Spring Boot 作为后端开发框架时，功能强大且使用便捷，主要�
 - 丰富的插件和 starter 依赖项。
 - 对 RESTful API、数据库、安全、日志、测试等后端开发常用功能的支持
 
+## SpringBoot的体系结构
+
+![Spring Boot Architecture](https://www.cainiaojc.com/static/upload/210423/1633000.png)
+
+**展示层:** 表示层负责处理HTTP请求，将JSON参数转换为对象，并对请求进行身份验证并将其传输到业务层。简而言之，它由**视图**即前端部分组成。
+
+**业务层:** 业务层处理所有**业务逻辑** >。它由服务类组成，并使用数据访问层提供的服务。它还执行**授权**和**验证**。
+
+**持久层:** 持久层包含所有**存储逻辑**，并将业务对象与数据库行进行相互转换。
+
+**数据库层:** 在数据库层中， **CRUD** (创建，检索，更新，删除）
+
+## **Spring Initializr**
+
 &nbsp;
+
+**Spring Initializr是Spring guan官方提供的jvm项目脚手架工具，可以一键生成规范的Spring Boot项目框架，**它提供了用于创建基于JVM的项目的可扩展API。
