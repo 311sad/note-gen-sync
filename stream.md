@@ -70,3 +70,66 @@ List<String> result = names.stream()           // ← 创建 Stream（数据源�
 - parallelStream 到底什么时候该用 / 不该用？
 
 随便挑一个方向，我可以继续讲～
+
+Java Stream 的操作分成两大类：**中间操作 (Intermediate Operations)** 和 **终端操作 (Terminal Operations)**。  
+  
+这是 Stream API 设计的核心机制之一，理解这两者的区别非常重要。  
+  
+核心区别（一句话总结）
+
+
+| 特性           | 中间操作 (Intermediate) | 终端操作 (Terminal)                       |
+| ------------ | ------------------- | ------------------------------------- |
+| 返回值          | 永远返回一个新的 **Stream** | 返回非 Stream（List、Optional、long、void 等） |
+| 是否惰性执行       | **惰性**（lazy）——不立即执行 | **触发执行**（eager）——启动整个 pipeline        |
+| 可链式调用数量      | 可以有 **0~N 个**，随便链   | **必须且只能有 1 个**，放在最后                   |
+| Stream 是否被消费 | 不会消费 Stream         | **消费** Stream，之后 Stream 不可再用          |
+| 主要作用         | 转换、过滤、排序等“加工”       | 产生最终结果、产生副作用、统计等                      |
+
+
+### 完整常用中间操作列表（Java 8 ~ Java 21 主流）
+
+这些方法都返回 Stream<T> 或其变体（如 IntStream、DoubleStream）：
+
+
+| 方法                                 | 作用                       | 常见参数类型                 | 是否 short-circuit（短路） | 备注 / 常见用法                   |
+| ---------------------------------- | ------------------------ | ---------------------- | -------------------- | --------------------------- |
+| filter                             | 保留符合条件的元素                | Predicate<T>           | 否                    | 最常用，相当于 if                  |
+| map                                | 一对一转换元素                  | Function<T, R>         | 否                    | 最常用，类型转换、提取字段               |
+| flatMap                            | 一对多 → 摊平                 | Function<T, Stream<R>> | 否                    | 处理嵌套集合、Optional、数组等         |
+| mapToInt / mapToLong / mapToDouble | 转成原始类型 Stream            | ToIntFunction 等        | 否                    | 性能更好，避免 boxing/unboxing     |
+| distinct                           | 去重（依据 equals + hashCode） | —                      | 否                    | 需要元素有良好 equals/hashCode 实现  |
+| sorted                             | 排序                       | Comparator<T> 或自然顺序    | 否                    | 无参 = 自然顺序，有参 = 自定义比较器       |
+| peek                               | 偷看元素（调试用）                | Consumer<T>            | 否                    | 几乎只用于 System.out.println 调试 |
+| limit                              | 取前 n 个元素                 | long n                 | **是**                | 分页、取 top N 常用               |
+| skip                               | 跳过前 n 个元素                | long n                 | **是**                | 分页常用，与 limit 搭配             |
+
+
+### 完整常用终端操作列表
+
+这些方法**不返回 Stream**，调用后 Stream 被消费。
+
+
+| 类别     | 方法                                | 返回类型                             | 是否 short-circuit | 常见用途 / 备注                                              |
+| ------ | --------------------------------- | -------------------------------- | ---------------- | ------------------------------------------------------ |
+| 遍历/副作用 | forEach                           | void                             | 否                | 打印、写文件等副作用                                             |
+| &nbsp; | forEachOrdered                    | void                             | 否                | 保证 encounter order（parallel 时仍有顺序）                     |
+| 收集结果   | collect                           | R（任意，由 Collector 决定）             | 否                | toList、toSet、toMap、groupingBy、joining、partitioningBy 等 |
+| 聚合/统计  | reduce                            | Optional<T> 或 T                  | 否                | 求和、最大值、字符串拼接、自定义聚合                                     |
+| &nbsp; | count                             | long                             | 否                | 计数（等价于 collect counting()）                             |
+| &nbsp; | min / max                         | Optional<T>                      | 否                | 最小/最大值，需要 Comparator                                   |
+| 匹配检查   | anyMatch                          | boolean                          | **是**            | 存在任意一个满足条件？                                            |
+| &nbsp; | allMatch                          | boolean                          | **是**            | 全部都满足条件？                                               |
+| &nbsp; | noneMatch                         | boolean                          | **是**            | 全部都不满足条件？                                              |
+| 查找元素   | findFirst                         | Optional<T>                      | **是**            | 第一个元素（有顺序时有意义）                                         |
+| &nbsp; | findAny                           | Optional<T>                      | **是**            | 任意一个（parallel 时更快，不保证顺序）                               |
+| 转数组    | toArray                           | T[] 或 int[] / long[] / double[]  | 否                | 转成数组                                                   |
+| 原始类型专用 | sum / average / summaryStatistics | long/double/XXXSummaryStatistics | 否                | IntStream、LongStream、DoubleStream 专有                   |
+
+
+### 快速记忆口诀
+
+- **中间** → “加工继续传”（返回 Stream，可继续 .xxx()）
+- **终端** → “结束拿结果”（不返回 Stream，Stream 死了）
+
+&nbsp;
