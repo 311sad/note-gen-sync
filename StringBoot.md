@@ -260,7 +260,109 @@ try (FileInputStream fis = new FileInputStream("a.txt");
 
 关闭顺序：mr → bis → fis（声明的相反顺序）
 
-try中抛出的异常为主异常，主异常会抑制关闭时发生的异常，称为被抑制的异常，用getSuppressed（）获取（try中的异常通常为业务异常较重要，所以不覆盖），若此时catch中再抛出异常则会覆盖主异常，造成主异常丢失，在需要覆盖前最好记录主异常
+try中抛出的异常为主异常，主异常会抑制关闭时发生的异常，称为被抑制的异常，用getSuppressed（）获取（try中的异常通常为业务异常较重要，所以不覆盖），若此时catch中再抛出异常则会覆盖主异常，造成主异常丢失，在需要覆盖前最好记录主异常。
+
+&nbsp;
+
+## 六、Maven
+
+Maven 是一个Java 项目构建和管理工具，帮你自动下载和管理所有 jar 包 + 提供标准化的构建流程。从前要自己找并放到正确的位置，现在只要在pom.xml中输入相关信息，Maven就会自动帮你找
+
+### 1.项目结构
+
+构建成功后 的项目结构
+
+> hello-maven
+>
+> ├── pom.xml                  ← 核心配置文件（购物清单）
+>
+> └── src
+>
+>     ├── main
+>
+>     │   └── java
+>
+>     │       └── com
+>
+>     │           └── myfirst
+>
+>     │               └── [App.java](http://App.java)     ← 主程序
+>
+>     └── test
+>
+>         └── java
+>
+>             └── com
+>
+>                 └── myfirst
+>
+>                     └── [AppTest.java](http://AppTest.java)   ← 测试类
+
+pom.xml文件
+
+```
+<project ...>
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.myfirst</groupId>          <!-- 公司/组织名 -->
+  <artifactId>hello-maven</artifactId>    <!-- 项目名 -->
+  <version>1.0-SNAPSHOT</version>         <!-- 版本号，SNAPSHOT=开发中 -->
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>  <!-- 用 Java 17 编译 -->
+    <maven.compiler.target>17</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <!-- 这里放你需要的第三方库 -->
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>   <!-- 只在测试时用，打包不带 -->
+    </dependency>
+  </dependencies>
+</project>
+```
+
+### 2.常用命令
+
+在 hello-maven 目录下依次执行下面命令，感受一下：
+
+
+| 命令                | 作用                  | 结果文件在哪                              |
+| ----------------- | ------------------- | ----------------------------------- |
+| mvn clean         | 删除之前编译生成的文件         | —                                   |
+| mvn compile       | 编译 main 里的 java 文件  | target/classes                      |
+| mvn test          | 编译 + 运行所有测试         | —                                   |
+| mvn package       | 编译 + 测试 + 打包        | target/hello-maven-1.0-SNAPSHOT.jar |
+| mvn clean package | 先清空再打包（最常用组合）       | target/xxx.jar                      |
+| mvn install       | 打包 + 安装到本地仓库（~/.m2） | 本地仓库可被其他项目引用                        |
+
+
+第一次运行会下载很多东西（耐心等 1–5 分钟），之后就很快了。
+
+3.添加依赖
+
+1. 在 pom.xml 的 <dependencies> 里加：
+
+XML
+
+```
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.34</version>  <!-- 2025–2026 最新版 -->
+    <scope>provided</scope>
+</dependency>
+```
+
+2. 保存 → 在 IDE 里点 Maven 刷新（或命令行 mvn idea:idea / Reimport）
+3. 写个带 @Data 的类试试，编译通过就说明依赖生效了！
+
+&nbsp;
+
+&nbsp;
 
 &nbsp;
 
