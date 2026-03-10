@@ -201,9 +201,36 @@ List<String> roles = userOpt
 
  [stream详细笔记](https://github.com/311sad/note-gen-sync/blob/main/stream.md) 
 
-&nbsp;
+## 五、异常处理
 
-&nbsp;
+异常处理的优点是可以***隐藏异常***，对异常进行降级处理，避免程序因某个异常停止运行，也可以***对原始异常进行包装***，可以优化用户的使用体验（想象一下一个软件在使用时出错并弹出一大堆看不懂的红色文字），与此同时也隐藏了业务逻辑漏洞，保证了**安全性。**
+
+### 什么时候要抛出异常呢？   当该异常（核心业务条件不满足或程序出现不可恢复性错误）使后续操作变得无意义或不可能成功时。
+
+#### 1.异常的层次结构
+
+Java 中的所有异常和错误都继承自 Throwable 类。以下是异常的继承树（使用表格表示，便于理解）：
+
+
+| 类/接口                                             | 描述                                                | 示例                                                                      |
+| ------------------------------------------------ | ------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Throwable**                                    | 所有异常和错误的根类。包含 getMessage()、printStackTrace() 等方法。 | -                                                                       |
+| **Error**                                        | 表示严重的系统级错误，通常不可恢复，程序不应捕获。                         | OutOfMemoryError、StackOverflowError                                     |
+| **Exception**                                    | 表示可恢复的异常，分为 Checked 和 Unchecked 两种。               | -                                                                       |
+| - **Checked Exception**                          | 编译时检查的异常，必须处理（捕获或声明 throws）。                      | IOException、SQLException                                                |
+| - **Unchecked Exception** (RuntimeException 的子类) | 运行时异常，不需编译时处理，通常是编程错误。                            | NullPointerException、ArrayIndexOutOfBoundsException、ArithmeticException |
+
+
+- **Checked Exception vs Unchecked Exception：** Checked 异常强制开发者处理（如 IO 操作），Unchecked 异常是运行时问题（如空指针），不强制处理，但建议捕获以避免程序崩溃。
+
+2.常见异常示例
+
+- NullPointerException：访问 null 对象。
+- ArrayIndexOutOfBoundsException：数组越界。
+- ClassCastException：类型转换错误。
+- IOException：输入输出异常，如文件读写。
+- SQLException：数据库操作异常。
+- 也可以自定义异常类（自定义异常通常继承 Exception（Checked）或 RuntimeException（Unchecked）。）
 
 &nbsp;
 
