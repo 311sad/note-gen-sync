@@ -232,6 +232,44 @@ Java 中的所有异常和错误都继承自 Throwable 类。以下是异常的�
 - SQLException：数据库操作异常。
 - 也可以自定义异常类（自定义异常通常继承 Exception（Checked）或 RuntimeException（Unchecked）。）
 
+3.try-with-resource
+
+Java 的 try-with-resources 异常处理机制 是 Java 7 引入的重要特性，主要解决传统 try-catch-finally 写法中资源关闭容易遗漏或掩盖异常的问题。
+
+ try-with-resources就是在try中进行初始化
+
+java
+
+```
+try (FileInputStream fis = new FileInputStream("a.txt");
+     BufferedInputStream bis = new BufferedInputStream(fis);
+     MyResource mr = new MyResource()) {
+
+    // 业务代码...
+    throw new RuntimeException("业务异常");
+
+} catch (Exception e) {
+    // e 是业务异常
+    // fis.close()、bis.close()、mr.close() 三个异常都可能被抑制
+    System.out.println(e);
+    for (Throwable t : e.getSuppressed()) {
+        t.printStackTrace();
+    }
+}
+```
+
+关闭顺序：mr → bis → fis（声明的相反顺序）
+
+try中抛出的异常为主异常，主异常会抑制关闭时发生的异常，称为被抑制的异常，用getSuppressed（）获取（try中的异常通常为业务异常较重要，所以不覆盖），若此时catch中再抛出异常则会覆盖主异常，造成主异常丢失，在需要覆盖前最好记录主异常
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
+&nbsp;
+
 &nbsp;
 
 &nbsp;
