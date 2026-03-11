@@ -369,6 +369,12 @@ XML
 
 ## 七、HTTP 基础 + RESTful 风格
 
+[https://github.com/311sad/1/blob/main/Image_1773223416162.jpg](https://github.com/311sad/1/blob/main/Image_1773223416162.jpg)
+
+&nbsp;
+
+![1000002699](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2Fimages%2F7756a748-683e-4be3-94e8-c325c6169f5a.1000002699)
+
 ### 1.http基础
 
 ```
@@ -390,7 +396,7 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 
 ### 2.HTTP 报文长什么样？（最核心！）
 
-![1000002699](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2Fimages%2Fe249de5d-a8e1-43a3-b2d5-0a71239a90a7.1000002699)
+![1000002699](https://github.com/311sad/1/blob/main/Image_1773223416162.jpg)
 
 请求报文（Request）结构
 
