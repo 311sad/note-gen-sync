@@ -390,9 +390,11 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 
 ### 2.HTTP 报文长什么样？（最核心！）
 
-[https://github.com/311sad/1/blob/main/Image_1773223416162.jpg](https://github.com/311sad/1/blob/main/Image_1773223416162.jpg)
+&nbsp;
 
-![1000002699](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2Fimages%2Fe249de5d-a8e1-43a3-b2d5-0a71239a90a7.1000002699)
+![9cc489dbeb8a84e7d4c80d163a5299fb_720.jpg](https://raw.githubusercontent.com/311sad/1/main/8de3f219-71a7-4f54-bfb0-c2eca91914ae.jpeg?token=BBQZXCFJPM2LUOFZCAUYYGDJWFS6G)
+
+&nbsp;
 
 请求报文（Request）结构
 
