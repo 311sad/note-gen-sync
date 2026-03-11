@@ -348,7 +348,7 @@ pom.xml文件
 
 3.添加依赖
 
-1. 在 pom.xml 的 
+1. 在 pom.xml 的
   &nbsp;
    里加：
   &nbsp;
@@ -367,19 +367,130 @@ XML
 2. 保存 → 在 IDE 里点 Maven 刷新（或命令行 mvn idea:idea / Reimport）
 3. 写个带 @Data 的类试试，编译通过就说明依赖生效了！
 
-&nbsp;
+## 七、HTTP 基础 + RESTful 风格
 
-&nbsp;
+### 1.http基础
 
-&nbsp;
+                                ++可以从**使用浏览器的开发者工具 (F12) 查看 Network 面板**开始，观察每一个真实的请求和响应。++
 
-&nbsp;
+HTTP（HyperText Transfer Protocol，超文本传输协议）是互联网上应用最为广泛的一种网络协议。 它定义了**浏览器（客户端）与服务器**之间交换数据的格式和规则。
 
-&nbsp;
+http1.0为短连接（非持久连接）（请求完直接断开，每次都要建立tcp连接），1.1为长连接（也叫 持久连接）（连接复用，客户端不用时向服务端发送Connection：close首部给服务端），http2实现多路复用（一个连接并发传输多个流）
 
-&nbsp;
+**http与https的区别在哪？   https的安全性更高，为加密传输，需要证书**
 
-&nbsp;
+### HTTP 的基本特点
+
+- **请求/响应模型**：总是由客户端发起请求，服务器做出响应。
+- **无状态 (Stateless)**：协议本身不保留之前交易的任何状态。 每次请求都是独立的（后来通过 Cookie 和 Session 解决了这个问题）。
+- **灵活**：可以传输文本、图片、视频、JSON 等任何类型的数据（由 内容类型决定）。
+- **应用层协议**：运行在 TCP/IP 协议栈之上，默认端口是 **80**（HTTPS 是 **443**）。
+
+### 2.HTTP 报文长什么样？（最核心！）
+
+![1000002699](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2Fimages%2Fe249de5d-a8e1-43a3-b2d5-0a71239a90a7.1000002699)
+
+请求报文（Request）结构
+
+请求行 →   GET /api/users?page=2 HTTP/1.1  
+请求头 →   `Host: api.example.com`  
+           `User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)`  
+           `Accept: application/json`  
+           `Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`  
+           `Content-Type: application/json   ← POST/PUT/PATCH 才有意义`  
+           `Content-Length: 38`
+
+请求体（可选）→  
+{"name": "hard", "age": 18}  
+响应报文（Response）结构
+
+`状态行 →   HTTP/1.1 200 OK`  
+`响应头 →   Date: Wed, 11 Mar 2026 09:58:00 GMT`  
+           `Content-Type: application/json`  
+           `Content-Length: 128`  
+           `Cache-Control: max-age=3600`  
+           `Set-Cookie: session=abc123; HttpOnly; Secure`
+
+`响应体（可选）→`   
+`{`  
+  `"code": 0,`  
+  `"data": {`  
+    `"id": 1001,`  
+    `"name": "hard"`  
+  `}`  
+`}`
+
+### HTTP 请求的结构 (Request)
+
+一个完整的 HTTP 请求由四部分组成：
+
+1. **请求行 （请求线）**：包括方法、URL、协议版本。
+  - 例如：'GET /index.html HTT获取 /index.html HTTP/1.1
+2. **请求头（请求头）**：键值对形式，说明客户端环境、数据格式等。
+  - 主持人: 目标域名。
+  - 用户代理: 浏览器标识。
+  - 接受: 客户端能接收的内容类型。
+3. **空行**：用于分隔头部和正文。
+4. **请求体 （请求身体）**：发送给服务器的数据（GET 方法通常没有，POST 方法常用于提交表单或 JSON）。
+
+---
+
+###  HTTP 响应的结构 (Response)
+
+1. **状态行 （状态线）**：协议版本、状态码、状态描述。
+  - 例如：HTTP/1.1 200 OK
+2. **响应头（响应头）**：服务器信息、缓存控制、Cookie 设置等。
+  - 内容类型: 返回的数据类型（如 ,文本/HTMLapplication/json）。
+  - 套装饼干: 告诉浏览器保存 Cookie。
+3. **空行**：分隔符。
+4. **响应体（响应体）**：服务器返回的实际数据（HTML 源码、图片二进制流、JSON 等）。
+
+### 3.状态码
+
+2xx成功  3xx重定向   4xx客户端错误  5xx服务端错误
+
+
+| 类别     | 码   | 含义                    | 你最可能遇到的场景                  |
+| ------ | --- | --------------------- | -------------------------- |
+| 2xx    | 200 | OK                    | GET/POST 成功                |
+| &nbsp; | 201 | Created               | POST 创建资源成功（常带 Location 头） |
+| &nbsp; | 204 | No Content            | DELETE/PUT 成功，不返回 body     |
+| 3xx    | 301 | Moved Permanently     | 永久重定向（SEO 友好）              |
+| &nbsp; | 304 | Not Modified          | 缓存有效，浏览器直接用本地缓存            |
+| 4xx    | 400 | Bad Request           | 参数错误、JSON 格式错              |
+| &nbsp; | 401 | Unauthorized          | 未登录 / Token 过期             |
+| &nbsp; | 403 | Forbidden             | 登录了但没权限                    |
+| &nbsp; | 404 | Not Found             | 资源不存在                      |
+| &nbsp; | 429 | Too Many Requests     | 触发限流                       |
+| 5xx    | 500 | Internal Server Error | 服务器代码崩了                    |
+| &nbsp; | 502 | Bad Gateway           | 网关/负载均衡器问题                 |
+| &nbsp; | 503 | Service Unavailable   | 服务器维护或过载                   |
+
+
+### 4.无状态问题的解决方案：Cookie 与 Session
+
+由于 HTTP 是无状态的，为了让服务器“记住”用户，引入了：
+
+1. **饼干**：服务器发给客户端的小数据，客户端存放在本地，下次请求时带上。
+2. **会议**：服务器端保存的用户会话记录。
+3. **Token (如 JWT)**：现代 Web 开发常用的身份校验方式，更适合移动端和跨域场景。
+
+由于http请求是无状态的，其实现服务器的负载均衡就变得容易
+
+
+|                        |             |            |          |            |
+| ---------------------- | ----------- | ---------- | -------- | ---------- |
+| **方案**                 | **状态存储在哪里** | **负载均衡效果** | **可扩展性** | **复杂度**    |
+| **会话保持 (Sticky)**      | 单台服务器内存     | 一般         | 差        | 低          |
+| **Session 共享 (Redis)** | 中央缓存        | 优秀         | 优秀       | 中          |
+| **客户端 Token (JWT)**    | 客户端自己       | 极佳         | 极佳       | 中（涉及加密/安全） |
+
+
+回话保持是同一台客户端一直发送给同一台服务器，这会导致请求堆积，如果该服务器宕机，会使其中的session消失
+
+session共享是通过一个公共的缓存（Redis）实现，将session储存在其中由服务器在需要时访问
+
+JWT是用户登录后，服务器生成一个加密的 Token（包含用户 ID、过期时间等信息）发给客户端。客户端之后的每次请求都在 Header 中带上这个 Token。服务器通过**算法验证**（不需要查数据库或缓存）Token 的合法性。
 
 &nbsp;
 
