@@ -16,7 +16,7 @@
 
 ## 三、集合框架与泛型
 
-![image.png](https://raw.githubusercontent.com/311sad/1/main/760da8b3-5698-4c56-835c-d08dfd11304a.png?token=BBQZXCDJJGAQFMDGH5IE5QTJWURIS)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/2eed1687-71ab-4a0b-bd0b-d40875a6aa5f.png)
 
 上图为java集合的框架，他们一般是通过接口的形式来实现，这种方式有一种好处：统一使用规范。这就意味着程序员只要掌握同一的方法名称就可以使用这些集合，list顺序存储，set检索较快，map为键值对存储，其各个子类也有各自的特点。
 
