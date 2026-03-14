@@ -38,6 +38,18 @@
 
 在templates文件夹中创建一个html文件再在启动文件夹创建一个test文件
 
- 
+```
+package com.example.demo;//每个在该文件夹下的文件前都要
 
- 
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class test {
+    @RequestMapping("/toin")
+    public String toIndex(){
+        return "index";}
+}
+```
+
+编写完成后启动，在浏览器中访问
