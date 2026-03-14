@@ -30,7 +30,7 @@
 
 项目结构如下
 
-![image.png](https://raw.githubusercontent.com/311sad/1/main/94986408-4939-4e4b-a76f-cefa602df9e0.png?token=BBQZXCBLPHTWF2ZBKSAP4SLJWUODU)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ec1382c8-ebf8-4607-acb1-1bd93f1371dd.png)
 
 在templates文件夹中创建一个html文件再在启动文件夹创建一个test文件
 
