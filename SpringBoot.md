@@ -16,7 +16,7 @@
 
 ## 三、集合框架与泛型
 
-![image.png](https://raw.githubusercontent.com/311sad/1/main/22a99ec8-2b73-419d-8256-32de5d3fd2ad.png?token=BBQZXCDTWVEI6XASN2NLKVTJVJQA4)
+![image.png](https://raw.githubusercontent.com/311sad/1/main/760da8b3-5698-4c56-835c-d08dfd11304a.png?token=BBQZXCDJJGAQFMDGH5IE5QTJWURIS)
 
 上图为java集合的框架，他们一般是通过接口的形式来实现，这种方式有一种好处：统一使用规范。这就意味着程序员只要掌握同一的方法名称就可以使用这些集合，list顺序存储，set检索较快，map为键值对存储，其各个子类也有各自的特点。
 
@@ -54,11 +54,11 @@ java.util
 
 | 写法                     | 含义                  | 使用场景                        | 注意事项 / 陷阱                         |
 | ---------------------- | ------------------- | --------------------------- | --------------------------------- |
-| List&nbsp;&nbsp;     | 只能存 String          | 普通列表                        | —                                 |
+| List                 | 只能存 String          | 普通列表                        | —                                 |
 | List<?>                | 任意类型（只读安全）          | 方法参数（不知道具体类型，只读）            | 不能 add（除 null 外）                  |
 | List<? extends Number> | Number 或其子类（上界通配符）  | 只读集合（如打印、计算总和）              | 能 get 为 Number，不能 add（除 null）     |
 | List<? super Integer>  | Integer 或其父类（下界通配符） | 可写集合（如添加元素）                 | 能 add Integer 及其子类，get 出来是 Object |
-| List&nbsp;&nbsp;     | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
+| List                 | 泛型方法/类中的类型参数        | 自定义工具类、泛型方法，自适应使用类型，suo'y'p | —                                 |
 
 
 **PECS 原则（面试高频）**：  
@@ -166,8 +166,6 @@ Comparator<Integer> cmp = (a, b) -> Integer.compare(a, b);
 Comparator<Integer> cmp = Integer::compare;
 ```
 
-&nbsp;
-
 **Stream 是 Java 8 引入的一种对集合（Collection）或数组等数据源进行函数式处理的高级抽象接口。**
 
 它**不是数据结构**，也不是存储数据的容器，而是**对数据的一种“视图”或“管道”**，允许你以声明式（而不是命令式）的方式对数据进行过滤、映射、排序、分组、聚合等操作。在执行一次操作（消费）后就会消失。
@@ -262,8 +260,6 @@ try (FileInputStream fis = new FileInputStream("a.txt");
 
 try中抛出的异常为主异常，主异常会抑制关闭时发生的异常，称为被抑制的异常，用getSuppressed（）获取（try中的异常通常为业务异常较重要，所以不覆盖），若此时catch中再抛出异常则会覆盖主异常，造成主异常丢失，在需要覆盖前最好记录主异常。
 
-&nbsp;
-
 ## 六、Maven
 
 Maven 是一个Java 项目构建和管理工具，帮你自动下载和管理所有 jar 包 + 提供标准化的构建流程。从前要自己找并放到正确的位置，现在只要在pom.xml中输入相关信息，Maven就会自动帮你找
@@ -349,9 +345,7 @@ pom.xml文件
 3.添加依赖
 
 1. 在 pom.xml 的
-  &nbsp;
-   里加：
-  &nbsp;
+  里加：
 
 XML
 
@@ -403,12 +397,6 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 
 
 ### 2.HTTP 报文长什么样？（最核心！）
-
-&nbsp;
-
-![9cc489dbeb8a84e7d4c80d163a5299fb_720.jpg](https://raw.githubusercontent.com/311sad/1/main/8de3f219-71a7-4f54-bfb0-c2eca91914ae.jpeg?token=BBQZXCFJPM2LUOFZCAUYYGDJWFS6G)
-
-&nbsp;
 
 请求报文（Request）结构
 
@@ -473,18 +461,18 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 | 类别     | 码   | 含义                    | 你最可能遇到的场景                  |
 | ------ | --- | --------------------- | -------------------------- |
 | 2xx    | 200 | OK                    | GET/POST 成功                |
-| &nbsp; | 201 | Created               | POST 创建资源成功（常带 Location 头） |
-| &nbsp; | 204 | No Content            | DELETE/PUT 成功，不返回 body     |
+|   | 201 | Created               | POST 创建资源成功（常带 Location 头） |
+|   | 204 | No Content            | DELETE/PUT 成功，不返回 body     |
 | 3xx    | 301 | Moved Permanently     | 永久重定向（SEO 友好）              |
-| &nbsp; | 304 | Not Modified          | 缓存有效，浏览器直接用本地缓存            |
+|   | 304 | Not Modified          | 缓存有效，浏览器直接用本地缓存            |
 | 4xx    | 400 | Bad Request           | 参数错误、JSON 格式错              |
-| &nbsp; | 401 | Unauthorized          | 未登录 / Token 过期             |
-| &nbsp; | 403 | Forbidden             | 登录了但没权限                    |
-| &nbsp; | 404 | Not Found             | 资源不存在                      |
-| &nbsp; | 429 | Too Many Requests     | 触发限流                       |
+|   | 401 | Unauthorized          | 未登录 / Token 过期             |
+|   | 403 | Forbidden             | 登录了但没权限                    |
+|   | 404 | Not Found             | 资源不存在                      |
+|   | 429 | Too Many Requests     | 触发限流                       |
 | 5xx    | 500 | Internal Server Error | 服务器代码崩了                    |
-| &nbsp; | 502 | Bad Gateway           | 网关/负载均衡器问题                 |
-| &nbsp; | 503 | Service Unavailable   | 服务器维护或过载                   |
+|   | 502 | Bad Gateway           | 网关/负载均衡器问题                 |
+|   | 503 | Service Unavailable   | 服务器维护或过载                   |
 
 
 ### 4.无状态问题的解决方案：Cookie 与 Session
@@ -498,7 +486,7 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 由于http请求是无状态的，其实现服务器的负载均衡就变得容易
 
 
-| &nbsp;                 | &nbsp;      | &nbsp;     | &nbsp;   | &nbsp;     |
+|                   |        |       |     |       |
 | ---------------------- | ----------- | ---------- | -------- | ---------- |
 | **方案**                 | **状态存储在哪里** | **负载均衡效果** | **可扩展性** | **复杂度**    |
 | **会话保持 (Sticky)**      | 单台服务器内存     | 一般         | 差        | 低          |
@@ -524,8 +512,6 @@ S：http传输是无状态的
 
 **两个核心：资源表示性和状态传输      六个约束：客户端服务端分离（互不干扰）、统一接口（统一规范，便于理解）、无状态（每次请求都是独立的，服务端不保存，必要信息都在请求中）、缓存（可选，缓存重复性内容与客户端减轻服务端压力）、分层系统（传输目标服务器不一定为最终服务器）、按需代码(服务端返回时可选择性地带上可执行代码)**
 
-&nbsp;
-
 GET /users/123/posts/456   规范为使用名词小写复数＋分层(每层都用)，不用动词，用-连字符过滤、排序与分页 (Query Parameters)
 
 对于列表接口，不要把过滤条件写在路径里，而应使用查询参数：
@@ -541,7 +527,7 @@ GET /users/123/posts/456   规范为使用名词小写复数＋分层(每层都�
 ### 总结对比：该选哪一个？
 
 
-|              |          |                |            |            |          |
+|         |     |           |       |       |     |
 | ------------ | -------- | -------------- | ---------- | ---------- | -------- |
 | **规范**       | **通信方式** | **数据格式**       | **优点**     | **缺点**     | **场景**   |
 | **RESTful**  | 请求/响应    | JSON/XML       | 标准化、简单、易缓存 | 容易产生冗余数据   | Web 通用接口 |
@@ -550,12 +536,6 @@ GET /users/123/posts/456   规范为使用名词小写复数＋分层(每层都�
 | **SOAP**     | 请求/响应    | XML            | 极其严谨、支持事务  | 沉重、解析慢、难开发 | 金融、遗留系统  |
 | **Webhooks** | 异步推送     | JSON/XML       | 实时、省资源     | 调试难、需外网 IP | 异步通知、自动化 |
 
-
-&nbsp;
-
-&nbsp;
-
-&nbsp;
 
 ---
 
@@ -593,8 +573,6 @@ Spring Boot 作为后端开发框架时，功能强大且使用便捷，主要�
 
 ## SpringBoot的体系结构
 
-![Spring Boot Architecture](https://www.cainiaojc.com/static/upload/210423/1633000.png)
-
 **展示层:** 表示层负责处理HTTP请求，将JSON参数转换为对象，并对请求进行身份验证并将其传输到业务层。简而言之，它由**视图**即前端部分组成。
 
 **业务层:** 业务层处理所有**业务逻辑** >。它由服务类组成，并使用数据访问层提供的服务。它还执行**授权**和**验证**。
@@ -604,7 +582,5 @@ Spring Boot 作为后端开发框架时，功能强大且使用便捷，主要�
 **数据库层:** 在数据库层中， **CRUD** (创建，检索，更新，删除）
 
 ## **Spring Initializr**
-
-&nbsp;
 
 **Spring Initializr是Spring guan官方提供的jvm项目脚手架工具，可以一键生成规范的Spring Boot项目框架，**它提供了用于创建基于JVM的项目的可扩展API。
