@@ -20,7 +20,7 @@
 
  
 
-##### 2.创建完成后，直接运行项目启动文件 **[Demo1Application.java](http://Demo1Application.java)** 出现报错 **java: 错误: 不支持发行版本 5**
+##### 2.创建完成后，直接运行项目启动文件 **[Demo1Application.java](http://Demo1Application.java)**（Demo1是项目名）出现报错 **java: 错误: 不支持发行版本 5**
 
    这是一个环境配置错误，因为springboot 3.x.x强制使用更高的版本导致编译版本出现错误（使用了低版本）
 
@@ -30,6 +30,14 @@
 
  
 
-## 2.
+## 2.创建文件
+
+项目结构如下
+
+![image.png](https://raw.githubusercontent.com/311sad/1/main/94986408-4939-4e4b-a76f-cefa602df9e0.png?token=BBQZXCBLPHTWF2ZBKSAP4SLJWUODU)
+
+在templates文件夹中创建一个html文件再在启动文件夹创建一个test文件
+
+ 
 
  
