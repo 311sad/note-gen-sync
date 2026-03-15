@@ -106,7 +106,42 @@ public class Student {
 }
 ```
 
- 
+### 3.服务层建立
+
+新建一个sevice包与启动项目文件同层，按照面向接口的编译习惯先创建一个接口文件StudentSevice定义服务层需要的函数，再在StudentSeviceImpl中继承实现
+
+```
+StudentSevice
+package com.example.studentssystem.sevice;
+
+import com.example.studentssystem.dao.Student;
+
+public interface StudentService {
+    public Student getStudentById(long id);
+}
+
+StudentSeviceImpl
+package com.example.studentssystem.sevice;
+
+import com.example.studentssystem.dao.Student;
+import com.example.studentssystem.dao.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class StudentSeviceImpl implements StudentService{
+    @Autowired
+    private StudentRepository studentRepository;//声明一个DAO层对象方便调用DAO层方法
+    @Override
+    public Student getStudentById(long id) {
+        return studentRepository.findById(id).orElseThrow(RuntimeException::new);
+        //服务层调用DAO层方法,若失败则抛出超时异常
+    }
+}
+
+```
+
+`@Autowired` 是 Spring 框架中的一个注解，用于实现依赖注入（Dependency Injection）。它的主要作用是让 Spring 容器自动将匹配的 Bean 注入到需要的地方，比如将 `StudentRepository` 注入到 `StudentService` 类中。
 
  
 
