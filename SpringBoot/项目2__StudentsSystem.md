@@ -83,7 +83,12 @@ public interface StudentRepository extends JpaRepository {
 
 #### 新建Student类作数据库映射
 
+新建一个Student.java作为数据库映射的对象,需要在定义时附加上Getter与Setter方法(**可以通过alt+insert快捷键调出Generate界面创建**)
+
+Student.java
+
 ```
+
 package com.example.studentssystem.dao;
 
 import jakarta.persistence.*;
@@ -103,7 +108,39 @@ public class Student {
     @Column(name = "emial")
     private String emial;
 
+    public String getEmial() {
+        return emial;
+    }
+
+    public void setEmial(String emial) {
+        this.emial = emial;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
 }
+
 ```
 
 #### 连接mysql数据库
