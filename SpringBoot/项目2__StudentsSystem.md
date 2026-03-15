@@ -108,7 +108,19 @@ public class Student {
 
 #### 连接mysql数据库
 
-在resource文件夹中打开[application.properties](http://application.properties)项目工程问剪
+在resource文件夹中打开[application.properties](http://application.properties)项目工程文件
+
+输入以下内容
+
+```
+spring.application.name=StudentsSystem
+spring.datasource.url=jdbc:mysql://localhost:3306/test?characterEncoding=utf-8
+spring.datasource.username=root（账户）
+spring,datasource.password=zjp123456（密码）
+
+```
+
+可以自己先初始化一下数据库
 
 ### 3.服务层建立
 
@@ -146,6 +158,38 @@ public class StudentSeviceImpl implements StudentService{
 ```
 
 `@Autowired` 是 Spring 框架中的一个注解，用于实现依赖注入（Dependency Injection）。它的主要作用是让 Spring 容器自动将匹配的 Bean 注入到需要的地方，比如将 `StudentRepository` 注入到 `StudentService` 类中。
+
+### 4.Controller层
+
+Controller层作为与前端的接口提供api路径
+
+建立Controller包，再建立StudentController.java
+
+```
+StudentController.java
+package com.example.studentssystem.controller;
+
+import com.example.studentssystem.dao.Student;
+import com.example.studentssystem.sevice.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class StudentController {
+    @Autowired
+    private StudentService studentService;
+
+    @GetMapping("/student/{id}")
+    public Student getStudentById(@PathVariable long id){
+        return  studentService.getStudentById(id);
+    }
+}
+
+```
+
+ 
 
  
 
