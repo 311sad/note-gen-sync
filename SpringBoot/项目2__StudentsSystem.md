@@ -106,6 +106,10 @@ public class Student {
 }
 ```
 
+#### 连接mysql数据库
+
+在resource文件夹中打开[application.properties](http://application.properties)项目工程问剪
+
 ### 3.服务层建立
 
 新建一个sevice包与启动项目文件同层，按照面向接口的编译习惯先创建一个接口文件StudentSevice定义服务层需要的函数，再在StudentSeviceImpl中继承实现
