@@ -157,7 +157,23 @@ spring,datasource.password=zjp123456（密码）
 
 ```
 
+以下是标准模板
+
+```
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+# 注意把下面的 你的数据库名、你的账号、你的密码 换成真实的，而且=后面千万别加多余的空格
+spring.datasource.url=jdbc:mysql://localhost:3306/你的数据库名?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+spring.datasource.username=root
+spring.datasource.password=你的密码
+```
+
 可以自己先初始化一下数据库
+
+## 注意!!!配置文件里的语句不能多加哪怕一个空格,还有要记得在pom文件中引入mysql-connector-j依赖包,否则会报错:
+
+## ***无法加载驱动程序类:com.mysql.cj.jdbc.Driver***
+
+ 
 
 ### 3.服务层建立
 
