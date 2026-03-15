@@ -43,7 +43,26 @@ public class TestController {
 
 ### 2.数据库建立
 
-打开mysql命令行创建学生表
+打开mysql命令行创建数据库与学生表
+
+建库语句
+
+```
+CREATE DATABASE test
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+建表语句
+CREATE TABLE student (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  age INT
+);
+```
+
+记得把之前注释掉的jpa依赖注释回来。
+
+ 
 
  
 
