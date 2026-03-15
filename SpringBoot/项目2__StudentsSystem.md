@@ -62,9 +62,49 @@ CREATE TABLE student (
 
 记得把之前注释掉的jpa依赖注释回来。
 
- 
+#### 创建dao包用作数据库相关操作
 
- 
+在dao包下新建一个StudentRepository接口,用于继承JpaRepository接口中的方法,是一些操作数据库的泛型方法,它提供了一系列常用的 CRUD方法.
+
+使用JpaRepository的步骤为:定义实体类(用@Entity标识)、创建Repositoty接口继承jpa、最后在控制层或服务层注入并使用。
+
+```
+package com.example.studentssystem.dao;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface StudentRepository extends JpaRepository {
+    
+}
+
+```
+
+#### 新建Student类作数据库映射
+
+```
+package com.example.studentssystem.dao;
+
+import jakarta.persistence.*;
+
+import static jakarta.persistence.GenerationType.IDENTITY;
+
+@Entity        //表识主体
+@Table(name = "student") //标识映射对应表
+public class Student {
+    @Id   //作用是表示主键
+    @GeneratedValue(strategy = IDENTITY)
+    private long id;
+    @Column(name = "name") //映射表中对应属性，有的时候类中名与表属性名不同
+    private String name;
+    @Column(name = "age")
+    private int age;
+    @Column(name = "emial")
+    private String emial;
+
+}
+```
 
  
 
