@@ -153,7 +153,7 @@ public class Student {
 spring.application.name=StudentsSystem
 spring.datasource.url=jdbc:mysql://localhost:3306/test?characterEncoding=utf-8
 spring.datasource.username=root（账户）
-spring,datasource.password=zjp123456（密码）
+spring.datasource.password=zjp123456（密码）
 
 ```
 
