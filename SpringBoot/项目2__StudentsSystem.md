@@ -105,15 +105,15 @@ public class Student {
     private String name;
     @Column(name = "age")
     private int age;
-    @Column(name = "emial")
-    private String emial;
+    @Column(name = "email")
+    private String email;
 
-    public String getEmial() {
-        return emial;
+    public String getEmail() {
+        return email;
     }
 
-    public void setEmial(String emial) {
-        this.emial = emial;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public int getAge() {
@@ -242,9 +242,13 @@ public class StudentController {
 
 ```
 
- 
+现在配置好了基本的 查找信息与方法,尝试着运行并访问http://localhost:8080/student/1
 
- 
+### 问题:
+
+java.sql.SQLSyntaxErrorException: Unknown column 's1_0.emial' in 'field list'  数据库看不懂emial,原因是**拼写错误**
+
+***无法加载驱动程序类:com.mysql.cj.jdbc.Driver  原因:配置文件中.拼成,了***
 
  
 
