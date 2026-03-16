@@ -1,1 +1,27 @@
-Cnwg6aG65bqPICB8IOWGheWuuSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHwg6YeN6KaB56iL5bqmICB8IOW7uuiuruaOjOaPoeeoi+W6piAgICAgICAgICAgICAgIHwg6aKE6K6h6ZyA6KaB5pe26Ze077yI5q+P5aSpMi00aO+8iSB8IDIwMjUtMjAyNiDnibnliKvmj5DphpIgICAgICAgICAgICAgIHwKfCAtLS0gfCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHwgLS0tLS0gfCAtLS0tLS0tLS0tLS0tLS0tLS0tLSB8IC0tLS0tLS0tLS0tLS0tIHwgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHwKfCAxICAgfCBKYXZhIOWfuuehgOivreazlSAgICAgICAgICAgICAgICAgICAgICAgICAgfCDimIXimIXimIXimIXimIUgfCDpnZ7luLjnhp/nu4MgICAgICAgICAgICAgICAgIHwgMuKAkzQg5ZGoICAgICAgICAgIHwg5b+F6aG7ICAgICAgICAgICAgICAgICAgICAgICAgICB8CnwgMiAgIHwg6Z2i5ZCR5a+56LGh77yIT09Q77yJ5qC45b+D5oCd5oOzICAgICAgICAgICAgICAgICAgICAgIHwg4piF4piF4piF4piF4piFIHwg6IO95omL5YaZ77yM6IO96Kej6YeK5riF5qWaICAgICAgICAgICAgfCDljIXlkKvlnKjkuIrpnaIgICAgICAgICAgfCDlv4XpobsgICAgICAgICAgICAgICAgICAgICAgICAgIHwKfCAzICAgfCAqKumbhuWQiOahhuaetiArIOazm+WeiyoqICAgICAgICAgICAgICAgICAgICAgIHwg4piF4piF4piF4piF4piFIHwg54af57uD5L2/55So5omA5pyJ5bi455So6ZuG5ZCIICAgICAgICAgICB8IDHigJMyIOWRqCAgICAgICAgICB8IOW/hemhuyAgICAgICAgICAgICAgICAgICAgICAgICAgfAp8IDQgICB8ICoqTGFtYmRhICsgU3RyZWFtIEFQSSoqICAgICAgICAgICAgfCDimIXimIXimIXimIXimIYgfCDml6XluLjlvIDlj5Hog73nhp/nu4PlhpkgICAgICAgICAgICAgfCAx4oCTMiDlkaggICAgICAgICAgfCAqKumdnuW4uOmHjeimgSoq77yIU3ByaW5nIEJvb3QgM+WIsOWkhOmDveaYr++8iSB8CnwgNSAgIHwgKirlvILluLjlpITnkIYqKu+8iHRyeS13aXRoLXJlc291cmNlc+OAgeiHquWumuS5ieW8guW4uO+8iSB8IOKYheKYheKYheKYheKYhiB8IOeGn+e7gyAgICAgICAgICAgICAgICAgICB8IOWHoOWkqSAgICAgICAgICAgICB8IOW/hemhuyAgICAgICAgICAgICAgICAgICAgICAgICAgfAp8IDYgICB8ICoqTWF2ZW4qKu+8iOaIlkdyYWRsZe+8iSAgICAgICAgICAgICAgICAgfCDimIXimIXimIXimIXimIUgfCDkvJrmlLlwb20ueG1s44CB5L6d6LWW566h55CG44CB5omTamFy5YyFIHwgMSDlkaggICAgICAgICAgICB8ICoqTWF2ZW4g5pu05o6o6I2Q5paw5omL5YWI5a2mKiogICAgICAgICAgIHwKfCA3ICAgfCAqKkhUVFAg5Z+656GAICsgUkVTVGZ1bCDpo47moLwqKiAgICAgICAgICAgfCDimIXimIXimIXimIXimIYgfCDnn6XpgZPluLjop4HnirbmgIHnoIHjgIHor7fmsYLmlrnms5XjgIFKU09OICAgIHwgM+KAkzcg5aSpICAgICAgICAgIHwg5b+F6aG777yI5Yeg5LmO5omA5pyJ546w5Luj6aG555uu6YO95pivUkVTVCBBUEnvvIkgICAgICB8CnwgOCAgIHwg5Z+656GA5YWz57O75Z6L5pWw5o2u5bqT77yITXlTUUwvUG9zdGdyZVNRTO+8iSsg5Z+65pysU1FMICB8IOKYheKYheKYheKYheKYhiB8IOS8muWGmUNSVUTjgIHogZTooajjgIHntKLlvJUgICAgICAgICB8IDHigJMzIOWRqCAgICAgICAgICB8IOW8uueDiOW7uuiuriAgICAgICAgICAgICAgICAgICAgICAgIHwKfCA5ICAgfCBTcHJpbmcg5qC45b+D5oCd5oOz77yI5LiN5YaZ5Luj56CB5Lmf6KGM5YWI55CG6Kej77yJICAgICAgICAgICAgIHwg4piF4piF4piF4piG4piGIHwg55+l6YGTIElPQ+OAgURJ44CBQU9QIOaYr+S7gOS5iOaEj+aAnSAgfCAz4oCTNyDlpKnnkIborrogICAgICAgIHwg55CG6Kej5Li65Li7ICAgICAgICAgICAgICAgICAgICAgICAgfAp8IDEwICB8ICoqSW50ZWxsaUogSURFQSoqIOeGn+e7g+S9v+eUqCAgICAgICAgICAgICB8IOKYheKYheKYheKYheKYhiB8IOiwg+ivleOAgeW/q+aNt+mUruOAgUxpdmUgVGVtcGxhdGUgfCDmjIHnu63kvJjljJYgICAgICAgICAgIHwg5by654OI5o6o6I2Q55SoIElERUEgICAgICAgICAgICAgICAgICB8CgoKIyMjIOaOqOiNkOeahOWtpuS5oOi3r+W+hO+8iDIwMjUtMjAyNiDmr5TovoPmlrDnmoToioLlpY/vvIkKCjEuIOWFiOaKiiAqKkphdmEgMTcvMjEqKiDln7rnoYAgKyBMYW1iZGEvU3RyZWFtIOi/h+S4gOmBje+8iDHigJMy5Liq5pyI77yJCjIuIOWtpiDkvJrnlKggKipNYXZlbiArIFNwcmluZyBJbml0aWFsaXpyKiog5b+r6YCf55Sf5oiQ6aG555uu77yI5a6Y572R5oiWIFtzdGFydC5zcHJpbmcuaW9dKGh0dHA6Ly9zdGFydC5zcHJpbmcuaW8p77yJCjMuIOebtOaOpeS4iuaJiyAqKlNwcmluZyBCb290IDMueCoqIOWumOaWueaWh+ahoyDmiJYg5LiL6Z2i6L+Z5Lqb5a6e5oiY5ZCR5pWZ56iL6aG65bqP77yaCiAgLSDnrKzkuIDlkajvvJrln7rnoYDnr4fvvIhIZWxsbyBXb3JsZCDihpIgUkVTVCBBUEkg4oaSIOmFjee9ruivu+WPliDihpIg5aSa546v5aKD77yJCiAgLSDnrKzkuozlkajvvJpTcHJpbmcgQm9vdCArIE15U1FMICsgSlBBL0hpYmVybmF0Ze+8iOacgOW4uOingee7hOWQiO+8iQogIC0g56ys5LiJ5ZGo77yaQFJlc3RDb250cm9sbGVyQWR2aWNlIOWFqOWxgOW8guW4uOOAgeWPguaVsOagoemqjOOAgeaXpeW/lwogIC0g56ys5Zub5ZGo77yaU3ByaW5nIFNlY3VyaXR5IOWfuuehgO+8iEpXVCDmiJYgU2Vzc2lvbu+8iQogIC0g56ys5LqU5ZGoK++8mlJlZGlz44CB5paH5Lu25LiK5Lyg44CB5o6l5Y+j5paH5qGj77yIT3BlbkFQSS9Td2FnZ2Vy77yJ44CB5Y2V5YWD5rWL6K+VCgombmJzcDs=
+
+| 顺序  | 内容                                 | 重要程度  | 建议掌握程度               | 预计需要时间（每天2-4h） | 2025-2026 特别提醒              |
+| --- | ---------------------------------- | ----- | -------------------- | -------------- | --------------------------- |
+| 1   | Java 基础语法                          | ★★★★★ | 非常熟练                 | 2–4 周          | 必须                          |
+| 2   | 面向对象（OOP）核心思想                      | ★★★★★ | 能手写，能解释清楚            | 包含在上面          | 必须                          |
+| 3   | **集合框架 + 泛型**                      | ★★★★★ | 熟练使用所有常用集合           | 1–2 周          | 必须                          |
+| 4   | **Lambda + Stream API**            | ★★★★☆ | 日常开发能熟练写             | 1–2 周          | **非常重要**（Spring Boot 3到处都是） |
+| 5   | **异常处理**（try-with-resources、自定义异常） | ★★★★☆ | 熟练                   | 几天             | 必须                          |
+| 6   | **Maven**（或Gradle）                 | ★★★★★ | 会改pom.xml、依赖管理、打jar包 | 1 周            | **Maven 更推荐新手先学**           |
+| 7   | **HTTP 基础 + RESTful 风格**           | ★★★★☆ | 知道常见状态码、请求方法、JSON    | 3–7 天          | 必须（几乎所有现代项目都是REST API）      |
+| 8   | 基础关系型数据库（MySQL/PostgreSQL）+ 基本SQL  | ★★★★☆ | 会写CRUD、联表、索引         | 1–3 周          | 强烈建议                        |
+| 9   | Spring 核心思想（不写代码也行先理解）             | ★★★☆☆ | 知道 IOC、DI、AOP 是什么意思  | 3–7 天理论        | 理解为主                        |
+| 10  | **IntelliJ IDEA** 熟练使用             | ★★★★☆ | 调试、快捷键、Live Template | 持续优化           | 强烈推荐用 IDEA                  |
+
+
+### 推荐的学习路径（2025-2026 比较新的节奏）
+
+1. 先把 **Java 17/21** 基础 + Lambda/Stream 过一遍（1–2个月）
+2. 学 会用 **Maven + Spring Initializr** 快速生成项目（官网或 [start.spring.io](http://start.spring.io)）
+3. 直接上手 **Spring Boot 3.x** 官方文档 或 下面这些实战向教程顺序：
+  - 第一周：基础篇（Hello World → REST API → 配置读取 → 多环境）
+  - 第二周：Spring Boot + MySQL + JPA/Hibernate（最常见组合）
+  - 第三周：@RestControllerAdvice 全局异常、参数校验、日志
+  - 第四周：Spring Security 基础（JWT 或 Session）
+  - 第五周+：Redis、文件上传、接口文档（OpenAPI/Swagger）、单元测试
+
+&nbsp;
