@@ -16,7 +16,7 @@
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f3a50904-f63f-45f2-bf6f-a7439f43cd7d.png)这是因为数据库还未创建，只需要将依赖文件（pom）中的数据库依(spring-boot-starter-data-jpa)注释掉就行。
 
-接下来访问[http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。](http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。)
+接下来访问[http://localhost:8080就会出现](http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)[这是因为还没创建api,找不到相应访问路径。](http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。)
 
 [接下来编写一个测试案例TestController.java](http://接下来编写一个测试案例TestController.java)
 
@@ -246,33 +246,120 @@ java.sql.SQLSyntaxErrorException: Unknown column 's1_0.emial' in 'field list'  �
 
 ***无法加载驱动程序类:com.mysql.cj.jdbc.Driver  原因:配置文件中.拼成,了***
 
- 
-
 ## 三、项目提升与改进
 
 ### 1.专门用于返回前端数据的对象
 
-     **为什么需要这样一个对象？**   
+###  为什么需要这样一个对象？  
 
   **在实际开发中，后端如果返回直接的Student对象，会有数据泄露的安全隐患，就算是加密的数据也不能直接返回前端（如密码），也会有一些不必要的传输，这样一个对象可以起到过滤的作用，只返回前端需要的数据。**
-
- 
 
     **怎么设计？**
 
 **只需要新建一个对象类（该项目中为DTO），在服务层获取student对象时转化成DTO对象再返回给前端就行。**
 
- 
+     
 
- 
+若要在前端返回额外的数据，只要在DTO中增设一个变量，再编写其G和S的代码即可。
 
- 
+可使用@JsonPropertyOrder({"id", "name", "email", "age"})注释让其按指定顺序输出
 
- 
+**一般使用与服务层，转换对象**
 
- 
+### 2.Response类
 
- 
+该类用于返回请求情况信息，让其将返回的DTO类再包装，多返回请求成功与失败的信息
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d9822714-3b17-4c61-bf34-2edd8920a22b.png)Response.java
+
+```
+package com.example.studentssystem;
+
+public class Response <T>{
+    private T data;
+    private boolean success;
+    private String errorMeg;
+    public static <T> Response<T> newSuccess(T data){
+        Response<T> response = new Response<T>();
+        response.setSuccess(true);
+        response.setData(data);
+        return response;
+    }
+    public static Response<Void> newFail(String errorMeg){
+        Response<Void> response = new Response<Void>();
+        response.setSuccess(false);
+        response.setErrorMeg(errorMeg);
+        return response;
+    }
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+
+    public String getErrorMeg() {
+        return errorMeg;
+    }
+
+    public void setErrorMeg(String errorMeg) {
+        this.errorMeg = errorMeg;
+    }
+}
+
+```
+
+**一般用于控制层包装，需要和异常检查配合使用**
+
+```
+@GetMapping("/student/{id}")
+    public Response<StudentDTO> getStudentById(@PathVariable long id){
+
+        return  Response.newSuccess(studentService.getStudentById(id));
+    }
+```
+
+### 3.其他方法的编写
+
+由于浏览器无法主动发送post等请求所以使用Postman软件
+
+Controller层
+
+```
+@PostMapping("/student")
+    public Response<Long> addnewStudent(@RequestBody Student student){
+        //前端发送信息给后端，不需要发送过滤后的，后端只要返回成功与否或者Id即可
+        return Response.newSuccess(studentService.addnewStudent(student));
+    }
+```
+
+Sevice层
+
+```
+public Long addnewStudent(Student student){
+        List<Student> studentList= studentRepository.findByEmail(student.getEmail());
+        if(!studentList.isEmpty()){
+            throw new IllegalStateException("email already exist");
+        }
+        return studentRepository.save(student).getId();
+    }
+```
+
+在dao层的StudentRepository中要声明
+
+```
+List<Student> findByEmail(String email);
+    // 根据Jpa的特性只要在这里写一个findBy方法它就会自动生成相关的SQL语句，不用自己手写
+```
 
  
 
