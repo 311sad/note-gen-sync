@@ -250,15 +250,15 @@ java.sql.SQLSyntaxErrorException: Unknown column 's1_0.emial' in 'field list'  �
 
 ### 1.专门用于返回前端数据的对象
 
-###  为什么需要这样一个对象？  
+### 为什么需要这样一个对象？
 
   **在实际开发中，后端如果返回直接的Student对象，会有数据泄露的安全隐患，就算是加密的数据也不能直接返回前端（如密码），也会有一些不必要的传输，这样一个对象可以起到过滤的作用，只返回前端需要的数据。**
 
-    **怎么设计？**
+```
+**怎么设计？**
+```
 
 **只需要新建一个对象类（该项目中为DTO），在服务层获取student对象时转化成DTO对象再返回给前端就行。**
-
-     
 
 若要在前端返回额外的数据，只要在DTO中增设一个变量，再编写其G和S的代码即可。
 
@@ -344,6 +344,8 @@ Controller层
 
 Sevice层
 
+应该再多加一些异常判断，比如name不能为空
+
 ```
 public Long addnewStudent(Student student){
         List<Student> studentList= studentRepository.findByEmail(student.getEmail());
@@ -360,6 +362,159 @@ public Long addnewStudent(Student student){
 List<Student> findByEmail(String email);
     // 根据Jpa的特性只要在这里写一个findBy方法它就会自动生成相关的SQL语句，不用自己手写
 ```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/fca51362-3f5f-4e99-90da-9d158c31a879.png)访问成功。
+
+删除：
+
+```
+@DeleteMapping("/student/{id}")
+    public void deleteStudentById(@PathVariable long id){
+        studentService.deleteStudentById(id);
+    }
+```
+
+更新
+
+C
+
+```
+@PathVariable是在给的资源路径上找值
+@RequestParam 是 SpringMVC/SpringBoot 中用于绑定 HTTP 请求参数到控制器方法参数的注解，required = false 表示该请求参数非必填—— 客户端调用接口时可以不传这个参数，程序不会抛出「参数缺失」的异常
+```
+
+```
+@PutMapping("/student/{id}")
+    public Response<StudentDTO> updateStudentById(@PathVariable long id ,@RequestParam(required = false) String name,
+                                                  @RequestParam(required = false) String email){
+        return Response.newSuccess(studentService.updateStudentById(id,name,email));
+    }
+
+```
+
+S
+
+```
+@Transactional的作用是表识该方法为事务，中间一步失败会触发回滚
+```
+
+```
+@Override
+    @Transactional
+    public StudentDTO updateStudentById(long id, String name, String email) {
+        Student studentInDB=studentRepository.findById(id).orElseThrow(()->new IllegalArgumentException("Student not found"));
+        if(StringUtils.hasLength(name)&&!studentInDB.getName().equals(name)){
+            studentInDB.setName(name);
+        }
+        if(StringUtils.hasLength(email)&&!studentInDB.getEmail().equals(email)){
+            studentInDB.setEmail(email);
+        }
+
+        return studentRepository.save(studentInDB).convertStudent();
+    }
+```
+
+### 问题： 
+
+1.在使用postman进行put请求的发送时，为什么一定要使用form-data，raw的json数据就无法达成更新的效果？
+
+ 
+
+
+| 维度               | Form Data（表单数据）                                                                 | Raw（原始数据）                                                            |
+| ---------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **数据格式**         | 键值对（key=value），按特定规则编码（如 multipart/form-data、application/x-www-form-urlencoded） | 纯文本字符串，可自定义格式（JSON/XML/Plain Text 等）                                 |
+| **编码方式**         | 数据被分割成 “段”，带分隔符，支持文件上传                                                          | 无特殊编码，直接传输原始文本                                                       |
+| **Content-Type** | 常见：1. application/x-www-form-urlencoded（普通表单）2. multipart/form-data（含文件）      | 随内容变化：1. application/json（JSON）2. text/xml（XML）3. text/plain（纯文本） |
+| **适用场景**         | 1. 前端表单提交（如登录、注册）2. 上传文件 / 图片3. 简单键值对参数传递                                     | 1. 传递复杂结构数据（如嵌套 JSON）2. 对接 RESTful API3. 传输 XML / 自定义文本            |
+| **后端接收方式**       | SpringBoot 中用`@RequestParam`/`@RequestPart`接收                                   | SpringBoot 中用`@RequestBody`接收                                        |
+
+
+form-data的普通表单：username=张三&age=25&address.province=广东省&[address.city](http://address.city)=深圳市
+
+含文件/复杂表单：
+
+```
+// Form Data（multipart/form-data）的请求体内容
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="username"
+
+张三
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="age"
+
+25
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="avatar.png"
+Content-Type: image/png
+
+// 这里是文件的二进制内容（看不到明文）
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+```
+
+与raw的json完全不一样
+
+前端的方式
+
+```
+// 前端Axios调用Form Data接口
+// 1. 创建FormData对象（核心）
+const formData = new FormData();
+// 2. 添加键值对（仅支持扁平结构，嵌套需拆分为多级键）
+formData.append("username", "张三");
+formData.append("age", 25);
+formData.append("address.province", "广东省"); // 模拟嵌套（后端需特殊处理）
+// 3. 可选：添加文件
+// formData.append("file", document.getElementById("fileInput").files[0]);
+
+// 发送请求
+axios({
+  url: "/api/login",
+  method: "POST",
+  data: formData, // 直接传FormData对象
+  // 无需手动设Content-Type（Axios会自动加multipart/form-data和boundary）
+  headers: {
+    "Content-Type": "multipart/form-data" // 可省略，自动生成
+  }
+}).then(res => {
+  console.log(res.data);
+});
+```
+
+Raw
+
+```
+// 前端Axios调用Raw(JSON)接口
+axios({
+  url: "/api/saveUser",
+  method: "POST",
+  // 直接传JSON对象（Axios会自动转为JSON字符串）
+  data: {
+    username: "张三",
+    age: 25,
+    address: {
+      province: "广东省",
+      city: "深圳市"
+    }
+  },
+  // Content-Type自动设为application/json（可省略）
+  headers: {
+    "Content-Type": "application/json"
+  }
+}).then(res => {
+  console.log(res.data);
+});
+```
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
 
  
 
