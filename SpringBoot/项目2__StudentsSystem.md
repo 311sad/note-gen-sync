@@ -16,11 +16,9 @@
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f3a50904-f63f-45f2-bf6f-a7439f43cd7d.png)这是因为数据库还未创建，只需要将依赖文件（pom）中的数据库依(spring-boot-starter-data-jpa)注释掉就行。
 
-接下来访问http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。
+接下来访问[http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。](http://localhost:8080就会出现![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/60e98d54-56a8-4b42-a2d6-22641fa64778.png)这是因为还没创建api,找不到相应访问路径。)
 
 [接下来编写一个测试案例TestController.java](http://接下来编写一个测试案例TestController.java)
-
- 
 
 ```
 package com.example.studentssystem;
@@ -37,7 +35,7 @@ public class TestController {
 }
 ```
 
-访问http://localhost:8080/hello就会有hello字符串 
+访问[http://localhost:8080/hello就会有hello字符串](http://localhost:8080/hello就会有hello字符串) 
 
 #### 注意:普通数据类型不会转化为json数组对象(如:List列表就会),这是RestController中的Rest的作用
 
@@ -173,8 +171,6 @@ spring.datasource.password=你的密码
 
 ## ***无法加载驱动程序类:com.mysql.cj.jdbc.Driver***
 
- 
-
 ### 3.服务层建立
 
 新建一个sevice包与启动项目文件同层，按照面向接口的编译习惯先创建一个接口文件StudentSevice定义服务层需要的函数，再在StudentSeviceImpl中继承实现
@@ -242,7 +238,7 @@ public class StudentController {
 
 ```
 
-现在配置好了基本的 查找信息与方法,尝试着运行并访问http://localhost:8080/student/1
+现在配置好了基本的 查找信息与方法,尝试着运行并访问[http://localhost:8080/student/1](http://localhost:8080/student/1)
 
 ### 问题:
 
@@ -252,35 +248,19 @@ java.sql.SQLSyntaxErrorException: Unknown column 's1_0.emial' in 'field list'  �
 
  
 
- 
+## 三、项目提升与改进
+
+### 1.专门用于返回前端数据的对象
+
+     **为什么需要这样一个对象？**   
+
+  **在实际开发中，后端如果返回直接的Student对象，会有数据泄露的安全隐患，就算是加密的数据也不能直接返回前端（如密码），也会有一些不必要的传输，这样一个对象可以起到过滤的作用，只返回前端需要的数据。**
 
  
 
- 
+    **怎么设计？**
 
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
+**只需要新建一个对象类（该项目中为DTO），在服务层获取student对象时转化成DTO对象再返回给前端就行。**
 
  
 
