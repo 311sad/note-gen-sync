@@ -375,8 +375,6 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 
 **http与https的区别在哪？   https的安全性更高，为加密传输，需要证书**
 
-
-
 ### HTTP的URL
 
 ![1000024234](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2FSpringBoot%2Fimages%2Fd81239c9-8dbb-4605-a15f-9f659367d2a1.1000024234)
