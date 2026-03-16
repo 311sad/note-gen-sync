@@ -375,6 +375,12 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 
 **http与https的区别在哪？   https的安全性更高，为加密传输，需要证书**
 
+
+
+### HTTP的URL
+
+![1000024234](http://asset.localhost/%2Fdata%2Fuser%2F0%2Fcom.codexu.NoteGen%2Farticle%2FSpringBoot%2Fimages%2Fd81239c9-8dbb-4605-a15f-9f659367d2a1.1000024234)
+
 ### HTTP 的基本特点
 
 - **请求/响应模型**：总是由客户端发起请求，服务器做出响应。
@@ -461,18 +467,18 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 | 类别     | 码   | 含义                    | 你最可能遇到的场景                  |
 | ------ | --- | --------------------- | -------------------------- |
 | 2xx    | 200 | OK                    | GET/POST 成功                |
-|   | 201 | Created               | POST 创建资源成功（常带 Location 头） |
-|   | 204 | No Content            | DELETE/PUT 成功，不返回 body     |
+| &nbsp; | 201 | Created               | POST 创建资源成功（常带 Location 头） |
+| &nbsp; | 204 | No Content            | DELETE/PUT 成功，不返回 body     |
 | 3xx    | 301 | Moved Permanently     | 永久重定向（SEO 友好）              |
-|   | 304 | Not Modified          | 缓存有效，浏览器直接用本地缓存            |
+| &nbsp; | 304 | Not Modified          | 缓存有效，浏览器直接用本地缓存            |
 | 4xx    | 400 | Bad Request           | 参数错误、JSON 格式错              |
-|   | 401 | Unauthorized          | 未登录 / Token 过期             |
-|   | 403 | Forbidden             | 登录了但没权限                    |
-|   | 404 | Not Found             | 资源不存在                      |
-|   | 429 | Too Many Requests     | 触发限流                       |
+| &nbsp; | 401 | Unauthorized          | 未登录 / Token 过期             |
+| &nbsp; | 403 | Forbidden             | 登录了但没权限                    |
+| &nbsp; | 404 | Not Found             | 资源不存在                      |
+| &nbsp; | 429 | Too Many Requests     | 触发限流                       |
 | 5xx    | 500 | Internal Server Error | 服务器代码崩了                    |
-|   | 502 | Bad Gateway           | 网关/负载均衡器问题                 |
-|   | 503 | Service Unavailable   | 服务器维护或过载                   |
+| &nbsp; | 502 | Bad Gateway           | 网关/负载均衡器问题                 |
+| &nbsp; | 503 | Service Unavailable   | 服务器维护或过载                   |
 
 
 ### 4.无状态问题的解决方案：Cookie 与 Session
@@ -486,7 +492,7 @@ http1.0为短连接（非持久连接）（请求完直接断开，每次都要�
 由于http请求是无状态的，其实现服务器的负载均衡就变得容易
 
 
-|                   |        |       |     |       |
+| &nbsp;                 | &nbsp;      | &nbsp;     | &nbsp;   | &nbsp;     |
 | ---------------------- | ----------- | ---------- | -------- | ---------- |
 | **方案**                 | **状态存储在哪里** | **负载均衡效果** | **可扩展性** | **复杂度**    |
 | **会话保持 (Sticky)**      | 单台服务器内存     | 一般         | 差        | 低          |
@@ -527,7 +533,7 @@ GET /users/123/posts/456   规范为使用名词小写复数＋分层(每层都�
 ### 总结对比：该选哪一个？
 
 
-|         |     |           |       |       |     |
+| &nbsp;       | &nbsp;   | &nbsp;         | &nbsp;     | &nbsp;     | &nbsp;   |
 | ------------ | -------- | -------------- | ---------- | ---------- | -------- |
 | **规范**       | **通信方式** | **数据格式**       | **优点**     | **缺点**     | **场景**   |
 | **RESTful**  | 请求/响应    | JSON/XML       | 标准化、简单、易缓存 | 容易产生冗余数据   | Web 通用接口 |
