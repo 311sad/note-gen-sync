@@ -131,3 +131,5 @@ Cookie在浏览器中的属性有name，value，domain（域名）与Path结合�
 获取所有Cookie：request.getCookies()    只提供了一种获取Cookie的方法 返回的是Cookie数组
 
 一般的Cookie是根据浏览器存在的，关闭浏览器后Cooies会消失（max－age默认为－1，即关闭浏览器销毁），关闭服务器Cookies不会消失。Cookie是浏览器技术，与服务器无关，但他有存活时间，可用cookie.setMaxAge(<value>),value有三种取值，0表示删除cookie，负数表示浏览器关闭删除，正数表示指定秒数后删除，7天（7＊24＊60＊60）。
+
+想要删除原有cookie可以重新设置一个name相同的cookie，修改maxage值为为什么后重新加入。
