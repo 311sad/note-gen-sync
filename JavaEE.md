@@ -124,4 +124,10 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 
    Cookie
 
-![1000024279](images/e1448e42-3754-4fd3-8fb3-29372985f341.1000024279)
+![1000024279](images/e1448e42-3754-4fd3-8fb3-29372985f341.1000024279)Cookies存放在浏览器中是不安全的，且浏览器给Cookie的空间只有4KB。
+
+Cookie在浏览器中的属性有name，value，domain（域名）与Path结合可判断是否为该网址的Cookie（你不能拿QQ的账号密码登微信），Max－age是最多存活时间（失效时间）（如：七天免登录），Size：占用的内存大小
+
+获取所有Cookie：request.getCookies()    只提供了一种获取Cookie的方法 返回的是Cookie数组
+
+一般的Cookie是根据浏览器存在的，关闭浏览器后Cooies会消失（max－age默认为－1，即关闭浏览器销毁），关闭服务器Cookies不会消失。Cookie是浏览器技术，与服务器无关，但他有存活时间，可用cookie.setMaxAge(<value>),value有三种取值，0表示删除cookie，负数表示浏览器关闭删除，正数表示指定秒数后删除。
