@@ -97,4 +97,4 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 也可以使用一句代替response.setContentType("text/html;charset=UTF-8");
 ```
 
-&nbsp;
+字节流同理
