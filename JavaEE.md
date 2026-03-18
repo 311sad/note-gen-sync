@@ -1,0 +1,65 @@
+Tomcat
+
+概述：是一个可以部署在本地的运行Java程序的应用web服务器，本质是一个轻量级的web容器，用来存放用户的代码
+
+特点：开源，免费，技术先进，稳定，轻量级
+
+目录结构：
+
+![1000024244](images/19aa527f-df27-4b1b-a567-eb33aae68dcd.1000024244)需要被访问的web文件需要放在webapps文件夹下，否则无法被访问
+
+Servlet(后端技术，要懂)
+
+含义：是Server与Applet的缩写，是服务端小程序，是一种符合Serverlet标准的，用于开发动态Web资源的Java类，但没有main()方法，就是编写了交给别人调用的api库，他的创建使用销毁都由Sevlet容器(如Tomcat)决定
+
+![1000024247](images/22c4fdb9-e1e8-44ac-a2d4-1f76af3bbe62.1000024247)
+
+在idea中创建web项目，配置服务器，修改项目路径(也叫站点名，是写在URL中的)
+
+  创建Servlet类，要符合Sevlet规范即继承HttpSevlet类
+
+ ![1000024249](images/f3da769f-df26-4091-bf8f-e4c24358e65f.1000024249)sevice方法在Servlet被访问时自动调用，重写后的Service方法需要用@WebService修饰Servlet类，以方便浏览器通过项目路劲/修饰路劲找到web资源，与springboot的@GetMapping差不多
+
+![1000024253](images/112959d7-13d2-4b69-bf1d-ec23da693a37.1000024253)原生的service()中有转入处理多种请求方法(doGet，doPost等)的判断重写后会覆盖掉，就是所以请求都能处理。
+
+```
+  Service的工作流程
+```
+
+找主机，匹配路径，创建并初始化对象，调用service()函数，返回响应消息
+
+1. 通过请求头找到主机
+2. 通过请求行找到访问路径(项目路径+资源路径)
+3. 通过资源路径在配置(服务器)中匹配到真实路径
+4. 服务器创建一个servlet对象(如果是第一次访问，创建servlet对象实例时还会调用初始化函数init())
+5. 调用service(request，response)方法来处理请求与响应操作
+6. 调用完成后，服务器将response缓冲区的数据取出，以http的响应格式发送回客户端(浏览器)
+  Servlet的生命周期
+
+init()、service()和destroy()方法都会被容器自动调用(不是用户手动调用)，区别在于时机，与service方法可被调用多次而其他两个只在特定时期被调用一次
+
+![1000024257](images/65439abe-3147-468b-8acc-f2f0b2bc8461.1000024257)servlet对象是Tomcat服务器被启用时就会创立(前台员工)，每当客户端发送一个http情求过来时会建立一个httpservletrequest对象(请求表单)接收信息给servlet对象处理(请求消息存放在该对象中)，这时候会建立一个httpservletresponse对象(回执单，处理完后的)，处理结果存放在response的缓冲区，接下来由servlet调用该对象中相关方法生成响应消息，结束后由服务器以http格式发回。以上过程对应的是工作流程的第4步
+
+！！**注意**：HttpServlrt是Servlet的子接口(其他同理)，这是为了更好地应对未来可能出现的其他协议，只要继承Servlet接口即可使用
+
+![1000024260](images/f1fd6209-1f58-4833-aa30-963e62fa83ca.1000024260)7.httpservlet调用httpservletresponse中的相关方法，生成响应数据
+
+8.Servlet容器将Servlet对象的响应结果传回Web Client
+
+     HttpServletRequest对象
+
+  作用：接收请求对象，在服务器接收到请求消息后创立
+
+  常用方法：获取对象属性与请求参数
+
+![1000024266](images/324fb67a-5825-417e-8ad9-db5138759d95.1000024266)  乱码问题
+
+Tomcat默认为ISO-8859-1编码，不支持中文
+
+  请求转发
+
+一次http请求传入服务器后，被再次作为参数转发。特点是访问URL不变，但可以访问多个服务器资源。
+
+  Request作用域
+
+在请求转发中使用，只在这一次转发中生效，实现数据共享。
