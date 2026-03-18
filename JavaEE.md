@@ -70,4 +70,31 @@ Tomcat默认为ISO-8859-1编码，不支持中文
 
 ![1000024269](images/fc736eef-86cd-4d09-beed-242cf111df56.1000024269)    HttpServletResponse对象
 
-  req接收请求，resp接收响应信息向客户端输出数据，内置服务端发送到浏览器的函数，发送响应头，发送响应状态码信息
+概述：  req接收请求，resp接收响应信息向客户端输出数据，内置服务端发送到浏览器的函数，发送响应头，发送响应状态码信息。
+
+响应数据：两个函数getWriter（）字符流与getOutputStream（）字节流，字符流只能传字符，字节流可以传一切数据（文件字符等）。二者不能同时使用。
+
+					字符流一定会出现乱码，因为resp对象与res一样（服务端默认使用）默认使用ISO编码，不支持中文；字节流可能会出现乱码，取决于服务端与客户端的编码格式相不相同。
+
+字符输出流
+
+```
+PrintWriter writer = resp.getWriter();//先得到字符输出流对象，像调用I/O流一样，也像C＋＋的文件操作流
+writer.writer("Hello");
+字节输出流
+ServletOutputStream outputstream（） =res.getOutputStream();
+outputstream.write(“你好”.getBytes（“<编码格式>”）);不填为当前使用的编码格式 
+```
+
+解决字符流乱码：告知服务器使用一种编码格式，再指定客户端的解码格式
+
+```
+response.setCharacterEncoding("UTF-8");
+response.setHeader("content-type","text/html;charset=UTF-8");
+```
+
+```
+也可以使用一句代替response.setContentType("text/html;charset=UTF-8");
+```
+
+&nbsp;
