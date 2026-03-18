@@ -42,17 +42,21 @@ init()、service()和destroy()方法都会被容器自动调用(不是用户手�
 
 ！！**注意**：HttpServlrt是Servlet的子接口(其他同理)，这是为了更好地应对未来可能出现的其他协议，只要继承Servlet接口即可使用
 
-![1000024260](images/f1fd6209-1f58-4833-aa30-963e62fa83ca.1000024260)7.httpservlet调用httpservletresponse中的相关方法，生成响应数据
+![1000024259](images/f1d32ac0-f037-4bf2-a7c1-272d421ce9dc.1000024259)
+
+7.httpservlet调用httpservletresponse中的相关方法，生成响应数据
 
 8.Servlet容器将Servlet对象的响应结果传回Web Client
 
-     HttpServletRequest对象
+```
+ HttpServletRequest对象
+```
 
   作用：接收请求对象，在服务器接收到请求消息后创立
 
   常用方法：获取对象属性与请求参数
 
-![1000024266](images/324fb67a-5825-417e-8ad9-db5138759d95.1000024266)  乱码问题
+  乱码问题
 
 Tomcat默认为ISO-8859-1编码，不支持中文
 
