@@ -124,12 +124,32 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 
    Cookie
 
-![1000024279](images/e1448e42-3754-4fd3-8fb3-29372985f341.1000024279)Cookies存放在浏览器中是不安全的，且浏览器给Cookie的空间只有4KB。
+![1000024279](images/e1448e42-3754-4fd3-8fb3-29372985f341.1000024279)cookie对象的创建与发送，获取(request.getCookie)，setmaxage，setPath，中文处理方式
 
-Cookie在浏览器中的属性有name，value，domain（域名）与Path结合可判断是否为该网址的Cookie（你不能拿QQ的账号密码登微信），Max－age是最多存活时间（失效时间）（如：七天免登录），Size：占用的内存大小
+   session
 
-获取所有Cookie：request.getCookies()    只提供了一种获取Cookie的方法 返回的是Cookie数组
+获取(有则获取，无则创建)，标识符JSESSIONID，session作用域(请求转发与重定向id一般不会变，会变只有重定向时销毁session(作用域也失效)，重定向到别的项目(path不同)或域，浏览器关闭导致id消失)，session存活时间(默认30min，可自己设置与销毁)
 
-一般的Cookie是根据浏览器存在的，关闭浏览器后Cooies会消失（max－age默认为－1，即关闭浏览器销毁），关闭服务器Cookies不会消失。Cookie是浏览器技术，与服务器无关，但他有存活时间，可用cookie.setMaxAge(<value>),value有三种取值，0表示删除cookie，负数表示浏览器关闭删除，正数表示指定秒数后删除，7天（7＊24＊60＊60）。
+  session的销毁
 
-想要删除原有cookie可以重新设置一个name相同的cookie，修改maxage值为为什么后重新加入。
+服务器关闭，浏览器关闭，不操作时间达默认不活动时间(Tomcat默认30min)，手动设置失效时间(session.setMaxInactiveInterval(int)，get为获取)，手动销毁(session.invalidate())。
+
+  一个页面的jsessionid不会重复吗？
+
+不会，cookie有domain，path与name属性，若重复了则会被覆盖。
+
+session底层是依赖cookie的，所以浏览器关闭则session失效(找不到对应钥匙了，就打不开了)。
+
+cookie只是存放于浏览器的用户账密，session是存放于服务器的用户信息(登录状态，权限，验证码，购物车等)，是一个临时储物柜。比喻：你通过一个接线员打电话给其他人(其他人也是)，cookie就是这个接线员记得你的信息(声音，暗号之类的)，下次你再打电话给同一个人，接线员就会帮你告诉对面你是谁，但是接电话的人不知道，在你打电话过来并告知个人信息后，接电话人就会创建一个session(把电话号码保存在通讯录)，下次你再打电话过来他就知道是谁了。
+
+```
+凡是需要：浏览器关了再开、刷新页面、换页面，还想记住的东西，都用 Cookie。
+```
+
+记住： 
+
+- Session：存在服务器，存重要信息（登录用户、权限）​
+- Cookie：存在浏览器，存标识、偏好、临时状态
+   cookie记的是浏览器状态信息，session记的是用户状态信息，session要通过服务器发送给浏览器的特定cookie来定位。
+
+ 
