@@ -163,4 +163,4 @@ Cookie：存在浏览器，存标识、偏好、临时状态
 
 一般需要手动销毁,否则它会直到服务器销毁才销毁
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/340e4557-0076-4f45-b781-7dd2d52f2ea9.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c29e7789-d0d8-4642-bcf6-29c834a0fc59.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/340e4557-0076-4f45-b781-7dd2d52f2ea9.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c29e7789-d0d8-4642-bcf6-29c834a0fc59.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c114cde3-9383-414e-9ba7-33ac2b65fc41.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/7dc125c6-6f29-4a8d-9e84-e69e9e2be142.png)
