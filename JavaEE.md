@@ -164,3 +164,11 @@ Cookie：存在浏览器，存标识、偏好、临时状态
 一般需要手动销毁,否则它会直到服务器销毁才销毁
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/340e4557-0076-4f45-b781-7dd2d52f2ea9.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c29e7789-d0d8-4642-bcf6-29c834a0fc59.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c114cde3-9383-414e-9ba7-33ac2b65fc41.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/7dc125c6-6f29-4a8d-9e84-e69e9e2be142.png)
+
+## 文件上传与下载
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/cc359901-6c73-43c1-971a-eeb6b54ab726.png)action**指定表单数据要发送到的目标地址**（URL）,可以 是绝对地址,也可以是相对地址
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/78196175-cbb0-4d0b-adda-3689941d4e75.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3d1d76f8-fa5a-4c34-a8d5-0b3cf059d283.png)注释了MultipartConfig的Servlet会将前端发送二进制(enctype=“multipart/form-data”)表单中的file输入框中的文件封装为Part,name没变,用户可通过req的getPart(<filename>)获得相应的Part.
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/30c68b66-15a4-4caa-8d55-35aa3112b047.png)默认的根目录为web文件夹,文件不能创建在WEB-INF中,否则无法被找到,我们可以使用getRealPath获得想存放的文件夹的真实路径
