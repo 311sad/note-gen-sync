@@ -1,4 +1,4 @@
-Tomcat
+# Tomcat
 
 概述：是一个可以部署在本地的运行Java程序的应用web服务器，本质是一个轻量级的web容器，用来存放用户的代码
 
@@ -10,11 +10,15 @@ Tomcat
 
 ！！！URL格式：[http://host(或IP):端口号（eg：8080）/请求资源的URI](http://host(或IP):端口号（eg：8080）/请求资源的URI)
 
-Servlet(后端技术，要懂)
+# Servlet(后端技术，要懂)
 
 含义：是Server与Applet的缩写，是服务端小程序，是一种符合Serverlet标准的，用于开发动态Web资源的Java类，但没有main()方法，就是编写了交给别人调用的api库，他的创建使用销毁都由Sevlet容器(如Tomcat)决定
 
-![1000024247](images/22c4fdb9-e1e8-44ac-a2d4-1f76af3bbe62.1000024247)    Servlet的实现：即在Tomcat服务器中创建项目并继承HttpServlet类，然后重写service（）以及使用@WebServlet注解使客户端能访问到对应Servlet类
+![1000024247](images/22c4fdb9-e1e8-44ac-a2d4-1f76af3bbe62.1000024247)
+
+## Servlet的实现
+
+即在Tomcat服务器中创建项目并继承HttpServlet类，然后重写service（）以及使用@WebServlet注解使客户端能访问到对应Servlet类
 
 在idea中创建web项目，配置服务器，修改项目路径(也叫站点名，是写在URL中的)
 
@@ -24,9 +28,7 @@ Servlet(后端技术，要懂)
 
 ![1000024253](images/112959d7-13d2-4b69-bf1d-ec23da693a37.1000024253)原生的service()中有转入处理多种请求方法(doGet，doPost等)的判断重写后会覆盖掉，就是所以请求都能处理。
 
-```
-  Service的工作流程
-```
+## Service的工作流程及生命周期
 
 找主机，匹配路径，创建并初始化对象，调用service()函数，返回响应消息
 
@@ -50,11 +52,11 @@ init()、service()和destroy()方法都会被容器自动调用(不是用户手�
 
 8.Servlet容器将Servlet对象的响应结果传回Web Client
 
-```
- HttpServletRequest对象
-```
+ 
 
-  作用：接收请求对象，在服务器接收到请求消息后创立
+##    HttpServletRequest对象
+
+作用：接收请求对象，在服务器接收到请求消息后创立
 
   常用方法：获取对象属性与请求参数
 
@@ -70,14 +72,16 @@ Tomcat默认为ISO-8859-1编码，不支持中文
 
 在请求转发中使用，只在这一次转发中生效，实现数据共享。个人理解是在前端设置一个变量名，前端返回请求给服务器，服务器在原资源路径下打开一个资源文件(可以相同也可以不同)，在这个过程中可以设置变量的值，最后会同步到打开的页面。
 
-![1000024269](images/fc736eef-86cd-4d09-beed-242cf111df56.1000024269)    HttpServletResponse对象
+![1000024269](images/fc736eef-86cd-4d09-beed-242cf111df56.1000024269)
+
+## HttpServletResponse对象
 
 概述：  req接收请求，resp接收响应信息向客户端输出数据，内置服务端发送到浏览器的函数，发送响应头，发送响应状态码信息。
 
 响应数据：两个函数getWriter（）字符流与getOutputStream（）字节流，字符流只能传字符，字节流可以传一切数据（文件字符等）。二者不能同时使用。
 
 ```
-				字符流一定会出现乱码，因为resp对象与res一样（服务端默认使用）默认使用ISO编码，不支持中文；字节流可能会出现乱码，取决于服务端与客户端的编码格式相不相同。
+字符流一定会出现乱码，因为resp对象与res一样（服务端默认使用）默认使用ISO编码，不支持中文；字节流可能会出现乱码，取决于服务端与客户端的编码格式相不相同。
 ```
 
 字符输出流
@@ -103,7 +107,7 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 
 字节流同理
 
-   重定向
+## 重定向
 
 是跳转方式的一种，由服务端指导客户端的跳转（在服务端返回的responseHeader中的Location属性中提现，请求转发在转发后的页面的requeHeader中的refresh属性中体现 ），与请求转发的区别在于其URL（地址栏）是变化的，请求跳转只有一次http请求，重定向是服务器响应后指导客户端再向对应的URL发送请求。
 
@@ -122,15 +126,17 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 
 选择跳转方式：要不要请求数据？要不要跨域？
 
-   Cookie
+## Cookie
 
 ![1000024279](images/e1448e42-3754-4fd3-8fb3-29372985f341.1000024279)cookie对象的创建与发送，获取(request.getCookie)，setmaxage，setPath，中文处理方式
 
-   session
+## session
+
+ HttpSession没有父类，因为Session就是Http的特性。
 
 获取(有则获取，无则创建)，标识符JSESSIONID，session作用域(请求转发与重定向id一般不会变，会变只有重定向时销毁session(作用域也失效)，重定向到别的项目(path不同)或域，浏览器关闭导致id消失)，session存活时间(默认30min，可自己设置与销毁)
 
-  session的销毁
+### session的销毁
 
 服务器关闭，浏览器关闭，不操作时间达默认不活动时间(Tomcat默认30min)，手动设置失效时间(session.setMaxInactiveInterval(int)，get为获取)，手动销毁(session.invalidate())。
 
@@ -149,7 +155,12 @@ cookie只是存放于浏览器的用户账密，风格设置操作习惯设置�
 记住： 
 
 - Session：存在服务器，存重要信息（登录用户、权限）​
-- Cookie：存在浏览器，存标识、偏好、临时状态
+
+Cookie：存在浏览器，存标识、偏好、临时状态
  cookie记的是浏览器状态信息，session记的是用户状态信息，session要通过服务器发送给浏览器的特定cookie来定位。
 
- 
+## ServletContext对象
+
+一般需要手动销毁,否则它会直到服务器销毁才销毁
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/340e4557-0076-4f45-b781-7dd2d52f2ea9.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c29e7789-d0d8-4642-bcf6-29c834a0fc59.png)
