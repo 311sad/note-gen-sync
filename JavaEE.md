@@ -52,9 +52,7 @@ init()、service()和destroy()方法都会被容器自动调用(不是用户手�
 
 8.Servlet容器将Servlet对象的响应结果传回Web Client
 
- 
-
-##    HttpServletRequest对象
+## HttpServletRequest对象
 
 作用：接收请求对象，在服务器接收到请求消息后创立
 
@@ -167,8 +165,44 @@ Cookie：存在浏览器，存标识、偏好、临时状态
 
 ## 文件上传与下载
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/cc359901-6c73-43c1-971a-eeb6b54ab726.png)action**指定表单数据要发送到的目标地址**（URL）,可以 是绝对地址,也可以是相对地址
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/cc359901-6c73-43c1-971a-eeb6b54ab726.png)action**指定表单数据要发送到的目标地址**（URL）,可以 是绝对地址,也可以是相对地址，/可有可无
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/78196175-cbb0-4d0b-adda-3689941d4e75.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3d1d76f8-fa5a-4c34-a8d5-0b3cf059d283.png)注释了MultipartConfig的Servlet会将前端发送二进制(enctype=“multipart/form-data”)表单中的file输入框中的文件封装为Part,name没变,用户可通过req的getPart(<filename>)获得相应的Part.
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/78196175-cbb0-4d0b-adda-3689941d4e75.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3d1d76f8-fa5a-4c34-a8d5-0b3cf059d283.png)注释了MultipartConfig的Servlet会将前端发送二进制(enctype=“multipart/form-data”)表单中的file输入框中的文件封装为Part,name没变,用户可通过req的getPart( )获得相应的Part.
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/30c68b66-15a4-4caa-8d55-35aa3112b047.png)默认的根目录为web文件夹,文件不能创建在WEB-INF中,否则无法被找到,我们可以使用getRealPath获得想存放的文件夹的真实路径
+
+### 下载
+
+#### 1.超链接下载
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/2f768f04-a688-4daa-b394-14e97ada80bc.png)获取资源的默认路径为根目录（web）
+
+ 
+
+#### 2.后台下载
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/1ebef486-d046-4b69-9ffe-2c0a4f6bb2d9.png)后台实现下载实际上与超链接下载的规则相同，浏览器会直接打开可识别的文件。
+
+```
+// 1. 禁用缓存
+response.setHeader("Cache-Control", "no-cache");
+response.setHeader("Pragma", "no-cache");
+
+// 2. 设置内容类型为二进制流，浏览器无法激活或处理
+response.setContentType("application/octet-stream");
+
+// 3. 告诉浏览器：下载，指定文件名
+String fileName = URLEncoder.encode("测试文件.txt", "UTF-8");
+response.setHeader("Content-Disposition", "attachment;filename=" + fileName);
+//attachment为强制浏览器下载而不是打开，filename是下载时显示的文件名
+// 4. 告诉大小（进度条）
+response.setContentLength((int) file.length());
+
+// 5. 输出流写文件内容
+try (InputStream in = new FileInputStream(file);
+     OutputStream out = response.getOutputStream()) {
+    // IO 拷贝
+}
+```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ade3dbd4-8bcf-45e4-8ad7-e16164abd112.png)
