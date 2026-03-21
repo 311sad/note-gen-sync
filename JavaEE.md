@@ -221,4 +221,4 @@ jsp现在一般用作显示数据，因为其耦合性非常高。Servlet用作�
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ed54ead4-7dc7-4fea-bf1e-5187449678bc.png)
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c30dd02c-e3f4-490e-8a5b-029b48b01c05.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c30dd02c-e3f4-490e-8a5b-029b48b01c05.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0f30264e-4983-4e86-a8bd-54a76176dfba.png)
