@@ -237,6 +237,8 @@ java部分的代码用<%   %>标识.
 
 ### 过滤器
 
+可用来写一些处理之前与之后的重复性代码,或条件判断
+
 2.1.介绍
 
 Filter即为过滤，用于在Servlet之外对Request或者Response进行修改。它主要用于对用户请求进行预处理，也可以对HttpServletResponse进行后处理。使用Filter的完整流程：Filter对用户请求进行预处理，接着将请求交给Servlet进行处理并生成响应，最后Filter再对服务器响应进行后处理。在一个web应用中，可以开发编写多个Filter，这些Filter组合起来称之为一个Filter链。
@@ -269,6 +271,8 @@ request.setCharacterEncoding("UTF-8");
 filterChain.doFilter(request,response);                        response.setCharacterEncoding("UTF-8");
 response.setContentType("text/html;charset=UTF-8"); // 或 application/json;charset=UTF-8
 ```
+
+过滤器处理乱码的作用就是简化操作,若没有过滤器,则需要在每一个项目 的service()中进行处理乱码
 
 ### 2.3.2.用户非法访问拦截
 
