@@ -230,3 +230,91 @@ jsp文件在Tomcat服务器中先被转换为.java再被编译为.class运行
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/6febcb38-cdd2-41ab-a9a4-669877f2d5be.png)
 
 java部分的代码用<%   %>标识.
+
+## 过滤器与监听器
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ad6e4e51-e432-48b0-83ff-b27d674cd76f.png)
+
+### 过滤器
+
+2.1.介绍
+
+Filter即为过滤，用于在Servlet之外对Request或者Response进行修改。它主要用于对用户请求进行预处理，也可以对HttpServletResponse进行后处理。使用Filter的完整流程：Filter对用户请求进行预处理，接着将请求交给Servlet进行处理并生成响应，最后Filter再对服务器响应进行后处理。在一个web应用中，可以开发编写多个Filter，这些Filter组合起来称之为一个Filter链。
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d6ef5748-7f83-4413-9bd6-b4fd5d1e13da.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/717b796d-cc1a-4fee-bff5-a527a38172a5.png)在 HttpServletRequest 到达 Servlet 之前，拦截客户的 HttpServletRequest。根据需要检查HttpServletRequest,也可以修改HttpServletRequest头和数据。
+
+在HttpServletResponse到达客户端以前拦截HttpServletResponse。根据需要检查 HttpServletResponse，也可以修改HttpServletResponse头和数据。
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/e41efc1f-b8ab-4c1e-ab1f-8033a11bf43f.png)通过继承接口的方式实现过滤器,需要实现init(),doFilter(),destroy()三个方法还需要用WebFilter标注可拦截的资源目录,”/*”代表拦截所有请求
+
+过滤器链的先后顺序由路径决定,路径越长越后
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/11a1e798-7fd8-492d-8c23-489fead3f6ff.png)程序员可以选择要不要调用doFilter方法,若调用请求必须经过该方法才能访问资源,否则禁止访问.
+
+在doFilter方法中调用filterChain对象的doFilter方法前的代码是请求拦截,后 的代码是响应拦截
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/a235deff-f047-419d-b1cd-8f54aae9bea9.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/8821c14a-3fbb-4131-ad6c-4f5c03a16d95.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/1d9f2eb2-c3b1-47a2-a45c-10d8baf4f3b9.png)
+
+逻辑是先判断Tomcat版本是不是小于8,再通过继承HttpServletRequest类的子类HttpServletRequestWapper类重写getParameter方法,在方法中转码
+
+现在一般只要在doFilter中写以下代码就行
+
+```
+处理请求乱码
+HttpServletRequest request = (HttpServletRequest) servletRequest;             HttpServletResponse response = (HttpServletResponse) servletResponse;
+//类型转换：Filter 的 doFilter 方法入参是通用的 ServletRequest/ServletResponse，转换为 HttpServletRequest/HttpServletResponse 才能调用 HTTP 专属的编码设置方法。
+
+request.setCharacterEncoding("UTF-8");
+//放行资源
+filterChain.doFilter(request,response);                        response.setCharacterEncoding("UTF-8");
+response.setContentType("text/html;charset=UTF-8"); // 或 application/json;charset=UTF-8
+```
+
+### 2.3.2.用户非法访问拦截
+
+  
+*非法访问拦截（当用户未登录时，拦截请求到登录页面）*  
+*拦截的资源：*  
+*拦截所有资源需要被放行的资源：*  
+*/**  
+不需要登录即可访问的资源  
+1、放行指定页面，不需要登录可以访问的页面  
+（例如：登录页面、注册页面等）  
+2、放行静态资源（例如：css、js、image等资源）  
+3、放行指定操作，不需要登录即可执行的操作（例如：登录操作、注册操作等）  
+4、登录状态放行  
+（如果存在指定session对象，则为登录状态）
+
+```
+ @WebFilter("/*")
+public void doFilter(ServletRequest argo, ServletResponse argl,FilterChain chain) throwsIOException,ServletException {
+//基于HTTP
+HttpServletRequest request = （HttpServletRequest) arg0;               HttpServletResponse response = （HttpServletResponse) arg1;//得到请求的路径
+String path = request.getRequestURI();//站点名/资源路径
+//1、放行指定页面，不需要登录可以访问的页面（例如：登录页面、注册页面等）
+if （path.contains("/login.jsp") ll path.contains("/register.jsp")){
+chain.doFilter(request, response);                                                 return;
+//2、放行静态资源（例如：css、js、image等资源）
+if （path.contains（"/js"））{
+	chain.doFilter(request, response);
+	return;
+//3、放行指定操作，不需要登录即可执行的操作（例如：登录操作、注册操作等）
+if （path.contains("/loginServlet")) {
+	chain.doFilter(request,response);
+	return;
+}
+//4、登录状态放行//得到session域对象
+（如果存在指定sessuin对象，则为登录状态）
+String uname =（String) request.getSession().getAttribute("user");
+//如果session域对象不为空，则为登录状态，放行资源
+if（uname != null && !"".equals（uname.trim(）)){
+	chain.doFilter(request, response);
+	return;
+}
+ //若以上条件均不满足，拦截跳转到登录页面                                                response.sendRedirect("login.jsp");
+return;
+}
+                                                                  
+```
+
+`getRequestURI()` 是「客户端请求的逻辑路径」，用于识别用户请求的资源,contains()用于判断请求资源路径中是否包含对应资源；`getRealPath()` 是「服务器本地的物理路径」，用于操作 Web 应用内的文件。例如[http://localhost:8080/myapp/user/list?name=张三](http://localhost:8080/myapp/user/list?name=张三) 前者返回/myapp/user/list,后者返回真实项目路径,即myapp所处的文件夹(一般为web).
