@@ -217,8 +217,16 @@ try (InputStream in = new FileInputStream(file);
 
 ### JSP
 
-jsp现在一般用作显示数据，因为其耦合性非常高。Servlet用作后端控制器。
+jsp现在一般用作显示数据，因为其耦合性非常高。Servlet用作后端控制器。其本质是一个Servlet,它在服务器会自动编译一个java与class文件,事实上就是使用Servlet类中的方法实现网页输出.
+
+jsp文件在Tomcat服务器中先被转换为.java再被编译为.class运行
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ed54ead4-7dc7-4fea-bf1e-5187449678bc.png)
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c30dd02c-e3f4-490e-8a5b-029b48b01c05.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0f30264e-4983-4e86-a8bd-54a76176dfba.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c30dd02c-e3f4-490e-8a5b-029b48b01c05.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d424a43a-1ad8-4e01-95be-f31144cc2a6f.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0f30264e-4983-4e86-a8bd-54a76176dfba.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/6febcb38-cdd2-41ab-a9a4-669877f2d5be.png)
+
+java部分的代码用<%   %>标识.
