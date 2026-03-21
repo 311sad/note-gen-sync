@@ -26,8 +26,6 @@
 
   创建Servlet类，要符合Sevlet规范即继承HttpSevlet类
 
- 
-
 ![19497617737536282.png](https://cdn.jsdelivr.net/gh/311sad/1@main/a8a57a69-51f6-4b31-87c9-917aaf395273.png)
 
 sevice方法在Servlet被访问时自动调用，重写后的Service方法需要用@WebService修饰Servlet类，以方便浏览器通过项目路劲/修饰路劲找到web资源，与springboot的@GetMapping差不多
@@ -51,8 +49,6 @@ sevice方法在Servlet被访问时自动调用，重写后的Service方法需要
 init()、service()和destroy()方法都会被容器自动调用(不是用户手动调用)，区别在于时机，与service方法可被调用多次而其他两个只在特定时期被调用一次
 
 ![22282317737620162.png](https://cdn.jsdelivr.net/gh/311sad/1@main/4dc7548e-eab0-4900-913f-9034298db5d2.png)
-
- 
 
 servlet对象是Tomcat服务器被启用时就会创立(前台员工)，每当客户端发送一个http情求过来时会建立一个httpservletrequest对象(请求表单)接收信息给servlet对象处理(请求消息存放在该对象中)，这时候会建立一个httpservletresponse对象(回执单，处理完后的)，处理结果存放在response的缓冲区，接下来由servlet调用该对象中相关方法生成响应消息，结束后由服务器以http格式发回。以上过程对应的是工作流程的第4步
 
@@ -82,11 +78,7 @@ Tomcat默认为ISO-8859-1编码，不支持中文
 
 在请求转发中使用，只在这一次转发中生效，实现数据共享。个人理解是在前端设置一个变量名，前端返回请求给服务器，服务器在原资源路径下打开一个资源文件(可以相同也可以不同)，在这个过程中可以设置变量的值，最后会同步到打开的页面。
 
- 
-
 ![92389217738050132.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3ce5697d-4295-4af9-83ea-9bc11467c51f.png)
-
- 
 
 ## HttpServletResponse对象
 
@@ -143,10 +135,6 @@ response.setHeader("content-type","text/html;charset=UTF-8");
 ## Cookie
 
 ![560817738517442.png](https://cdn.jsdelivr.net/gh/311sad/1@main/a2c7f000-969f-41bb-8d7a-97d6335687e8.png)
-
- 
-
- 
 
 cookie对象的创建与发送，获取(request.getCookie)，setmaxage，setPath，中文处理方式
 
@@ -225,4 +213,12 @@ try (InputStream in = new FileInputStream(file);
 }
 ```
 
- 
+## JSP与JSTL
+
+### JSP
+
+jsp现在一般用作显示数据，因为其耦合性非常高。Servlet用作后端控制器。
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ed54ead4-7dc7-4fea-bf1e-5187449678bc.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c30dd02c-e3f4-490e-8a5b-029b48b01c05.png)
