@@ -14,7 +14,7 @@
 
 # Servlet(后端技术，要懂)
 
-含义：是Server与Applet的缩写，是服务端小程序，是一种符合Serverlet标准的，用于开发动态Web资源的Java类，但没有main()方法，就是编写了交给别人调用的api库，他的创建使用销毁都由Sevlet容器(如Tomcat)决定
+含义：是Server与Applet的缩写，是服务端小程序，是一种**符合Serverlet标准的**，用于开发动态Web资源的Java类，但没有main()方法，就是编写了交给别人调用的**api库**，他的创建使用销毁都由**Sevlet容器**(如Tomcat)决定
 
 ![20757017737527302.png](https://cdn.jsdelivr.net/gh/311sad/1@main/13c2ae35-d6e5-42f6-b2fa-7360ff8187c9.png) 
 
@@ -276,7 +276,6 @@ response.setContentType("text/html;charset=UTF-8"); // 或 application/json;char
 
 ### 2.3.2.用户非法访问拦截
 
-  
 *非法访问拦截（当用户未登录时，拦截请求到登录页面）*  
 *拦截的资源：*  
 *拦截所有资源需要被放行的资源：*  
