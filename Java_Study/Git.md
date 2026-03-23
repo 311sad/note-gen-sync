@@ -20,4 +20,4 @@ git  commit    将暂存区添加至版本中，后面可接-m "注释“
 
 git status  查看暂存区中的文件
 
-git  log  查看提交的版本
+git  log ［option］  查看提交的版本，后面还能跟四个参数，这四个参数是可以同时使用的
