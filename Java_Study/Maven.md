@@ -30,6 +30,10 @@ Maven 创建项目的基本命令是 mvn archetype:generate，常用参数包括
 
 -DinteractiveMode=false: 禁用交互模式，使命令行自动完成。
 
+IDEA中的Maven指令
+
+validate  验证项目是否准确，且所有必要信息都是可用的
+
 ## 我来为您介绍Maven的常用命令：
 
 一、基础命令
@@ -393,5 +397,3 @@ mvn clean package -Denv=prod       # 属性激活
  社区生态 	 成熟广泛 	 现代活跃 	
 
 需要深入了解哪个部分？例如插件开发、Nexus私服搭建、或具体的问题排查？
-
- 
