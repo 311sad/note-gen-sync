@@ -38,6 +38,12 @@ deploy  上传至私服仓库
 
 site 将必要信息生成一个静态网站
 
+```
+maven仓库的坐标：Maven仓库的坐标通常由三个部分组成：groupId、artifactId 和 version。它们共同标识一个依赖项的唯一位置。同时**这三个也能唯一表识一个jar包，用于在仓库中寻找jar包。mvnrepository网站提供jar包查找服务。**
+```
+
+   依赖管理：依赖范围，添加依赖(mvnrepoaitory)
+
 ## 我来为您介绍Maven的常用命令：
 
 一、基础命令
