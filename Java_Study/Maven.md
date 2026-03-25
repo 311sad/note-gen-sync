@@ -42,9 +42,15 @@ site 将必要信息生成一个静态网站
 maven仓库的坐标：Maven仓库的坐标通常由三个部分组成：groupId、artifactId 和 version。它们共同标识一个依赖项的唯一位置。同时**这三个也能唯一表识一个jar包，用于在仓库中寻找jar包。mvnrepository网站提供jar包查找服务。**
 ```
 
-   依赖管理：依赖范围，添加依赖(mvnrepoaitory)
+   依赖管理：依赖范围，添加依赖(mvnrepoaitory)，依赖传递(写在pom里的是直接依赖，直接依赖再依赖其他jar包为间接依赖，如springframework还依赖其他的包，**只有compile会传递**)，依赖冲突(最短路径优先，先声明优先，exclusions标签排除，optional标签标记依赖可选)，依赖继承(父工程有的子工程都有，不管是不是compile)
 
-## 我来为您介绍Maven的常用命令：
+    父子工程：创建一个parent结构的maven项目，将打包方式改为pom，再在该工程目录下正常创建子模块，pom多了个parent标签，若创建多个子模块则会有models标签表示子模块的聚合。可用dependencyManagement标签管理父工程要继承给子工程的依赖，需要时只要在子工程中定义dependency标签(只要写前两个ID即可)。可以使用properties标签定义公共常量属性，定义时用<spring.version>  <>使用时${spring.version}
+
+   私服仓库：使用nexus配置，需要更改mirrors标签中的属性，sever中的属性作为不允许匿名访问时的账密
+
+   快照上传与正式上传：配置与版本(是否有snapshot)，快照允许覆盖(测试中的团队研发，修改多)，正式不推荐覆盖
+
+## 我来为您介绍Maven的 ，常用命令：
 
 一、基础命令
 
