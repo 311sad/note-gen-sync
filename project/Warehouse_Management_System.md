@@ -238,4 +238,612 @@ public class HelloController {
 
 编写完成后进行测试,别忘了你改了端口.
 
+### 4.自定义SQL查询方法
+
+在controller中提出,在service中声明并调用mapper对象实现,在mapper中声明并实现,实现的方法是创建一个新的xml配置文件,UserMapper.xml
+
+先向文件中添加配置头
+
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.wms.wms_springboot.mapper.UserMapper">
+    <!-- SQL 语句定义 -->
+</mapper>
+```
+
+
+| **部分**                                        | **说明**                           |
+| --------------------------------------------- | -------------------------------- |
+| `<?xml version="1.0" encoding="UTF-8" ?>`     | XML 声明，指定版本和编码                   |
+| `<!DOCTYPE mapper>`                           | 文档类型声明，表明这是 mapper 文件            |
+| `PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"` | DTD 公共标识符                        |
+| `http://mybatis.org/dtd/mybatis-3-mapper.dtd` | DTD 文件 URL（联网验证用）                |
+| `<mapper namespace="">`                       | 根元素，namespace 必须对应 Mapper 接口全限定名 |
+
+
+SQL的语句定义与mybatis的statement相同,<操作标签 id=  resultType=实体类全限定名>sql语句</>
+
+### 4.使用代码生成器生成代码
+
+## !!! 重点关注springboot,mybatis的版本与依赖配置问题,有的依赖在升级后改了名
+
+> Boot 2 时代：
+>
+> javax + Swagger2 + MyBatis-Plus 3.4
+>
+> Boot 3 时代：
+>
+> jakarta + OpenAPI3 + MyBatis-Plus 3.5
+>
+> ==只有纯Spring才会使用如下依赖,一般都是web,在SpringBoot中使用会报错 version is missing==
+>
+> ```
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-webmvc</artifactId>
+> </dependency>
+> ```
+
+新版:
+
+配置文件,主要关注SP与mybatis的版本,及openapi包的使用
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>org.wms</groupId>
+    <artifactId>wms_SpringBoot</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>wms_SpringBoot</name>
+    <description>wms_SpringBoot</description>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>3.5.16</version>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-generator</artifactId>
+            <version>3.5.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>2.3.30</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.3.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
+
+```
+
+代码生成器源码(FastAutoGenerator):
+
+```
+package org.wms.wms_springboot.common;
+
+import com.baomidou.mybatisplus.generator.FastAutoGenerator;
+import com.baomidou.mybatisplus.generator.config.OutputFile;
+import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
+
+import java.util.Collections;
+
+public class CodeGenerator {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/wms?useUnicode=true&characterEncoding=UTF-8&useSSL=false";
+        String username = "root";
+        String password = "zjp123456";
+
+        FastAutoGenerator.create(url, username, password)
+                // 全局配置
+                .globalConfig(builder -> {
+                    builder.author("wms") // 作者
+                            .outputDir(System.getProperty("user.dir") + "/wms_SpringBoot/src/main/java") // 输出路径
+                            .disableOpenDir(); // 不自动打开文件夹
+                })
+
+                // 包配置
+                .packageConfig(builder -> {
+                    builder.parent("org.wms.wms_springboot") // 父包名
+                            .entity("entity")
+                            .mapper("mapper")
+                            .service("service")
+                            .serviceImpl("service.Impl")
+                            .controller("controller")
+                            // mapper.xml 生成路径
+                            .pathInfo(Collections.singletonMap(
+                                    OutputFile.xml,
+                                    System.getProperty("user.dir") + "/wms_SpringBoot/src/main/resources/mapper"
+                            ));
+                })
+
+                // 策略配置
+                .strategyConfig(builder -> {
+                    builder
+                            // 👉 改成你的表名（重点）
+                            .addInclude("user")
+                            // 实体配置
+                            .entityBuilder()
+                            .enableLombok()
+                            .enableTableFieldAnnotation()
+                            // Controller配置
+                            .controllerBuilder()
+                            .enableRestStyle()
+                            // Mapper配置
+                            .mapperBuilder()
+                            .enableMapperAnnotation();
+                })
+
+                // 使用 freemarker 引擎
+                .templateEngine(new FreemarkerTemplateEngine())
+
+                .execute();
+    }
+}
+```
+
+旧版(舍弃):
+
+代码生成器只生成一个模板,方法与接口还是要自己写,要记得在UserMapper中添加@Mapper
+
+添加依赖generator,freemarker,Springdoc
+
+**注意:springboot4不适应旧的代码生成器使用时generator需要用**3.5.5,不需要swagger
+
+此处进行了降级,使用mybatis 3.4.1
+
+
+| 版本    | 生成器写法                                 |
+| ----- | ------------------------------------- |
+| 3.4.x | AutoGenerator（旧）                      |
+| 3.5.x | FastAutoGenerator（新）没有InjectionConfig |
+
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ✅ 降级到稳定版本 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.5</version>
+    </parent>
+
+    <groupId>org.wms</groupId>
+    <artifactId>wms_SpringBoot</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ✅ MyBatis-Plus（统一版本） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>3.4.1</version>
+        </dependency>
+
+        <!-- ✅ 代码生成器（必须同版本） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-generator</artifactId>
+            <version>3.4.1</version>
+        </dependency>
+
+        <!-- 模板引擎 -->
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+        </dependency>
+
+        <!-- Web -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ✅ Springdoc -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>2.3.0</version>
+        </dependency>
+
+        <!-- test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <!-- 编译插件 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+            </plugin>
+
+            <!-- Spring Boot -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+        </plugins>
+    </build>
+
+</project>
+```
+
+获取代码生成器(在官网给出的实例代码上进行修改)
+
+步骤是
+
+### 详细配置说明（对应你代码中的关键部分）
+
+1. **全局配置（GlobalConfig）**
+  - 设置代码输出目录（使用 user.dir指的是项目根目录）
+  - 设置作者、是否覆盖文件、是否打开目录、Swagger 等
+2. **数据源配置（DataSourceConfig）**
+  - 数据库连接 URL、驱动、用户名、密码
+3. **包配置（PackageConfig）**
+  - 设置父包名 + 各模块包名（entity、mapper、service 等）
+4. **自定义配置（InjectionConfig + FileOutConfig）**
+  - 自定义 Mapper XML 文件的输出路径
+5. **模板配置（TemplateConfig）**
+  - 控制使用哪些模板，禁用默认 XML（让自定义接管）
+6. **策略配置（StrategyConfig）**
+  - 命名策略、Lombok、RestController、表名前缀、要生成的表名等
+7. **执行生成**
+  - 设置模板引擎并调用 mpg.execute()
+
+**一般只需要修改前三个即可**
+
+```
+
+```
+
+```
+package org.wms.wms_springboot.common;
+import com.baomidou.mybatisplus.core.exceptions.MybatisPlusException;
+import com.baomidou.mybatisplus.core.toolkit.StringPool;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
+import com.baomidou.mybatisplus.generator.AutoGenerator;
+import com.baomidou.mybatisplus.generator.InjectionConfig;
+import com.baomidou.mybatisplus.generator.config.*;
+import com.baomidou.mybatisplus.generator.config.po.TableInfo;
+import com.baomidou.mybatisplus.generator.config.rules.NamingStrategy;
+import com.baomidou.mybatisplus.generator.engine.FreemarkerTemplateEngine;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+public class CodeGenerator {
+    /**
+     * <p>
+     * 
+读取控制台内容
+     * </p>
+     */
+    public static String scanner(String tip) {
+        Scanner scanner = new Scanner(System.in);
+        StringBuilder help = new StringBuilder();
+        help.append("请输⼊" + tip + "：");
+        System.out.println(help.toString());
+        if (scanner.hasNext()) {
+            String ipt = scanner.next();
+            if (StringUtils.isNotBlank(ipt)) {
+                return ipt;
+            }
+        }
+        throw new MybatisPlusException("请输⼊正确的" + tip + "！");
+    }
+    /**
+     * 
+操作步骤：
+     *  1.修改数据源包括地址密码信息，对应代码标记：⼀、 下同
+     *  2.模块配置，可以修改包名
+     *  3.修改模板（这步可忽略）
+     * @param args
+     */
+    public static void main(String[] args) {
+        //代码⽣成器
+        AutoGenerator mpg = new AutoGenerator();
+        //全局配置
+        GlobalConfig gc = new GlobalConfig();
+        String projectPath = System.getProperty("user.dir")+"/wms_SpringBoot";
+        //代码生成位置，user.dir代表当前 Java 进程的启动目录（工作目录），一般为根目录或最顶层文件夹
+        gc.setOutputDir(projectPath + "/src/main/java");
+        gc.setAuthor("wms");
+        gc.setOpen(false);
+        gc.setSwagger2(true); //实体属性 Swagger2 注解
+        gc.setBaseResultMap(true);// XML ResultMap
+        gc.setBaseColumnList(true);// XML columList
+        //去掉service接⼝⾸字⺟的I, 如DO为User则叫UserService
+        gc.setServiceName("%sService");
+        mpg.setGlobalConfig(gc);
+        //数据源配置⼀、修改数据源
+        DataSourceConfig dsc = new DataSourceConfig();
+        // 
+        dsc.setUrl("jdbc:mysql://localhost:3306/wms?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai");
+        // dsc.setSchemaName("public");
+        dsc.setDriverName("com.mysql.cj.jdbc.Driver");
+        dsc.setUsername("root");
+        dsc.setPassword("zjp123456");
+        mpg.setDataSource(dsc);
+        //包配置
+        PackageConfig pc = new PackageConfig();
+        //pc.setModuleName(scanner("模块名"));
+        // ⼆、模块配置
+        pc.setParent("org.wms.wms_springboot")//源根目录
+            .setEntity("entity")
+            .setMapper("mapper")
+            .setService("service")
+            .setServiceImpl("service.Impl")
+            .setController("controller");
+        mpg.setPackageInfo(pc);
+        // ⾃定义配置
+        InjectionConfig cfg = new InjectionConfig() {
+            @Override
+            public void initMap() {
+                // to do nothing
+            }
+        };
+        //如果模板引擎是 freemarker
+        String templatePath = "templates/mapper.xml.ftl";
+        //如果模板引擎是 velocity
+        // String templatePath = "/templates/mapper.xml.vm";
+        // ⾃定义输出配置
+        List<FileOutConfig> focList = new ArrayList<>();
+        // ⾃定义配置会被优先输出
+        focList.add(new FileOutConfig(templatePath) {
+            @Override
+            public String outputFile(TableInfo tableInfo) {
+                // ⾃定义输出⽂件名 ， 如果你 Entity 设置了前后缀、此处注意 xml 的名称会跟着发⽣变化！！
+                return projectPath + "/src/main/resources/mapper/" + pc.getModuleName()
+                        + "/" + tableInfo.getEntityName() + "Mapper" + 
+StringPool.DOT_XML;
+            }
+        });
+        /*
+        cfg.setFileCreate(new IFileCreate() {
+            @Override
+            public boolean isCreate(ConfigBuilder configBuilder, FileType fileType, 
+String filePath) {
+                // 
+判断⾃定义⽂件夹是否需要创建
+                checkDir("调⽤默认⽅法创建的⽬录，⾃定义⽬录⽤");
+                if (fileType == FileType.MAPPER) {
+                    // 
+已经⽣成 mapper ⽂件判断存在，不想重新⽣成返回 false
+                    return !new File(filePath).exists();
+                }
+                // 
+允许⽣成模板⽂件
+                return true;
+            }
+        });
+        */
+        cfg.setFileOutConfigList(focList);
+        mpg.setCfg(cfg);
+        //配置模板
+        TemplateConfig templateConfig = new TemplateConfig();
+        //三、修改模板配置⾃定义输出模板
+        //指定⾃定义模板路径，注意不要带上.ftl/.vm, 会根据使⽤的模板引擎⾃动识别
+        // 
+        /*templateConfig.setEntity("templates/entity2.java");
+        templateConfig.setService("templates/service2.java");
+        templateConfig.setController("templates/controller2.java");
+        templateConfig.setMapper("templates/mapper2.java");
+        templateConfig.setServiceImpl("templates/serviceimpl2.java");*/
+        templateConfig.setXml(null);
+        mpg.setTemplate(templateConfig);
+        //策略配置
+        StrategyConfig strategy = new StrategyConfig();
+        strategy.setNaming(NamingStrategy.underline_to_camel);
+        strategy.setColumnNaming(NamingStrategy.underline_to_camel);
+        // strategy.setSuperEntityClass("你⾃⼰的⽗类实体,没有就不⽤设置!");
+        //strategy.setSuperEntityClass("BaseEntity");
+        strategy.setEntityLombokModel(true);
+        strategy.setRestControllerStyle(true);
+        //公共⽗类
+        //strategy.setSuperControllerClass("BaseController");
+        // strategy.setSuperControllerClass("你⾃⼰的⽗类控制器,没有就不⽤设置!");
+        //写于⽗类中的公共字段
+        // strategy.setSuperEntityColumns("id");
+        strategy.setInclude(scanner("表名，多个英⽂逗号分割").split(","));
+        strategy.setControllerMappingHyphenStyle(true);
+        //strategy.setTablePrefix(pc.getModuleName() + "_");
+        //忽略表前缀tb_,⽐如说tb_user,直接映射成user对象
+        //四、注意是否要去掉表前缀
+        //strategy.setTablePrefix("tb_");
+        mpg.setStrategy(strategy);
+        mpg.setTemplateEngine(new FreemarkerTemplateEngine());
+        mpg.execute();
+    }
+}
+```
+
+配置完之后将原文件删除,运行生成器代码,根据生成器的指引输入相关信息,生成器会根据相关信息,套用模板生成各层代码
+
+**!!!!问题**
+
+**1.**
+
+> Loading class com.mysql.jdbc.Driver'. This is deprecated. The new driver class is com.mysql.cj.jdbc.Driver'. The driver is automatically registered via the SPI and manual loading of the driver class is generally unnecessary.
+
+### 问题原因
+
+从 **MySQL Connector/J 8.0** 开始，官方将驱动类名从 com.mysql.jdbc.Driver **废弃**，改为了 com.mysql.cj.jdbc.Driver。  
+旧的驱动类虽然还能用，但会一直打印这个警告信息。只要将其修改了就行
+
+2.使用时会遇到springboot版本与mybatis版本问题
+
+需要根据配置更改为使用较稳定的版本
+
+> 3.Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project wms_SpringBoot: Resolution of annotationProcessorPath dependencies failed: version can neither be null, empty nor blank -> [Help 1]
+
+这个错误表示 Maven 编译插件在解析 `annotationProcessorPath` 依赖时失败了，原因是某个依赖的 **version 为空、空字符串或空白**。只要如图类似操作即可,这一问题可能会导致前端报错500或者返回一个空json.
+
+```
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <version>3.11.0</version>
+    <configuration>
+        <annotationProcessorPaths>
+            <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.30</version>  <!-- 必须指定版本 -->
+            </path>
+        </annotationProcessorPaths>
+    </configuration>
+</plugin>
+```
+
+### 6.实现增删查改
+
+初步
+
+```
+ @Autowired
+    private UserService userService;
+    // 新增
+    @PostMapping("/save")
+        public boolean save(@RequestBody User user) {
+        return userService.save(user);
+    }
+    //修改
+    @PostMapping("/mod")
+    public boolean mod(@RequestBody User user){
+        return userService.updateById(user);
+    }
+    //新增或修改
+    @PostMapping("/SaveorMod")
+    public boolean saveOrmod(@RequestBody User user){
+        return userService.saveOrUpdate(user);
+    }
+    //删除
+    @GetMapping("/delete")
+    public boolean delete(Integer id){
+        return userService.removeById(id);
+    }
+
+    //查询（模糊、匹配）
+```
+
  
