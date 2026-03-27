@@ -102,7 +102,7 @@ public class User {
 ```
 
 ```
-@TableName("user") 表示实体类的User与数据库表名user的映射,不写也行
+@TableName("user") 表示实体类的User与数据库表名user的映射,不写也行,User在查找时会自动变为小写的.
 
 @TableField("isValid") 此注解用来解决实体类属性与数据库表名的命名方式不同问题(实体类中的驼峰实际上在数据库中对应的是_v,实体类属性名如果带有下划线，MyBatis-Plus 默认不会自动把下划线转成驼峰，也不会自动去掉下划线。
 查询后，实体对象的属性值仍然保持你定义的名称)
