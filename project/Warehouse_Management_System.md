@@ -998,3 +998,66 @@ public class MybatisPlusConfig {
 ```
 
 可能会出现        无法解析符号 'PaginationInnerInterceptor'      这个问题是因为 **MyBatis-Plus 3.5.9 及以上版本**对模块结构进行了调整，`PaginationInnerInterceptor` 已从核心包中分离到独立的 `mybatis-plus-jsqlparser` 模块中
+
+ 
+
+### 8.实现封装:封装结果返回给客户端,可以对数据进行包装,只展示一部分给前端.并添加额外信息(状态码,错误信息,数据总数等)
+
+## 二、vue
+
+### 1.创建项目
+
+在idea中创建wms-web模块
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/e99662b9-812a-46e9-a0eb-73a132a3768a.png)
+
+**Vite 是构建工具，Vue 是前端框架**，二者可以配合使用。现在普遍使用Vite+Vue
+
+```
+npm create vue@latest my-project
+//创建 Vue 3 + Vite 项目（官方推荐）
+npm create vite@latest my-project -- --template vue
+//
+# 或直接使用 Vite
+cd my-project
+npm install
+npm run dev      # 注意：是 dev 不是 serve！
+```
+
+启动成功
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/b0e57170-d3a5-4ec1-9931-bd39a92d62b5.png)
+
+
+| 操作   | Vue CLI          | Vite                    |
+| ---- | ---------------- | ----------------------- |
+| 创建项目 | `vue create xxx` | `npm create vue@latest` |
+| 安装依赖 | `npm install`    | `npm install`           |
+| 开发启动 | `npm run serve`  | `npm run dev` ⭐         |
+| 生产构建 | `npm run build`  | `npm run build`         |
+| 预览生产 | -                | `npm run preview`       |
+
+
+配置vue运行配置
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/5d14ac57-447e-44dc-81a9-d46c1998373b.png)
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
