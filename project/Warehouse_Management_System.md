@@ -844,6 +844,157 @@ String filePath) {
     }
 
     //查询（模糊、匹配）
+    @PostMapping("/ListP")
+    public List<User> listP(@RequestBody User user){
+
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.like(User::getName,user.getName());
+
+        return userService.list(lambdaQueryWrapper);
+    }
 ```
 
- 
+LambdaQueryWrapper 是 **MyBatis-Plus** 框架中的一个核心工具类。
+
+简单来说，它的作用是：**让你用 Java 代码（Lambda 表达式）来编写 SQL 的查询条件，而不是写死 SQL 字符串。会自动帮你编写sql代码，你只需要传参数就行，返回的是一个用户列表，被调用的对象接收。**
+
+```
+  User::getName是其调用实体类的方法，用于确定查询字段，会被自动转换为对应的数据库表列名
+
+   user.getName()是从前端传入的user对象中获得对应的值
+```
+
+**常用**
+
+```
+ **eq**: 等于 (=)        完全相同
+```
+
+- **ne**: 不等于 (<>)
+- **gt**: 大于 (>)
+- **ge**: 大于等于 (>=)
+- **lt**: 小于 (<)
+- **le**: 小于等于 (<=)
+- **like**: 模糊查询 (LIKE '%val%')    只要有包含前端传入的字符就符合
+- **between**: 范围查询 (BETWEEN ? AND ?)
+- **isNull / isNotNull**: 判空
+
+### 7.分页操作：**控制后端分页查询的范围**，避免一次性加载全部数据，提升查询和渲染性能。后端数据分页后返回指定页数据。两种方式
+
+可以使用hashmap来接收，也可以自定义接受类，一般接收的是前端传回的分页参数pagesize，pagenum，以及其他参数。
+
+与参数接收相同，主要的是@RequestBody与@Data注释，它可以让你的封装类从请求体中获得json对象，然后自动与对象中的属性名匹配。可以在json对象中，将其他参数封装为一个对象，然后使用HashMap对象或其他自定义对象匹配（是接收对象的一个参数，若是外部类则还要用@DAta修饰）
+
+          使用方法1:使用已封装的类
+
+具体使用：使用前需配置分页拦截器，但sp3在检测到有Page对象后会自动配置。
+
+先用QueryPageParam接收分页信息，再用Page配置**分页信息**，后端调用LambdaQueryWrapper对象查询，将**查询信息**与分页信息 通过调用**service层封装**的page()返回IPage对象，生成**符合用户分页要求的指定查询数据**（一本书的第几页）。
+
+```
+@PostMapping("/ListPage")
+    public List<User> listPage(@RequestBody QueryPageParam query){
+        LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.like(User::getName,query.getParam().get("name"));
+        System.out.println(String.valueOf(query));
+        Page<User> page =new Page<>(query.getPageNum(),query.getPageSize());
+        IPage result = userService.page(page,lambdaQueryWrapper);
+        System.out.println( result.getTotal());
+        return result.getRecords();
+    }
+```
+
+             使用方法2:使用自己编写的mapper
+
+流程相同,在mapper中编写pageC(),在映射配置文件中编写sql语句
+
+```
+<select id="pageC" resultType="org.wms.wms_springboot.entity.User">
+        select * from user
+    </select>
+```
+
+但不知道为什么pageC的返回类型为IPage,这里的结果类型为User
+
+    resultType="User" 是正确的，它指定单条记录的映射类型,在查询完后,结果会和分页信息一起被封装到IPage对象中.
+
+结果:查询结果有两条,但却按分页要求只返回了一条数据
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/30cdc087-a342-4eca-b785-17359f3dfa3e.png)       使用wrapper(条件构造器)自定义SQL,主要是实现复杂查询,可以配合mapper使用
+
+AbstractWrapper (抽象基类)
+
+    ├── QueryWrapper (查询条件)
+
+    ├── UpdateWrapper (更新条件)
+
+    └── AbstractLambdaWrapper (Lambda 抽象类)
+
+            ├── LambdaQueryWrapper (Lambda 查询)
+
+            └── LambdaUpdateWrapper (Lambda 更新)
+
+
+| Wrapper 类型               | 适用场景          | 特点            |
+| ------------------------ | ------------- | ------------- |
+| `QueryWrapper`           | 简单查询          | 字段名用字符串，易出错   |
+| `LambdaQueryWrapper`     | **推荐** - 所有查询 | 类型安全，IDE 自动提示 |
+| `UpdateWrapper`          | 简单更新          | 字段名用字符串       |
+| `LambdaUpdateWrapper`    | **推荐** - 所有更新 | 类型安全          |
+| `Wrappers.lambdaQuery()` | 快速链式调用        | 代码最简洁         |
+
+
+          使用mapper与wrapper实现自定义sql语句及**动态构建条件查询**
+
+## **设计目的：解耦 Wrapper 条件与自定义 SQL**
+
+方法与上文的方法列表大致相同
+
+┌─────────────────────────────────────────────────────────────┐
+│  Java 层：用 Wrapper 构建动态 WHERE 条件                      │
+│  wrapper.eq("status", 1).like("name", "张")                  │
+└─────────────────────────────────────────────────────────────┘
+                              ↓
+                    ${ew.customSqlSegment}
+                              ↓
+┌─────────────────────────────────────────────────────────────┐
+│  XML 层：编写固定 SQL 结构（SELECT/FROM/JOIN）                 │
+│  SELECT * FROM user ${ew.customSqlSegment}                   │
+│  → SELECT * FROM user WHERE status = 1 AND name LIKE '%张%'  │
+└─────────────────────────────────────────────────────────────┘
+
+MyBatis 处理多参数时，需要通过 `@Param` 注解指定参数名称，才能在 XML 中通过 `#{}` 或 `${}` 引用
+
+虽然 MyBatis 单参数通常可省略 `@Param`，但 Wrapper 机制**必须显式指定** `@Param("ew")` 或 `@Param(Constants.WRAPPER)(二者都能用,但plugs强制用ew)`，因为 MyBatis-Plus 内部需要通过参数名 `ew` 来解析 `${ew.customSqlSegment}(返回字段有WHERE,属于QueryWrapper)与${ew.`getSqlSegment`}(没有Wher,属于所有 Wrapper)`,所以**@Param**不可省略.
+
+### 总结:可以使用框架封装好的page,ipage,lambdaQueryWrapper对象与page方法实现分页与查询(==**无法满足开发时多样的需求**==),也可以使用mapper自定义sql查询(==条件查询实现难==)并实现分页,也可以使用wrapper实现查询与更新及条件限制与分页,也可以配合mapper自定义sql语句==动态构建条件查询语句.==
+
+## 问题：
+
+### 1.使用分页查询时，发现分页效果并没有实现，一次性将表的全部数据都加载了出来
+
+原因：为配置分页拦截器，在调用IPage.gettotal()时值始终为0
+
+```
+package org.wms.wms_springboot.common;
+
+import com.baomidou.mybatisplus.annotation.DbType;
+import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
+import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+@EnableTransactionManagement
+@Configuration
+public class MybatisPlusConfig {
+    @Bean
+    public MybatisPlusInterceptor mybatisPlusInterceptor() {
+        MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        return interceptor;
+    }
+}
+```
+
+可能会出现        无法解析符号 'PaginationInnerInterceptor'      这个问题是因为 **MyBatis-Plus 3.5.9 及以上版本**对模块结构进行了调整，`PaginationInnerInterceptor` 已从核心包中分离到独立的 `mybatis-plus-jsqlparser` 模块中
