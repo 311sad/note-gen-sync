@@ -885,7 +885,9 @@ LambdaQueryWrapper 是 **MyBatis-Plus** 框架中的一个核心工具类。
 
 与参数接收相同，主要的是@RequestBody与@Data注释，它可以让你的封装类从请求体中获得json对象，然后自动与对象中的属性名匹配。可以在json对象中，将其他参数封装为一个对象，然后使用HashMap对象或其他自定义对象匹配（是接收对象的一个参数，若是外部类则还要用@DAta修饰）
 
-          使用方法1:使用已封装的类
+```
+      使用方法1:使用已封装的类
+```
 
 具体使用：使用前需配置分页拦截器，但sp3在检测到有Page对象后会自动配置。
 
@@ -904,7 +906,9 @@ LambdaQueryWrapper 是 **MyBatis-Plus** 框架中的一个核心工具类。
     }
 ```
 
-             使用方法2:使用自己编写的mapper
+```
+         使用方法2:使用自己编写的mapper
+```
 
 流程相同,在mapper中编写pageC(),在映射配置文件中编写sql语句
 
@@ -916,7 +920,9 @@ LambdaQueryWrapper 是 **MyBatis-Plus** 框架中的一个核心工具类。
 
 但不知道为什么pageC的返回类型为IPage,这里的结果类型为User
 
-    resultType="User" 是正确的，它指定单条记录的映射类型,在查询完后,结果会和分页信息一起被封装到IPage对象中.
+```
+resultType="User" 是正确的，它指定单条记录的映射类型,在查询完后,结果会和分页信息一起被封装到IPage对象中.
+```
 
 结果:查询结果有两条,但却按分页要求只返回了一条数据
 
@@ -924,15 +930,17 @@ LambdaQueryWrapper 是 **MyBatis-Plus** 框架中的一个核心工具类。
 
 AbstractWrapper (抽象基类)
 
-    ├── QueryWrapper (查询条件)
+```
+├── QueryWrapper (查询条件)
 
-    ├── UpdateWrapper (更新条件)
+├── UpdateWrapper (更新条件)
 
-    └── AbstractLambdaWrapper (Lambda 抽象类)
+└── AbstractLambdaWrapper (Lambda 抽象类)
 
-            ├── LambdaQueryWrapper (Lambda 查询)
+        ├── LambdaQueryWrapper (Lambda 查询)
 
-            └── LambdaUpdateWrapper (Lambda 更新)
+        └── LambdaUpdateWrapper (Lambda 更新)
+```
 
 
 | Wrapper 类型               | 适用场景          | 特点            |
@@ -944,7 +952,9 @@ AbstractWrapper (抽象基类)
 | `Wrappers.lambdaQuery()` | 快速链式调用        | 代码最简洁         |
 
 
-          使用mapper与wrapper实现自定义sql语句及**动态构建条件查询**
+```
+      使用mapper与wrapper实现自定义sql语句及**动态构建条件查询**
+```
 
 ## **设计目的：解耦 Wrapper 条件与自定义 SQL**
 
@@ -999,8 +1009,6 @@ public class MybatisPlusConfig {
 
 可能会出现        无法解析符号 'PaginationInnerInterceptor'      这个问题是因为 **MyBatis-Plus 3.5.9 及以上版本**对模块结构进行了调整，`PaginationInnerInterceptor` 已从核心包中分离到独立的 `mybatis-plus-jsqlparser` 模块中
 
- 
-
 ### 8.实现封装:封装结果返回给客户端,可以对数据进行包装,只展示一部分给前端.并添加额外信息(状态码,错误信息,数据总数等)
 
 ## 二、vue
@@ -1040,24 +1048,27 @@ npm run dev      # 注意：是 dev 不是 serve！
 
 配置vue运行配置
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/5d14ac57-447e-44dc-81a9-d46c1998373b.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/5d14ac57-447e-44dc-81a9-d46c1998373b.png)安装element-plus
 
- 
+```
+npm install element-plus --save
+```
 
- 
+然后在main.js中引入import 
 
- 
+```
+import './assets/main.css'
+import ElementPlus from 'element-plus';
+// Deleted:import ElementPlus from 'element-plus'; app.use(ElementPlus);
 
- 
+import { createApp } from 'vue'
+import App from './App.vue'
 
- 
+const app = createApp(App)
+app.use(ElementPlus)
+// Deleted:createApp(App).mount('#app')
+app.mount('#app')
 
- 
-
- 
-
- 
-
- 
+```
 
  
