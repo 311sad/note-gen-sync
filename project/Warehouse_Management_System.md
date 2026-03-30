@@ -1120,7 +1120,8 @@ vue文件的页面遵循三段式<template>这里定义了用户看到的界面,
 
 ```
 <el-main class="app-main">
-          <router-view v-slot="{ Component }">//
+          <router-view v-slot="{ Component }">
+//获取Component数据
             <transition name="fade-transform" mode="out-in">
               <component :is="Component" />
             </transition>//动画效果
