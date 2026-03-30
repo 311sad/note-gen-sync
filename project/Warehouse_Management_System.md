@@ -1105,4 +1105,31 @@ vue文件的页面遵循三段式<template>这里定义了用户看到的界面,
 
 `<`script setup>这里是代码运作的核心,`<style scoped>`控制当前页面的排版和颜色。
 
+`v-slot`（或 `#`）主要分为两种极其重要的常见用法：**具名插槽** 和 **作用域插槽**。具名插槽主要用于一个特定的结构中,明确插入的位置如:
+
+```
+<el-card class="profile-card">
+      <template #header>
+        <div class="card-header">
+          <span>个人中心</span>
+        </div>
+      </template>
+```
+
+**作用域插槽:是**填入代码，还能**顺手拿回**子组件内部循环产生的数据
+
+```
+<el-main class="app-main">
+          <router-view v-slot="{ Component }">//
+            <transition name="fade-transform" mode="out-in">
+              <component :is="Component" />
+            </transition>//动画效果
+          </router-view>
+        </el-main>
+```
+
+- 原本 `<router-view>` 的工作是：“匹配到哪个页面的网址，我就直接把它显示出来”。
+- 但是加了 `v-slot="{ Component }"` 后，它的工作变成了：“匹配到对应页面后，我**先不直接显示**，而是把这个页面的组件对象（也就是这里的 `Component` 变量）**交还给你**，让你自己决定怎么处理它”。
+- Component是 Vue Router（路由插件）里的 `<router-view>` 组件在监听到页面变化自动生成的,正常情况下会直接显示。
+
  
