@@ -1101,7 +1101,7 @@ App.vue是项目的主干骨架,也就是首页点击特定区域后按路由跳
 >   #### 3. `<style scoped>`：页面的衣服 (CSS)
 >   控制当前页面的排版和颜色。`scoped` 这个词非常重要，它保证了写在这里的 CSS 样式只对当前这个组件生效，不会因为不同页面里有同名的 `class` 而互相干扰。
 
-vue文件的页面遵循三段式<template>这里定义了用户看到的界面,
+vue文件的页面遵循三段式 这里定义了用户看到的界面,
 
 `<`script setup>这里是代码运作的核心,`<style scoped>`控制当前页面的排版和颜色。
 
@@ -1131,6 +1131,42 @@ vue文件的页面遵循三段式<template>这里定义了用户看到的界面,
 
 - 原本 `<router-view>` 的工作是：“匹配到哪个页面的网址，我就直接把它显示出来”。
 - 但是加了 `v-slot="{ Component }"` 后，它的工作变成了：“匹配到对应页面后，我**先不直接显示**，而是把这个页面的组件对象（也就是这里的 `Component` 变量）**交还给你**，让你自己决定怎么处理它”。
-- Component是 Vue Router（路由插件）里的 `<router-view>` 组件在监听到页面变化自动生成的,正常情况下会直接显示。
+- Component是 Vue Router（路由插件）里的 `<router-view>` 组件在监听到页面变化自动生成的,正常情况下会直接显示
+
+### 4.axios实现前后端连接
+
+首先在项目文件夹输入`npm install axios` 下载axios相关组件
+
+在<script setup>中导入,并按照规范书写函数,并在声明周期中引用
+
+一定要注意后端返回数据与前端接收数据的类型,api不要写错了,注意是http还是https
+
+```
+<script setup>
+import { ref } from 'vue'
+import axios from 'axios'
+
+const userInfo = ref(null)
+
+const fetchUser = async () => {
+  try {
+    // 这里的端口 8080 是 Spring Boot 的默认端口
+    const res = await axios.get('http://localhost:8080/api/user/1')
+    
+    // 注意：axios 获取的数据在 res.data 中
+    userInfo.value = res.data
+  } catch (error) {
+    console.error("后端接口连接失败:", error)
+  }
+}
+</script>
+
+<template>
+  <button @click="fetchUser">获取后端数据</button>
+  <div v-if="userInfo">
+    用户：{{ userInfo.name }} —— 角色：{{ userInfo.role }}
+  </div>
+</template>
+```
 
  
