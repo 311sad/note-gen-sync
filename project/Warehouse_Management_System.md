@@ -1084,6 +1084,7 @@ App.vue是项目的主干骨架,也就是首页点击特定区域后按路由跳
 > - `<el-aside>`: 左侧边栏区域。里面嵌套了 `<el-menu>`（菜单组件）。注意菜单标签里的 `router` 属性，它使得点击菜单项时，网址会自动跳转到 `index` 指定的路径（比如 `/goods`）。
 > - `<el-header>`: 顶部导航区域，放置了折叠菜单的按钮和管理员头像。
 > - `<el-main>` **和** `<router-view>` **(魔法发生的地方)**: `<el-main>` 是右下角的主内容区，而里面的 `<router-view>` 是一个**动态占位符**。当你点击左侧菜单切换路由时，被选中的页面（比如 `UserManage.vue`）就会被无缝“塞进”这个占位符里展示出来，这就是单页应用（SPA）页面不刷新就能切换内容的原理。
+> - <el-dialog> 是 Element Plus (或 Element UI) 中的。**对话框（弹窗）组件**
 > - 打开 `src/views` 下的任何一个文件（如 `AdminManage.vue`），你会发现它们都严格遵循 Vue 的三段式结构：
 >   #### 1. `<template>`：页面的长相 (HTML)
 >   这里定义了用户看到的界面。一个标准的管理页面通常包含三个区块：
@@ -1137,7 +1138,7 @@ vue文件的页面遵循三段式 这里定义了用户看到的界面,
 
 首先在项目文件夹输入`npm install axios` 下载axios相关组件
 
-在<script setup>中导入,并按照规范书写函数,并在声明周期中引用
+在 中导入,并按照规范书写函数,并在声明周期中引用
 
 一定要注意后端返回数据与前端接收数据的类型,api不要写错了,注意是http还是https
 
@@ -1168,5 +1169,15 @@ const fetchUser = async () => {
   </div>
 </template>
 ```
+
+### 4.亮点
+
+AdmidManage
+
+> ```
+> <el-tag :type="row.gender === '男' ? 'primary' : 'success'">   
+>   {{ row.gender }}
+> </el-tag>   // 根据性别显示不同颜色的标签
+> ```
 
  
