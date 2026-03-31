@@ -1315,15 +1315,20 @@ graph TD
 
 ### 4.亮点
 
-AdmidManage
+### 1.AdmidManage
+
+ sex的转换与条件判断变色
 
 > ```
-> <el-tag :type="row.gender === '男' ? 'primary' : 'success'">   
->   {{ row.gender }}
-> </el-tag>   // 根据性别显示不同颜色的标签
+> <el-table-column prop="sex" label="性别" width="80" align="center">
+>           <template #default="{ row }">
+>             <el-tag :type="row. sex === '1' ? 'primary' : 'success'" closeable="false">
+>               {{  row.sex === 1 ? '男' : '女'}}
+>             </el-tag><!--            根据性别显示不同颜色的标签-->
+>
 > ```
 
-将分页栏固定在table-card的底部
+### 2.将分页栏固定在table-card的底部
 
 ```
  /* 1. 卡片设置相对定位，并给个高度 /
@@ -1348,5 +1353,36 @@ AdmidManage
   right: 20px;  / 距离卡片右侧 20px */
 }
 ```
+
+### 3.表单接收对象与输入规则
+
+blur：意思是**“失去焦点”**。也就是说，只有当用户的光标离开了这个手机号输入框（比如点了一下空白处，或者按 Tab 键跳到了下一个框）时，系统才会去校验手机号对不对。
+(补充：另一个常用的值是 'change'，表示用户每敲一个字都会实时校验，但手机号一般用 'blur' 体验更好，免得还没输完就一直报错。)
+
+> ```
+> <el-form
+>     ref="formRef"
+> 有了它，你才能调用 Element Plus 表单内置的方法。 比如你上一段代码中用到的 （触发全表单校验），或者常用的 （重置表单数据并清空红色的校验报错提示）。formRef.value.validate()formRef.value.resetFields()
+>     :model="formData"
+> 数据绑定，后续会验证其中的prop
+>     :rules="formRules"绑定表单的验证规则对象
+>     label-width="80px"
+> 设置表单每一项（）前面文字标签（）的固定宽度为 80 像素
+> >
+> ```
+
+> ```
+> const formRules = {
+>   account: [{ required: true, message: '请输入账号', trigger: 'blur' }],
+>   name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
+>   age: [{ required: true, message: '请输入年龄', trigger: 'blur' }],
+>   gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
+>   role: [{ required: true, message: '请选择角色', trigger: 'change' }],
+>   phone: [
+>     { required: true, message: '请输入电话', trigger: 'blur' },
+>     { pattern: /^1[3-9]\d{9}$/, message: '手机号格式不正确', trigger: 'blur' }//以 1 开头，第二位是 3-9，后面跟着 9 个数字，总共 11 位的字符串
+>   ]
+> }
+> ```
 
  
