@@ -1134,6 +1134,8 @@ vue文件的页面遵循三段式 这里定义了用户看到的界面,
 - 但是加了 `v-slot="{ Component }"` 后，它的工作变成了：“匹配到对应页面后，我**先不直接显示**，而是把这个页面的组件对象（也就是这里的 `Component` 变量）**交还给你**，让你自己决定怎么处理它”。
 - Component是 Vue Router（路由插件）里的 `<router-view>` 组件在监听到页面变化自动生成的,正常情况下会直接显示
 
+#### 1、表单的prop要与打他中的键名相同才能正常显示
+
 ### 4.axios实现前后端连接
 
 首先在项目文件夹输入`npm install axios` 下载axios相关组件
@@ -1170,6 +1172,147 @@ const fetchUser = async () => {
 </template>
 ```
 
+一般在开发中会先封装axios实例
+
+```
+import axios from 'axios';
+```
+
+```
+const service = axios.create({
+  baseURL: 'https://api.example.com', // 后端 API 的基准地址
+  timeout: 5000 // 请求超时时间
+});
+```
+
+```
+// 请求拦截器：比如在 Header 中统一加入 Token
+service.interceptors.request.use(
+  config => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers['Authorization'] = Bearer ${token};
+    }
+    return config;
+  },
+  error => Promise.reject(error)
+);
+```
+
+```
+// 响应拦截器：统一处理错误状态码
+service.interceptors.response.use(
+  response => response.data, // 直接返回数据部分
+  error => {
+    console.error('API Error:', error.response?.data || error.message);
+    return Promise.reject(error);
+  }
+);
+```
+
+```
+export default service;
+```
+
+然后再进行api的编写，分为接口的定义与接口方法的编写两部分
+
+定义：
+
+```
+import request from '@/utils/request';
+```
+
+```
+// 获取用户信息
+export function getUserInfo(id) {
+  return request({
+    url: /user/${id},
+    method: 'get'
+  });
+}
+```
+
+```
+// 提交表单数据
+export function login(data) {
+  return request({
+    url: '/login',
+    method: 'post',
+    data
+  });
+}
+```
+
+使用并在onMounted（）中调用
+
+<template>
+
+  <div class="user-profile">
+
+    <div v-if="loading">加载中...</div>
+
+    <div v-else-if="user">
+
+      <h1>{{ [user.name](http://user.name) }}</h1>
+
+      <p>Email: {{ [user.email](http://user.email) }}</p>
+
+    </div>
+
+  </div>
+
+</template>
+
+<script setup>
+
+import { ref, onMounted } from 'vue';
+
+import { getUserInfo } from '@/api/user';
+
+const user = ref(null);
+
+const loading = ref(true);
+
+// 定义异步获取数据的函数
+
+const fetchUserData = async () => {
+
+  try {
+
+    const data = await getUserInfo(123);
+
+    user.value = data;
+
+  } catch (error) {
+
+    // 错误已在拦截器处理，这里可以做 UI 提醒
+
+  } finally {
+
+    loading.value = false;
+
+  }
+
+};
+
+// 组件挂载时调用
+
+onMounted(() => {
+
+  fetchUserData();
+
+});
+
+</script>
+
+
+```mermaid
+graph TD
+    A[axios实例] --> B[对应api的接口]
+    B --> C[api的实现与挂载]
+```
+
+
 ### 4.亮点
 
 AdmidManage
@@ -1179,5 +1322,31 @@ AdmidManage
 >   {{ row.gender }}
 > </el-tag>   // 根据性别显示不同颜色的标签
 > ```
+
+将分页栏固定在table-card的底部
+
+```
+ /* 1. 卡片设置相对定位，并给个高度 /
+ .table-card {
+   position: relative;
+   height: 500px; / 或者固定高度，例如 600px */
+ }
+```
+
+```
+/* 2. 给卡片底部留出空白，防止表格数据多的时候被分页栏挡住 /
+:deep(.el-card__body) {
+  padding-bottom: 70px; / 给底部的分页器留出空间 */
+}
+```
+
+```
+/* 3. 将分页器绝对定位到右下角 /
+.pagination-container {
+  position: absolute;
+  bottom: 20px; / 距离卡片底部 20px /
+  right: 20px;  / 距离卡片右侧 20px */
+}
+```
 
  
