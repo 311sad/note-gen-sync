@@ -8,7 +8,9 @@
 
 ### 3.删除数据导致的id空洞
 
-这是很正常的现象,ID 的连续性在逻辑上是不重要的，**重要的是它能够唯一且稳定地定位到那一行数据,强行解决会导致严重的性能与逻辑问题**
+这是很正常的现象,ID 的连续性在逻辑上是不重要的，**重要的是它能够唯一且稳定地定位到那一行数据,强行解决会导致严重的性能与逻辑问题.**
+
+**当然也可以设置一个标志位,这样就不需要删除id,只需要修改标志位即可**
 
  
 
@@ -31,3 +33,140 @@
 功能：防止用户误删，必须点击"确定"才会继续执行删除操作
 
 **返回一个 Promise，通过 .then() 和 .catch() 来区分用户的选择**
+
+### !!!问题:fetchData函数在点击确认之前就执行了
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/616a92eb-bfae-42be-9f12-abd66cdc3d58.png)
+
+> const handleDelete =  (row)=>{
+>   ElMessageBox.confirm(
+>       `确定要删除用户 "${row.name}" 吗？`,
+>       '警告',
+>       {
+>         confirmButtonText: '确定',
+>         cancelButtonText: '取消',
+>         type: 'warning'
+>       }
+>   ).then(async () => {
+>     let suc = (await delUser(row.name)).data
+>
+> ```
+> if(!suc) ElMessage.error('删除失败')
+> else ElMessage.success('删除成功')
+> ```
+>
+>   }).catch(() => {
+>     ElMessage.info('已取消删除')
+>   })
+>   fetchData()
+> console.log('row:')
+> }
+
+这个问题其实是一个非常经典的 **“异步执行顺序”** 陷阱。
+
+你的 `fetchData()` 并没有被跳过，而是**执行得太早了**。
+
+###  为什么会这样？（执行流分析）
+
+在 JavaScript 中，`ElMessageBox.confirm` 是一个**异步操作**（返回的是一个 Promise）。当你调用 `handleDelete` 时，代码的执行顺序如下：
+
+1. **第一步**：弹出确认框（这一步是非阻塞的，JS 引擎不会等用户点按钮）。
+2. **第二步**：**直接跳过** `.then` **块**，立即执行了最底部的 `fetchData()`。
+3. **第三步**：此时用户才看到弹窗，思考了一下，点击了“确定”。
+4. **第四步**：执行 `.then` 里的逻辑，发起 `delUser` 请求。
+
+**结论**：你的 `fetchData()` 在用户点击确定、删除请求发出**之前**就已经运行完了。所以你看不到数据更新，感觉就像它“退出”了或者没执行。
+
+ElMessageBox.confirm的执行并没有使原函数停止
+
+## 5.删除方法的实现
+
+一般使用delete方法也可以使用post
+
+先在控制层定义,在服务层调用自身的remove函数实现,还可以配合LambdaQueryWrapper实现复杂查询操作,本项目使用了RESTful的api,使用了@PathVariable注释从请求路径中获取参数,**前端的api路径一定要使用反引号``**
+
+## 6.**CORS（跨向资源共享）** 跨域问题
+
+> 后端配置（SpringBoot 推荐）
+> 这是最彻底的解决方法。在 SpringBoot 中增加一个配置类，允许来自前端端口的请求。
+>
+> 新建配置类 CorsConfig.java：
+>
+> Java
+> import org.springframework.context.annotation.Configuration;
+> import org.springframework.web.servlet.config.annotation.CorsRegistry;
+> import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+>
+> @Configuration
+> public class CorsConfig implements WebMvcConfigurer {
+>     @Override
+>     public void addCorsMappings(CorsRegistry registry) {
+>         registry.addMapping("/**") // 允许所有路径
+>                 .allowedOrigins("[http://localhost:5173](http://localhost:5173)") // 允许前端的地址
+>                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS") // 允许删除方法
+>                 .allowCredentials(true)
+>                 .maxAge(3600);
+>     }
+> }
+> 或者，如果你想快速测试，直接在 Controller 类上加注解：
+>
+> Java
+> @CrossOrigin(origins = "[http://localhost:5173](http://localhost:5173)")
+> @RestController
+> @RequestMapping("/user")
+> public class UserController { ... }
+> 方案二：前端代理配置（Vite 推荐）
+> 如果你不想改动后端代码，可以让 Vite 帮你做一个“转发”。前端请求 /api，Vite 插件在后台默默地转给 8090。
+>
+> 修改 vite.config.js：
+>
+> JavaScript
+> export default defineConfig({
+>   server: {
+>     proxy: {
+>       '/api': {
+>         target: '[http://localhost:8090](http://localhost:8090)', // 后端地址
+>         changeOrigin: true,
+>         rewrite: (path) => path.replace(/^api/, '') // 将 /api 替换为空
+>       }
+>     }
+>   }
+> })
+> 此时你的 Axios 请求应该改为：
+>
+> JavaScript
+> // 注意：路径开头变成了 /api，且不需要写 [http://localhost:8090](http://localhost:8090)
+> axios.delete(`/api/user/deleteByname/${name}`)
+
+ 
+
+# 7.${}传参语法问题
+
+要使用反引号``,不能使用单引号’ ’,在js中单引号表示普通字符串,传给后端的只会是${}原字符串.
+
+### 8.el-radio-group与el-select
+
+label：显示给用户的文字（"管理员"、"普通用户"）
+
+value：实际绑定到 formData.roleId 的值（1 或 0）
+
+v-model：双向绑定，用户选择后自动更新 formData.roleId
+
+如果 value 是**字符串可以不加引号**，如果是数字或其他类型，建议加 **:value**（等价于 :value="1"）,注意要有:,没有:它的值始终会被认定为字符串
+
+```
+<el-radio-group v-model="formData.sex">
+  <el-radio label=1 value="1">男</el-radio>
+  <el-radio label=0 value="0">女</el-radio>
+</el-radio-group>                  
+           
+```
+
+```
+<el-select v-model="formData.roleId" placeholder="请选择角色">
+            <el-option label="管理员" value="1" />
+            <el-option label="普通用户" value="0" />
+          </el-select>
+```
+
+ 
