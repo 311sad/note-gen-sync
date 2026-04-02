@@ -14,6 +14,59 @@
 
 答：没必要，只要实现筛选功能即可，但是可以实现**多选删除等批量操作**
 
+## 3.查询
+
+### 4.改
+
+### 5.登录功能
+
+登录路由实现登录页面的跳转与保护
+
+登录页面的表单提交，若登录成功则使用localStorage对象储存用户及其信息并跳转到首页，登录失败则返回登录失败
+
+并在退出登录时删除登录状态
+
+#### 改进1：我想使登录界面单独一个界面显示
+
+使用子路由，将原本的App.vue清空,并布置一个舞台
+
+```
+<template>
+  <router-view></router-view>
+</template>
+```
+
+根据原本的路由跳转,一定会跳到登录界面.登录后在默认跳转到设置好的主页面,此时就需要设置子路由,否则路由跳转就会以App.vue的主路由为舞台,跳转后不会显示侧边栏
+
+```
+const routes = [
+  {
+    path: '/login', // 登录页还在总舞台，不受影响
+    name: 'Login',
+    component: Login
+  },
+  {
+    path: '/',
+    name: 'Layout',
+    component: Layout, // 访问主界面时，先加载带有侧边栏的套房
+    redirect: '/dashboard', // 一进来默认显示仪表盘
+    // 重点！children 里面的页面，都会被塞进 Layout.vue 的小舞台里
+    children: [
+      {
+        path: 'dashboard', 
+        name: 'Dashboard',
+        component: Dashboard
+      },
+      {
+        path: 'users',
+        name: 'Users',
+        component: Users
+      }
+    ]
+  }
+]
+```
+
  
 
 ## 1.新增与更新数据
@@ -183,4 +236,8 @@ v-model：双向绑定，用户选择后自动更新 formData.roleId
           </el-select>
 ```
 
- 
+### 9.localStorage
+
+`localStorage` 是浏览器提供给网页的一个“本地存储空间”，用于长久保存数据。除非你手动清理，否则即便关闭浏览器或重启电脑，数据也不会消失。
+
+前端实现**“保持登录状态”**最常用且最便捷的工具。
