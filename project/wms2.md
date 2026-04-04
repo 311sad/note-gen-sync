@@ -76,6 +76,32 @@ const routes = [
 
 - [ ] ++用户与管理员界面是否不应该有新增选项++
 
+## 7.找回密码
+
+使用el-steps,创建一个有可视化进度条的表单对话框,获取用户名及手机号或邮箱,在**后端判断符合后发送验证码**,点击”发送验证码”后会进行倒计时,结束前无法再次点击,最后再重置密码(在前端实现密码的二次输入一致判断)
+
+倒计时:
+
+```
+// 开启倒计时
+  countdown.value = 60
+  const timer = setInterval(() => {
+    countdown.value--
+    if (countdown.value <= 0) {
+      clearInterval(timer)
+    }
+  }, 1000)
+}
+const timerId = setInterval(callback, delay, arg1, arg2, ...)
+参数说明：
+callback: 要执行的函数
+delay: 每次执行的间隔时间（毫秒）
+arg1, arg2, ...: 可选，传递给回调函数的参数
+返回值: 定时器 ID，用于清除定时器
+```
+
+**发送验证码:**
+
 ## 1.新增与更新数据
 
 一般用同一个对话框，对话框用dialogVisible判断是否开启使用表单接收，会有一个isEdit标签判断是什么操作。表单对应字段名与字段类型一定要与后端表实体字段相对应
@@ -250,3 +276,92 @@ v-model：双向绑定，用户选择后自动更新 formData.roleId
 前端实现**“保持登录状态”**最常用且最便捷的工具。
 
 存的时候需要**JSON.stringfy()**转换成字符串,取的时候则需要**JSON.parse()**转换为json对象,移除使用removeItem()
+
+### 10.el-step
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/b3578e21-4cec-442b-9c10-f2ab11c139d1.png)
+
+```
+<el-steps :active="activeStep" finish-status="success" align-center style="margin-bottom: 30px;">
+        <el-step title="验证身份" description="证明这是你的账号" />
+        <el-step title="重置密码" description="设置你的新钥匙" />
+      </el-steps>
+```
+
+这是 Element Plus 的步骤条组件，展示找回密码的两个步骤：
+
+:active="activeStep"：动态绑定当前激活的步骤
+
+finish-status="success"：已完成的步骤显示成功状态
+
+两个步骤分别为"验证身份"和"重置密码"，居中对齐，底部间距30px
+
+```
+<template #append>  
+<el-button @click="sendCode" :disabled="countdown > 0" style="width: 110px;">   
+ {{ countdown > 0 ? `${countdown}s 后重试` : '获取验证码' }}
+  </el-button></template>
+```
+
+++#append：将按钮放置在输入框右侧内部++
+
+#footer 是 v-slot:footer 的缩写，用于自定义对话框底部区域的内容，通常放置"取消"、"确认"等操作按钮，替代默认的底部布局.
+
+:disabled用于botton内属性,表示按钮无法被点击(ture时),防止用户在验证码发送期间重复点击
+
+## 11.后端接收前端未定义实体的数据
+
+后端定义一个接收类
+
+```
+@Data
+public class QueryPageParam {
+
+    private static int PAGE_SIZE = 20;
+    private static int PAGE_NUM = 1;
+    private int pageSize ;
+    private int pageNum ;
+        private User user;//用来接受前端传来的对象，直接封装为一个json对象
+    private HashMap param;//用来接受其他参数，把其他参数直接封装为一个json对象
+
+}
+```
+
+此时前端发送来的数据**必须要经过包装处理**:为需要接收的数据分类,==user为已定义实体类分不分都行==
+
+```
+let formDataCopy = {
+  user: {
+    no: formData.no,
+    password: formData.password,
+    name: formData.name,
+    age: formData.age,
+    sex: formData.sex,
+    roleId: formData.roleId,
+    phone: formData.phone,
+  },
+  params: {
+    email: formData.email
+  }
+}
+```
+
+这样后端才能按正常接收email
+
+```
+@PostMapping("/SaveorMod")
+public boolean saveOrmod(@RequestBody QueryPageParam query){
+    User user=query.getUser();
+    HashMap param = query.getParams();
+    Object email = param.get("email");
+
+    System.out.println(email);
+    System.out.println(email.toString());
+    System.out.println(user);
+    return userService.saveOrUpdate(user);
+}
+```
+
+ 
+
+ 
