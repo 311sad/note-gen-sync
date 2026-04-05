@@ -76,7 +76,12 @@ const routes = [
 
 - [ ] ++用户与管理员界面是否不应该有新增选项++
 
-## 7.找回密码
+## 7.找回密码、验证码的发送与校验、重置密码
+
+- [ ] 输入框输入后可以进行去除空格的处理
+- [x] 取消按钮绑定重置按钮的loading,取消的同时会停止重置进程与重置对话框
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/41466210-8bb2-444d-9f12-e30db72c272e.png)
 
 使用el-steps,创建一个有可视化进度条的表单对话框,获取用户名及手机号或邮箱,在**后端判断符合后发送验证码**,点击”发送验证码”后会进行倒计时,结束前无法再次点击,最后再重置密码(在前端实现密码的二次输入一致判断)
 
@@ -100,7 +105,215 @@ arg1, arg2, ...: 可选，传递给回调函数的参数
 返回值: 定时器 ID，用于清除定时器
 ```
 
+Redis需先下载对应操作系统的服务端然后再配置依赖dependency和项目配置application.properties.
+
+由于Redis不支持window系统,所以安装方式有点麻烦,可以上github找或者按网上的文档安装
+
+> # Redis 配置
+>
+> ```
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-mail</artifactId>
+> </dependency>
+> <dependency>
+>     <groupId>org.springframework.boot</groupId>
+>     <artifactId>spring-boot-starter-data-redis</artifactId>
+> </dependency>
+> ```
+>
+> spring.data.redis.host=localhost
+> spring.data.redis.port=6379
+> spring.data.redis.password=
+> spring.data.redis.database=0
+> spring.data.redis.timeout=3000ms
+
 **发送验证码:**
+
+需要使用到Redis，业务逻辑是：
+
+1. 检查发送频率，一段时间不能发，防止刷验证码
+2. 随机生成6为随机数验证码
+3. 存入Redis中，设置验证码有效期
+4. 调用第三方平台发送（短信与邮箱（STMP）使用的协议不同，所以发送的方式也不同）
+
+短信：
+
+```
+
+```
+
+@Service
+public class SmsService {
+
+```
+@Autowired
+private StringRedisTemplate redisTemplate; // 你的临时小账本
+
+public boolean sendSmsCode(String phone) {
+    String redisKey = "sms_code:" + phone;
+    
+    // 检查发送频率（防止被恶意刷短信费）
+    Long expireTime = redisTemplate.getExpire(redisKey);
+    if (expireTime != null && expireTime > 4 * 60) {
+        throw new RuntimeException("操作过于频繁，请稍后再试");
+    }
+
+    // 生成6位随机验证码
+    String code = String.valueOf((int)((Math.random() * 9 + 1) * 100000));
+
+    // 存入小账本，设置5分钟有效期
+    redisTemplate.opsForValue().set(redisKey, code, 5, TimeUnit.MINUTES);
+
+    // 调用第三方平台发短信（伪代码，具体视云厂商SDK而定）
+    boolean isSendSuccess = ThirdPartySmsUtil.send(phone, code);
+    
+    if (!isSendSuccess) {
+        redisTemplate.delete(redisKey); // 发送失败则把账本记录擦除
+        return false;
+    }
+    return true;
+}
+```
+
+}
+
+邮箱：
+
+@Service
+public class VerifyCodeService {
+
+```
+@Autowired
+private StringRedisTemplate redisTemplate; // 小黑板
+
+@Autowired
+private JavaMailSender mailSender; // 快递员
+
+// 发件人邮箱（通常配置在 application.yml 中）
+@Value("${spring.mail.username}")
+private String fromEmail;
+
+public boolean sendEmailCode(String targetEmail) {
+    // 1. 规则校验：防止恶意刷验证码 (例如检查 Redis 中是否刚发过)
+    String redisKey = "verify_code:" + targetEmail;
+    Long expireTime = redisTemplate.getExpire(redisKey);
+    // 如果过期时间大于 4 分钟 (假设总共设置5分钟，说明1分钟内发过)
+    if (expireTime != null && expireTime > 4 * 60) {
+        throw new RuntimeException("发送太频繁，请稍后再试");
+    }
+
+    // 2. 生成随机的6位验证码
+    String code = String.valueOf((int)((Math.random() * 9 + 1) * 100000));
+
+    // 3. 安全存储：存入 Redis，并设置 5 分钟过期
+    redisTemplate.opsForValue().set(redisKey, code, 5, TimeUnit.MINUTES);
+
+    // 4. 执行发送邮件
+    try {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(fromEmail);
+        message.setTo(targetEmail);
+        message.setSubject("您的注册/登录验证码");
+        message.setText("您的验证码为：" + code + "，请在5分钟内使用。打死也不要告诉别人哦！");
+        
+        mailSender.send(message);
+        return true;
+    } catch (Exception e) {
+        // 如果邮件发送失败，为了防止用户无法再次获取，应该把刚才存的 Redis 删掉
+        redisTemplate.delete(redisKey);
+        e.printStackTrace();
+        return false;
+    }
+}
+```
+
+}
+
+**校验验证码：**
+
+**从前端获取验证码及手机号，可以做一些逻辑判断,如判空,然后在Redis中翻找记录核对，验证成功后要把记录擦除，防止同一个验证码被多次使用**
+
+```
+@RestController
+public class UserController {
+
+    @Autowired
+    private StringRedisTemplate redisTemplate;
+    
+    @Autowired
+    private UserService userService;
+
+    @PostMapping("/verifyAndSave")
+    public boolean verifyAndSave(@RequestBody QueryPageParam query) {
+        HashMap<String, Object> param = query.getParam();
+        User user = query.getUser();
+        
+        // 从杂物箱(param)中拿到手机号和前端传来的验证码
+        String phone = (String) param.get("phone");
+        String inputCode = (String) param.get("code");
+
+        if (phone == null || inputCode == null) {
+            throw new RuntimeException("手机号或验证码不能为空");
+        }
+
+        // 翻开小账本找记录
+        String redisKey = "sms_code:" + phone;
+        String savedCode = redisTemplate.opsForValue().get(redisKey);
+
+        // 核对口令
+        if (savedCode == null || !savedCode.equals(inputCode)) {
+            throw new RuntimeException("验证码错误或已过期");
+        }
+
+        // 验证成功！重要：立刻把账本上的记录擦除，防止同一个验证码被使用多次
+        redisTemplate.delete(redisKey);
+
+        // 执行正常的业务逻辑，比如保存用户数据
+        return userService.saveOrUpdate(user);
+    }
+}
+```
+
+重置密码：使用LambdaQueryWrapper查找姓名匹配对象再修改密码再更新
+
+```
+public boolean handleResetPassword(String no, String newPassword) {
+    LambdaQueryWrapper<User> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+    lambdaQueryWrapper.eq(User::getNo, no);
+    User user = this.getOne(lambdaQueryWrapper);
+
+        user.setPassword(newPassword);
+         this.updateById(user);
+         return true;
+
+
+}
+```
+
+#### 问题:
+
+1.后端返回验证码时返回的是String,但到前端的data中就是int.
+
+答:这可能是**JSON 解析的“脱壳”效应**：如果返回的数据格式未被严格约束为带有引号的字符串，纯数字会被自动识别为数值
+
+**2.后端从Redis中取值返回空指针问题**
+
+> java.lang.RuntimeException: 验证码已过期或尚未发送，请重新获取
+
+存入与取出时使用的RedisTemplate类型不一致
+
+> 你在 [UserServiceImpl.java](http://UserServiceImpl.java) 中注入的是 StringRedisTemplate，而在 [UserController.java](http://UserController.java) 中注入的是 RedisTemplate（未指定泛型）。
+
+Redis Key 拼接不一致,   Redis配置/连接问题,验证码过期,如果用 RedisTemplate<Object, Object> 存储，默认会用 JDK 序列化，导致用 StringRedisTemplate 查找时查不到。
+
+3.重置密码时显示400
+
+答:这是一个Spring Boot后端参数缺失错误
+
+**前端get请求参数是(URL,查询参数)**
+
+**post(URL,data,查询参数)**
 
 ## 1.新增与更新数据
 
@@ -362,6 +575,10 @@ public boolean saveOrmod(@RequestBody QueryPageParam query){
 }
 ```
 
- 
+### 12.后端接收参数的注释类型
 
- 
+@RequestParam：接收 URL 查询参数
+
+@RequestBody：接收请求体中的 JSON 数据
+
+@PathVariable：接收 URL 路径参数
