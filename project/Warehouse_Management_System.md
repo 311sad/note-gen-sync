@@ -84,6 +84,82 @@ public class WmsSpringBootApplication { ... }
 
 #### 编写实体类
 
+> package org.wms.wms_springboot.entity;
+>
+> import com.baomidou.mybatisplus.annotation.IdType;
+> import com.baomidou.mybatisplus.annotation.TableField;
+> import com.baomidou.mybatisplus.annotation.TableId;
+> import com.baomidou.mybatisplus.annotation.TableName;
+> import java.io.Serializable;
+>
+> import lombok.Data;
+> import lombok.Getter;
+> import lombok.Setter;
+>
+> /**
+>
+> - &nbsp;
+> - &nbsp;
+> - &nbsp;
+> - &nbsp;
+> - @author wms
+> - @since 2026-03-28
+>  */
+> @Data
+> @TableName("user")
+> public class User implements Serializable {
+>    private static final long serialVersionUID = 1L;
+>    /**
+>   - 主键
+>     */
+>    @TableId(value = "id", type = IdType.AUTO)
+>    private Integer id;
+>    /**
+>   - 账号
+>     */
+>    @TableField("no")
+>    private String no;
+>    /**
+>   - 名字
+>     */
+>    @TableField("name")
+>    private String name;
+>    /**
+>   - 密码
+>     */
+>    @TableField("password")
+>    private String password;
+>    @TableField("age")
+>    private Integer age;
+>    /**
+>   - 性别
+>     */
+>    @TableField("sex")
+>    private Integer sex;
+>    /**
+>   - 电话
+>     */
+>    @TableField("phone")
+>    private String phone;
+>    /**
+>   - 0超级管理员 1管理员 2普通用户
+>     */
+>    @TableField("role_id")
+>    private Integer roleId;
+>    /**
+>   - Y有效,其他无效
+>     */
+>    @TableField("isValid")
+>    private String isValid;
+>
+> }
+
+implements Serializable 表示 User 类实现了 Serializable 接口，使对象可以被序列化。这样对象就能转换为字节流，支持网络传输、会话持久化和缓存存储等操作
+
+serialVersionUID 是序列化版本号标识，用于验证序列化对象与当前类的版本兼容性。设置为固定值 1L 可避免因编译器自动生成导致的版本不一致问题，确保反序列化成功
+
+初始编写
+
 ```
 @TableName("user")
 @Data
@@ -1084,7 +1160,7 @@ App.vue是项目的主干骨架,也就是首页点击特定区域后按路由跳
 > - `<el-aside>`: 左侧边栏区域。里面嵌套了 `<el-menu>`（菜单组件）。注意菜单标签里的 `router` 属性，它使得点击菜单项时，网址会自动跳转到 `index` 指定的路径（比如 `/goods`）。
 > - `<el-header>`: 顶部导航区域，放置了折叠菜单的按钮和管理员头像。
 > - `<el-main>` **和** `<router-view>` **(魔法发生的地方)**: `<el-main>` 是右下角的主内容区，而里面的 `<router-view>` 是一个**动态占位符**。当你点击左侧菜单切换路由时，被选中的页面（比如 `UserManage.vue`）就会被无缝“塞进”这个占位符里展示出来，这就是单页应用（SPA）页面不刷新就能切换内容的原理。
-> - <el-dialog> 是 Element Plus (或 Element UI) 中的。**对话框（弹窗）组件**
+> - &nbsp; 是 Element Plus (或 Element UI) 中的。**对话框（弹窗）组件**
 > - 打开 `src/views` 下的任何一个文件（如 `AdminManage.vue`），你会发现它们都严格遵循 Vue 的三段式结构：
 >   #### 1. `<template>`：页面的长相 (HTML)
 >   这里定义了用户看到的界面。一个标准的管理页面通常包含三个区块：
@@ -1245,65 +1321,27 @@ export function login(data) {
 
 使用并在onMounted（）中调用
 
-<template>
+&nbsp;
 
-  <div class="user-profile">
+&nbsp;
 
-    <div v-if="loading">加载中...</div>
+```
+<div v-if="loading">加载中...</div>
 
-    <div v-else-if="user">
+<div v-else-if="user">
 
-      <h1>{{ [user.name](http://user.name) }}</h1>
+  <h1>{{ [user.name](http://user.name) }}</h1>
 
-      <p>Email: {{ [user.email](http://user.email) }}</p>
+  <p>Email: {{ [user.email](http://user.email) }}</p>
 
-    </div>
+</div>
+```
 
-  </div>
+&nbsp;
 
-</template>
+&nbsp;
 
-<script setup>
-
-import { ref, onMounted } from 'vue';
-
-import { getUserInfo } from '@/api/user';
-
-const user = ref(null);
-
-const loading = ref(true);
-
-// 定义异步获取数据的函数
-
-const fetchUserData = async () => {
-
-  try {
-
-    const data = await getUserInfo(123);
-
-    user.value = data;
-
-  } catch (error) {
-
-    // 错误已在拦截器处理，这里可以做 UI 提醒
-
-  } finally {
-
-    loading.value = false;
-
-  }
-
-};
-
-// 组件挂载时调用
-
-onMounted(() => {
-
-  fetchUserData();
-
-});
-
-</script>
+&nbsp;
 
 
 ```mermaid
@@ -1385,4 +1423,4 @@ blur：意思是**“失去焦点”**。也就是说，只有当用户的光标
 > }
 > ```
 
- 
+&nbsp;
