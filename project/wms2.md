@@ -582,3 +582,48 @@ public boolean saveOrmod(@RequestBody QueryPageParam query){
 @RequestBody：接收请求体中的 JSON 数据
 
 @PathVariable：接收 URL 路径参数
+
+### 13.请求拦截器
+
+在实例axios时顺便配置,配置格式如下：
+
+```
+service.interceptors.request.use((config) => {
+       return config
+})
+```
+
+项目中的配置是，每次请求前都获取用户信息，前文登陆时会将用户信息存储到localStorage中，再将自定义的字符串X-User-Id 和 X-User-Name添加至请求头headers中，后端要时需显式调用@RequestHeader("X-User-Id") String userId,
+@RequestHeader("X-User-Name") String userName
+
+```
+service.interceptors.request.use((config) => {
+    const rawUser = localStorage.getItem('user')
+    if (!rawUser) {
+        return config
+    }
+
+    try {
+        const parsedUser = JSON.parse(rawUser)
+        const currentUser = parsedUser?.data
+        if (currentUser?.id) {
+            config.headers['X-User-Id'] = currentUser.id
+        }
+        if (currentUser?.name) {
+            config.headers['X-User-Name'] = encodeURIComponent(currentUser.name)
+        }
+    } catch (error) {
+        console.error('parse user info failed', error)
+    }
+
+    return config
+})
+```
+
+在存储 name 时使用 encodeURIComponent，主要是为了确保用户名在作为 HTTP 请求头（X-User-Name）传递时不会因为包含**特殊字符**而导致请求异常或数据丢失。
+
+原因如下：
+
+HTTP 请求头的值只能包含 ASCII 字符。如果用户名中有中文、空格、特殊符号等非 ASCII 字符，直接放到请求头里可能会被截断、乱码，甚至导致请求失败。
+
+encodeURIComponent 会把这些特殊字符转换为安全的编码格式（如 %E4%B8%AD%E6%96%87），保证数据完整传递到后端
