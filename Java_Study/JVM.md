@@ -77,6 +77,8 @@ JVM(java虚拟机)主要是用来运行Java文件编译后的字节码文件(.cl
 
 2.类型：
 
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/329a3c53-c769-4cac-ad6a-a9e1ef077e14.png)
+
 JVM根据清理区域的不同，将垃圾回收主要划分为高频轻量的Minor GC（新生代，标记－复制）、低频耗时的Major GC（老年代，除了CMS垃圾收集器一般都是与后两个GC同时触发，一般不会触发）、代价惨痛并引发全局停顿的Full GC（全堆）（Major和Full用的是标记－整理和标记清除）以及智能按需清理的Mixed GC（G1特有）。
 
 3.流程：
@@ -148,4 +150,4 @@ JVM的类加载子系统负责从文件系统或网络中加载编译好的 .cla
 
 # 六、JVM调优
 
- 
+&nbsp;
