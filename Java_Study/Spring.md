@@ -40,10 +40,176 @@ DI：依赖注入对象不自己创建依赖，而是由外部（Spring 容器�
 
 application文件是spring项目的主入口
 
-其中调用了ApplicationContext对象run方法，返回一个容器对象ConfigurableApplicationContext。该容器对象继承了applicationContext对象接口，负责实现loc。
+```
+public static void main(String[] args) {
 
-打印容器：
+    SpringApplication.run(Application.class, args);
+}
+```
 
-图1
+我们查看run（）方法
+
+```
+public static ConfigurableApplicationContext run(Class<?>[] primarySources, String[] args) {
+    return (new SpringApplication(primarySources)).run(args);
+}
+```
+
+其中调用了SpringApplication对象run方法，返回一个容器对象ConfigurableApplicationContext。该容器对象继承了ApplicationContext对象接口，负责实现loc。
+
+```
+public interface ConfigurableApplicationContext extends ApplicationContext, Lifecycle, Closeable
+```
+
+打印容器及组件名：
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0f115e81-61be-4944-8871-2f2030daf623.png)使用@Bean注释在容器中注册一个组件
+
+Spring 会执行被该注解（@Bean）标注的方法，并将方法的**返回值**以单例（默认）形式存入容器。
+
+@Bean（“a”）其中a是指定的组件名（默认与方法名相同）
+
+```
+@Bean
+//该注释不能注释局部变量
+    public Person person(){
+        return new Person("张三",18,"男");
+    }
+```
+
+通过ioc.getBean("person").getClass()可访问到
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f0e7d976-d431-45ba-b29b-e0a301ac42fb.png)
+
+## 问题：
+
+1..NoSuchBeanDefinitionException
+
+从容器中获取组件时，组件不存在，一般是组件名写错或组件未创建
+
+2.NoUniqueBeanDefinitionException
+
+在通过类查找bean对象时，一个类有多个对象，却按类型只获取一个时发生
+
+# 实验2：组件对象属性的获取
+
+四大特性：名字，类型，对象，作用域
+
+组件名全局唯一，但类型不唯一。
+
+获得组件的方法
+
+```
+System.out.println("通过名字获得组件：" + ioc.getBean("person"));
+//System.out.println("通过类类型获得组件：" + ioc.getBean(Person.class));
+Map<String, Person> beansOfType = ioc.getBeansOfType(Person.class);
+System.out.println("通过类类型获得组件：" + beansOfType);
+System.out.println("通过类型+名字获得组件：" + ioc.getBean("person2", Person.class));
+
+```
+
+组件在创建时默认为单实例.
+
+## 非单实例与单实例的区别
+
+单例模式：单实例对象在run（）时就会创建，后续获取的对象都是同一个
+
+非单实例则是容器启动时不会创建,什么时候获取,什么时候创建,其创建的两个对象地址不同
+
+# 实验3：@Configuration配置类的使用
+
+声明一个配置类，将注入行为都放在里面，spring会自动注入。与控制层，服务层映射层的声明一样。
+
+作用：对要注入的组件进行分类管理
+
+**配置类也是容器中的一个组件**
+
+```
+@Configuration
+public class PersonConfig {
+    @Bean
+    public Person person(){
+        return new Person("张三",18,"男");
+    }
+    @Bean("person2")
+    public Person person2(){
+        return new Person("lisi",18,"女");
+    }
+}
+```
+
+# 实验4：MVC分层Model-View-Controller（模型-视图-控制器） 模式注解
+
+有@Controller、@Service、@Repository、@Component
+
+前三个只是为了标识分层，实际用法与@Component相同，都是将所注释的类添加进容器中
+
+## 1.@Component与@Bean的差别
+
+`@Component` 是**声明式控制**（由 Spring 自动发现并实例化），而 `@Bean` 是**编程式控制**（由开发者手动实例化）
+
+
+|          |                                |                                  |
+| -------- | ------------------------------ | -------------------------------- |
+| **维度**   | **@Component**                 | **@Bean**                        |
+| **作用级别** | **类级别**                        | **方法级别**                         |
+| **控制力**  | 由 Spring 决定如何初始化（默认无参构造）       | 由开发者决定（可以加判断逻辑、手动设置属性）           |
+| **适用场景** | 业务逻辑层、数据层（Service, Repository） | 第三方库集成、同一个类需要多个不同配置的 Bean        |
+| **发现机制** | 依赖 **组件扫描** (Component Scan)   | 依赖 **配置类** (Configuration 类中的方法) |
+
+
+## 2.分层注解起作用的前提是，注释的组件在主程序所在的包下及其子包结构下
+
+若不在，则需使用批量扫描@ComponentScan（basePackages=“<包名>”）添加，表示在该包下进行扫描（扫描该包及其子包下的所有文件）。**一般从性能考虑，该范围越小越好。**
+
+# 实验5：按需导入@import（）或@Bean导入第三方包
+
+## 1.是用@Bean，手动实例化导入
+
+## 2.在组件扫描范围的任意一个组件上添加@import（类名.class）
+
+在主类上的注释添加太多会显得太臃肿,可以新创建一个配置类,将除了主类注释的其他注释移走
+
+# 实验6:@Scope调整组件的作用域
+
+1. @Scope(“prototype”)  ,非单实例
+2. @Scope(“singleton”)  ,单实例(**默认值**)
+3. @Scope(“request”)  ,同一请求实例
+4. @Scope(“session”)  ,同一会话实例
+
+==单实例除了容器启动时创建,后续获取对象都是同一个,而非单实例,在容器启动时不会创建,后续每次获取都会创建一个,是不同对象==
+
+# 实验7:@Lazy懒加载和factoryBean
+
+- **核心功能**：`@Lazy` 用于**延迟** Bean 的初始化。
+- **默认行为**：==Spring 容器启动时默认会“预执行”（Pre-instantiation）所有单例 Bean==，而 `@Lazy` 会将其推迟到**第一次使用**时。
+- **作用位置**：可用于 `@Component` 类、`@Bean` 方法，以及 `@Autowired` 注入点。
+- **解决问题**：优化启动速度、节省内存资源、解决特定的**循环依赖**问题。
+
+在注入点使用 `@Lazy` 时，Spring 会生成一个 CGLIB 或 JDK **动态代理**。虽然这种开销很小，但在对**性能极度敏感**的场景下，需要权衡代理调用带来的细微延迟。
+
+***容器启动完成之前不会创建懒加载对象,什么时候获取什么时候创建***
+
+## FactoryBean
+
+- **核心本质**：`FactoryBean` 是一个**工厂接口**，它本身也是一个 Bean，但其核心职责是**产生其他 Bean 的实例**。
+- **解决问题**：用于封装**非常复杂**的实例化逻辑，尤其是那些无法简单通过 `new` 或 `@Bean` 完成的第三方库集成。
+- **双重身份**：它不仅代表工厂本身，还代表工厂生产出的“产品”；在容器中通过不同的访问方式可以获取这两者。
+- **对比概念**：++它与++ `BeanFactory` ++完全不同++，后者是整个 Spring 的“心脏”（容器接口），而 `FactoryBean` 只是容器里的一个“加工厂”
+
+### 实现方法:
+
+要实现一个 `FactoryBean`，你需要实现以下三个核心方法：
+
+- `T getObject()`：返回由工厂创建的 Bean 实例（生产咖啡的过程）。
+- `Class<?> getObjectType()`：返回创建的 Bean 的类型。
+- `boolean isSingleton()`：确定生产出来的 Bean 是不是单例。
+
+#### 为什么不直接用 @Bean？
+
+虽然 `@Bean` 也能处理初始化，但 `FactoryBean` 在以下场景具有不可替代性：
+
+- **高度抽象的集成**：例如 MyBatis。MyBatis 的 `SqlSessionFactoryBean` 就是一个著名的 `FactoryBean`。它需要扫描 XML、连接数据库、解析配置，最后产出一个 `SqlSessionFactory`。如果用 `@Bean` 写，代码会极其臃肿且难以维护。
+- **动态代理生成**：如果你需要根据某些规则，在运行时动态生成一个代理对象（如 AOP 或远程调用 RPC 的客户端桩），`FactoryBean` 是最佳的封装载体。
 
 &nbsp;
