@@ -149,7 +149,7 @@ public class PersonConfig {
 `@Component` 是**声明式控制**（由 Spring 自动发现并实例化），而 `@Bean` 是**编程式控制**（由开发者手动实例化）
 
 
-|          |                                |                                  |
+|     |                           |                             |
 | -------- | ------------------------------ | -------------------------------- |
 | **维度**   | **@Component**                 | **@Bean**                        |
 | **作用级别** | **类级别**                        | **方法级别**                         |
@@ -194,7 +194,7 @@ public class PersonConfig {
 
 - **核心本质**：`FactoryBean` 是一个**工厂接口**，它本身也是一个 Bean，但其核心职责是**产生其他 Bean 的实例**。
 - **解决问题**：用于封装**非常复杂**的实例化逻辑，尤其是那些无法简单通过 `new` 或 `@Bean` 完成的第三方库集成。
-- **双重身份**：它不仅代表工厂本身，还代表工厂生产出的“产品”；在容器中通过不同的访问方式可以获取这两者。
+- **双重身份**：它不仅代表工厂本身，还代表工厂生产出的“产品”；在容器中通过不同的访问方式可以获取这两者。工厂造出的对象与工厂同名，一般会使用＆工厂名指向工厂对象
 - **对比概念**：++它与++ `BeanFactory` ++完全不同++，后者是整个 Spring 的“心脏”（容器接口），而 `FactoryBean` 只是容器里的一个“加工厂”
 
 ### 实现方法:
@@ -211,5 +211,35 @@ public class PersonConfig {
 
 - **高度抽象的集成**：例如 MyBatis。MyBatis 的 `SqlSessionFactoryBean` 就是一个著名的 `FactoryBean`。它需要扫描 XML、连接数据库、解析配置，最后产出一个 `SqlSessionFactory`。如果用 `@Bean` 写，代码会极其臃肿且难以维护。
 - **动态代理生成**：如果你需要根据某些规则，在运行时动态生成一个代理对象（如 AOP 或远程调用 RPC 的客户端桩），`FactoryBean` 是最佳的封装载体。
+
+# 实验9：@Conditional 条件注册
+
+使用方法：@Conditional(继承condition类.class)
+
+spring在加载到这个注解时会先执行你重写的Condition类对象中的match方法，在自定义规则时，ConditionContext 可以让你摸清容器的“家底”，包括：getBeanFactory()（获取容器）、getEnvironment()（获取配置）、getResourceLoader()（获取资源路径）。只有match返回true时，对象才会被注册。(@Bean不能省，在@Configration上也一样)
+
+## @Conditional的派生类
+
+&nbsp;
+
+派生注解	典型使用方法示例	使用效果（触发条件）
+
+@ConditionalOnProperty	@ConditionalOnProperty(name = "module.enabled", havingValue = "true")	当配置文件中 module.enabled 的值为 true 时加载。
+
+@ConditionalOnClass	@ConditionalOnClass(name = "com.alibaba.druid.pool.DruidDataSource")	当项目依赖中存在指定的类（.class文件）时加载。
+
+@ConditionalOnMissingBean	@ConditionalOnMissingBean(UserService.class)	兜底策略：只有当容器中没有该类型的 Bean 时才创建，方便用户自定义覆盖。
+
+@ConditionalOnBean	@ConditionalOnBean(DataSource.class)	只有当容器中已经存在指定的 Bean 时，才加载当前 Bean。
+
+@ConditionalOnMissingClass	@ConditionalOnMissingClass("org.apache.log4j.Logger")	当类路径下不存在指定的类时才生效，常用于版本兼容排除。
+
+@ConditionalOnResource	@ConditionalOnResource(resources = "classpath:config/extra.xml")	检查类路径下是否存在指定的资源文件（如 XML、txt）。
+
+@ConditionalOnWebApplication	@ConditionalOnWebApplication(type = Type.SERVLET)	判断当前应用是否为 Web 应用（Servlet 环境或 Reactive 环境）。
+
+@ConditionalOnExpression	@ConditionalOnExpression("${nodes.count} > 1 && ${nodes.count} < 10")	使用 SpEL 表达式进行复杂的逻辑运算判断。
+
+@ConditionalOnJava	@ConditionalOnJava(JavaVersion.SEVENTEEN)	根据当前运行的 Java 版本（如 Java 17）决定是否加载。
 
 &nbsp;
