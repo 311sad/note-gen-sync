@@ -582,4 +582,4 @@ public class AppConfig {
 
 使用方法是在需要在不同环境生效的组件上注释,@Profile(“环境标识“),环境标识可以是数组,标识多个环境标识对应该组件.默认激活default(要自己定义否则会报错).修改时在工程文件.properties中添加spring.profiles.active=环境标识,或命令行参数java -jar app.jar --spring.profiles.active=prod激活来更换环境.
 
-`@Profile` 注解是实现 **环境隔离（Environment Isolation）** 的核心工具。它允许你将某些 Bean 标注为“特定环境专属”，只有当该环境被激活时，这些 Bean 才会加载到 Spring 容器中。通过对 Bean 分组，实现在**不同环境**（如开发、测试、生产）下切换不同的逻辑或配置。支持逻辑表达式（如 `!prod`、`dev & test`）进行更细粒度的控制。
+`@Profile` 注解是实现 **环境隔离（Environment Isolation）** 的核心工具。它允许你将某些 Bean (类或方法)标注为“特定环境专属”，只有当该环境被激活时，这些 Bean 才会加载到 Spring 容器中。通过对 Bean 分组，实现在**不同环境**（如开发、测试、生产）下切换不同的逻辑或配置。支持逻辑表达式（如 `!prod`、`dev & test`）进行更细粒度的控制。
