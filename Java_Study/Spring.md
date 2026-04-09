@@ -503,7 +503,7 @@ SpEL 支持对 List 或 Map 进行“投影”和“过滤”。
 - **性能开销**： 相比于纯 Java 代码，SpEL 的解析是有性能损耗的。虽然 Spring 对解析后的表达式有缓存机制，但在高性能循环逻辑中，应尽量避免过度使用。  
 
 
-# 实验5：@PropertySource
+# 实验5：@PropertySource和ResourceUtils包
 
 管理配置文件，引入配置文件，使@Value能访问到，可以有效防止配置文件过于臃肿的问题
 
@@ -511,12 +511,26 @@ SpEL 支持对 List 或 Map 进行“投影”和“过滤”。
 
 通常与 `@Configuration` 组合，通过 `${...}` 或 `@Value` 提取数据。
 
+classpath:  是资源加载协议的一种,若还未编译表示从当前项目的resource目录下开始,或target/classes中,若打包为jar包,则从jar包根目录开始
+
+classpath*:  扫描类路径下**所有**的目录和 JAR 包，把所有符合名字的文件全部收集起来。常用于模块化开发。例如每个子模块都有一个 `bean-config.xml`，主容器需要用 `classpath*:bean-config.xml` 把它们全部加载进来。
+
+
+|              |                            |                                         |
+| ------------ | -------------------------- | --------------------------------------- |
+| **前缀**       | **示例**                     | **查找位置**                                |
+| `classpath:` | `classpath:api.prop`       | 从类路径（当前项目及 JAR 包）寻找。                    |
+| `file:`      | `file:/opt/config/db.prop` | 从文件系统的绝对路径寻找（受操作系统限制）。                  |
+| `http:`      | `http://config-server/cfg` | 从网络 URL 地址下载并加载。                        |
+| **(无前缀)**    | `WEB-INF/web.xml`          | 取决于当前的 `ResourceLoader`（通常指 Web 应用根目录）。 |
+
+
 ```
 @Configuration
 @PropertySource(value = "classpath:website.properties", encoding = "UTF-8")
 public class AppConfig {
 
-    @Value("${site.name}")
+    @Value("${site.name:11}")
     private String siteName;
 
     @Value("${site.url}")
@@ -537,4 +551,35 @@ public class AppConfig {
 - *解决方法*：需要自定义一个实现 `PropertySourceFactory` 接口的类，利用 `YamlPropertySourceLoader` 来支持 YAML。
 - **配置覆盖顺序**：Spring 加载配置遵循“先来后到”但“后者优先”的策略。
 
-&nbsp;
+## ResourceUtils
+
+`ResourceUtils` 是一个极其轻量且实用的**资源定位辅助类**。Spring 官方更推荐使用 `ResourceLoader` 接口或 `Resource` 抽象。
+
+
+|                                    |                             |
+| ---------------------------------- | --------------------------- |
+| **方法名**                            | **作用描述**                    |
+| `getFile(String location)`         | 将路径解析为 `File` 对象。最常用的方法。    |
+| `getURL(String location)`          | 将路径解析为 `URL` 对象，支持网络资源。     |
+| `isClasspathResource(String path)` | 判断一个字符串是否以 `classpath:` 开头。 |
+| `isUrl(String resourceLocation)`   | 判断是否是一个合法的 URL 路径。          |
+
+
+### 深度解析：JAR 包环境下的“大坑”
+
+这是使用 `ResourceUtils` 时**最重要**的一个知识点。
+
+当你使用 `ResourceUtils.getFile("classpath:...")` 时，它的底层原理是尝试去文件系统里寻找一个真实的物理路径。
+
+- **开发阶段**：代码运行在 IDE 中，资源在 `target/classes` 文件夹下，它是物理存在的，所以**运行正常**。
+- **部署阶段**：项目打成了 `.jar` 包。此时资源被压缩在 JAR 文件内部，它不再是一个独立的物理文件，而是一个**字节流**。
+
+**结果**：在 JAR 包环境下调用 `getFile()` 会抛出 `FileNotFoundException`。
+
+# 实验6:@profile 多环境
+
+用于动态判断不同组件下应该使用的类,底层是@ConditionalOnClass.
+
+使用方法是在需要在不同环境生效的组件上注释,@Profile(“环境标识“),环境标识可以是数组,标识多个环境标识对应该组件.默认激活default(要自己定义否则会报错).修改时在工程文件.properties中添加spring.profiles.active=环境标识,或命令行参数java -jar app.jar --spring.profiles.active=prod激活来更换环境.
+
+`@Profile` 注解是实现 **环境隔离（Environment Isolation）** 的核心工具。它允许你将某些 Bean 标注为“特定环境专属”，只有当该环境被激活时，这些 Bean 才会加载到 Spring 容器中。通过对 Bean 分组，实现在**不同环境**（如开发、测试、生产）下切换不同的逻辑或配置。支持逻辑表达式（如 `!prod`、`dev & test`）进行更细粒度的控制。
