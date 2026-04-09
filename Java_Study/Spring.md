@@ -449,7 +449,7 @@ private String beanName;
 ### 为什么不直接用Aware回调或自动注入
 
 
-|            |                                    |                               |                             |
+|       |                               |                          |                        |
 | ---------- | ---------------------------------- | ----------------------------- | --------------------------- |
 | **维度**     | **@Value**                         | **@Autowired / @Resource**    | **Aware 接口**                |
 | **数据源**    | 外部配置文件、环境变量、计算表达式                  | Spring 容器中的其他 Bean 实例         | Spring 容器本身及其环境对象           |
@@ -459,3 +459,82 @@ private String beanName;
 
 
 @Value取的值是散乱的，没有明确组件，**@Autowired注入需要已有组件** ，**Aware 接口获取底层参数的时机最早。**
+
+## SqEL
+
+**SpEL**（Spring Expression Language）是 Spring 框架核心特有的 **表达式语言**。它类似于一种“程序中的脚本”，允许你在程序运行过程中，通过一段简短的字符串完成复杂的逻辑运算、属性访问或方法调用。
+
+功能：
+
+逻辑表达式，三元运算
+
+#### 访问 Bean 的属性
+
+它可以直接“伸手”去拿另一个 Bean 里的数据。
+
+- `#{orderService.totalAmount}` → 获取名为 `orderService` 的 Bean 的 `totalAmount` 属性。
+
+#### 调用方法
+
+甚至可以调用静态方法或实例方法。
+
+- `#{T(java.lang.Math).random()}` → 调用 Java 的静态数学函数。
+- `#{userService.getName().toUpperCase()}` → 获取名字并转大写。
+
+####  集合操作（非常强大）
+
+SpEL 支持对 List 或 Map 进行“投影”和“过滤”。
+
+- `#{users.?[age > 20]}` → 过滤出所有年龄大于 20 的用户
+
+
+|          |                                   |                                             |
+| -------- | --------------------------------- | ------------------------------------------- |
+| **特性**   | **${...} (Property Placeholder)** | **#{...} (SpEL)**                           |
+| **本质**   | **查表**。从配置文件里根据 **Key 找 Value**。  | **运算**。执行一段逻辑并返回结果。                         |
+| **能力**   | 仅限于字符串替换，不支持逻辑计算。                 | 全能。支持调用方法、访问对象、逻辑判断。                        |
+| **执行时机** | 较早。在 Bean 初始化前的配置解析阶段。            | 较晚。在 Bean 实例化过程中的动态计算。                      |
+| **组合使用** | 不能包含 SpEL。                        | **可以包含占位符**，例如 `#{ '${app.price}' * 0.8 }`。 |
+
+
+**可能发生的问题**：
+
+- **SpEL 注入攻击（安全风险）**： 由于 SpEL 可以执行 Java 代码（比如 `Runtime.getRuntime().exec()`），如果你的表达式是直接接收用户输入拼接而成的，黑客就可以通过 SpEL 远程执行命令。**切记：永远不要在 SpEL 中直接拼接不受信任的用户输入。**
+- **性能开销**： 相比于纯 Java 代码，SpEL 的解析是有性能损耗的。虽然 Spring 对解析后的表达式有缓存机制，但在高性能循环逻辑中，应尽量避免过度使用。  
+
+
+# 实验5：@PropertySource
+
+管理配置文件，引入配置文件，使@Value能访问到，可以有效防止配置文件过于臃肿的问题
+
+`@PropertySource` 注解的作用是 **指定资源文件（通常是** `.properties` **文件）的位置**，并将其内部的配置信息加载到 Spring 的 `Environment` 环境中。
+
+通常与 `@Configuration` 组合，通过 `${...}` 或 `@Value` 提取数据。
+
+```
+@Configuration
+@PropertySource(value = "classpath:website.properties", encoding = "UTF-8")
+public class AppConfig {
+
+    @Value("${site.name}")
+    private String siteName;
+
+    @Value("${site.url}")
+    private String siteUrl;
+
+    // 输出加载结果
+    @PostConstruct
+    public void init() {
+        System.out.println("加载站点：" + siteName + "，地址：" + siteUrl);
+    }
+}
+```
+
+## 问题
+
+**不支持 YAML 文件**：这是一个经典的“坑”。`@PropertySource` 默认的工厂类只能解析 `.properties` 和 `.xml` 文件。如果你强行指定一个 `.yml` 文件，Spring 不会报错，但它无法正确解析其中的层级结构。
+
+- *解决方法*：需要自定义一个实现 `PropertySourceFactory` 接口的类，利用 `YamlPropertySourceLoader` 来支持 YAML。
+- **配置覆盖顺序**：Spring 加载配置遵循“先来后到”但“后者优先”的策略。
+
+&nbsp;
