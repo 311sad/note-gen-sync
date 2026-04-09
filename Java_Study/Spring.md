@@ -126,9 +126,11 @@ System.out.println("通过类型+名字获得组件：" + ioc.getBean("person2",
 
 # 实验3：@Configuration配置类的使用
 
-声明一个配置类，将注入行为都放在里面，spring会自动注入。与控制层，服务层映射层的声明一样。
+声明一个配置类，将注册行为都放在里面，spring会自动注册。与控制层，服务层映射层的声明一样。
 
-作用：对要注入的组件进行分类管理
+他会单独注册一个组件，在配置类中注册的组件**不会被自动注入**配置类
+
+作用：对要注册的组件进行分类管理
 
 **配置类也是容器中的一个组件**
 
@@ -262,6 +264,8 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 
 # 注入实验
 
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/24f05c72-9650-41f4-be49-3534ed158fcb.png)
+
 # 实验1：@Autowired自动装配实现**依赖注入（Dependency Injection, DI）** 的核心工具,@Qualifier,@Primary
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3182540c-848e-4424-ac12-9278a79b39a4.png)该输出是在@Data注释后自动重写了toString方法的输出
@@ -292,7 +296,7 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 | **适用范围**    | 仅限 Spring 项目                                   | 只要支持 JSR-250 规范的容器（如 GlassFish, Tomcat 等）          |
 
 
-# 实验2：构造器注入
+# 实验2：构造器或setter注入
 
 在要注入组件的组件下编写构造函数，sprig会在构造组件时自动从容器中寻找需要使用到的组件。
 
@@ -307,3 +311,111 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 ​测试友好：不需要启动 Spring 容器即可通过普通 new 操作进行单元测试。
 
 缺点是对**循环依赖敏感**，发生时需重构构造函数或使用@Lazy懒加载注释
+
+
+|          |                                 |                            |
+| -------- | ------------------------------- | -------------------------- |
+| **维度**   | **构造器注入 (Constructor)**         | **Setter 注入 (Setter)**     |
+| **反射目标** | `java.lang.reflect.Constructor` | `java.lang.reflect.Method` |
+| **注入时机** | Bean 实例化瞬间完成                    | Bean 实例化之后，初始化之前           |
+| **对象状态** | 创建出来就是完整的，不可变                   | 先创建不完整对象，后补充属性             |
+| **循环依赖** | **无法自动解决**（容易死锁）                | **可以解决**（通过三级缓存机制）         |
+| 使用方法     | 重构构造函数                          | 在setXXX函数上用@Autowired修饰    |
+
+
+同：都使用了反射机制
+
+## 反射机制
+
+### 1.它是什么
+
+**反射机制（Reflection）** 被形象地称为程序的“自省”能力。它允许程序在**运行状态（不是编译状态）**中，对于任意一个类，都能够知道这个类的所有属性和方法；对于任意一个对象，都能够调用它的任意方法和属性。这种动态获取信息以及动态调用对象方法的功能称为 Java 语言的反射机制
+
+### 2.它的运行过程
+
+获取Class对象
+
+`Class<?> clazz = Class.forName("com.example.User"); // 通过全类名获取`
+
+强制解析类信息获取构造器、方法和属性
+
+```
+Constructor<?> constructor = clazz.getConstructor(String.class); // 获取构造器
+Method method = clazz.getDeclaredMethod("sayHello"); // 获取私有方法
+Field field = clazz.getDeclaredField("name"); // 获取属性
+```
+
+获取到信息后，你可以绕过常规的 `new` 关键字来创建对象并执行方法。
+
+```
+Object obj = constructor.newInstance("张三"); // 动态创建实例
+method.setAccessible(true); // 暴力反射：允许访问私有成员
+method.invoke(obj); // 动态执行方法
+```
+
+### 3.作用
+
+反射机制是 Java 语言从“静态”向“动态”跨越的关键桥梁。它赋予了程序在运行时“*临时起意*”的能力：不需要在写代码时就把一切写死，而是可以在程序跑起来之后，根据配置、注解或用户输入，动态地加载类、创建对象和调用方法。虽然它带来了一定的性能损耗，但其提供的**强大解耦能力**，正是现代 Java 繁荣生态（如 Spring 框架）的基石
+
+# 实验3：xxxAware接口的使用
+
+==通过实现接口的方式（实现其中的set方法），引入容器中的组件，然后访问容器信息。有些可以用@Autowired直接注入组件替代==**Aware 接口**是一系列以 "Aware" 结尾的回调接口。它的核心作用是让 Bean 能够“意识到”并**感知**到 Spring 容器的存在，从而**获取容器内部的特定资源**。
+
+### 核心要点总结
+
+- **功能定位**：打破 IOC 的透明性，让 Bean 主动获取容器控制权或环境信息。
+- **回调机制**：Spring 容器在 Bean 初始化的特定阶段，会自动调用 Aware 接口的方法。
+- **常见接口**：`BeanNameAware`（获知自己的名字）、`BeanFactoryAware`（获取工厂）、`ApplicationContextAware`（获取上下文）。
+- **设计权衡**：增强了功能，但增加了代码对 Spring 框架的**耦合度**
+- 执行时机
+  Aware 接口的回调发生在 Bean 生命周期的**初始化阶段**。 具体顺序是：**实例化 -> 属性注入 -> Aware 回调 -> BeanPostProcessor 前置处理 -> 初始化方法（@PostConstruct）**。 这保证了当你在初始化方法中使用这些感知的资源时，它们已经被赋值了。
+
+```
+@Data
+@Service
+public class Hh implements  BeanNameAware, BeanFactoryAware {
+    @Autowired
+private Environment environment;//可以替代Aware方式
+private String beanName;
+    private BeanFactory beanFactory ;
+//@Override
+//    public void setEnvironment(org.springframework.core.env.Environment environment) {
+//        this.environment=environment;
+//    }
+    public void print(){
+        System.out.println(environment.getProperty("JAVA_HOME"));
+        System.out.println(environment.getProperty("os.name"));
+        System.out.println(environment.getProperty("user.name"));
+        System.out.println(environment.getProperty("user.home"));
+        System.out.println(environment.getProperty("user.dir"));
+        System.out.println(environment.getProperty("java.version"));
+        System.out.println(environment.getProperty("java.vendor"));
+        System.out.println(beanName);
+        System.out.println(beanFactory);
+
+    }
+
+    @Override
+    public void setBeanName(String name) {
+        this.beanName=name;
+    }
+
+    @Override
+    public void setBeanFactory(BeanFactory beanFactory) throws BeansException {
+        this.beanFactory=beanFactory;
+    }
+}
+```
+
+
+|                             |                          |                                                 |
+| --------------------------- | ------------------------ | ----------------------------------------------- |
+| **接口名称**                    | **感知到的对象 / 资源**          | **核心方法**                                        |
+| **BeanNameAware**           | 当前 Bean 在容器中的 **ID/名称**  | `setBeanName(String name)`                      |
+| **BeanFactoryAware**        | 当前的 **Bean 工厂**（低级容器）    | `setBeanFactory(BeanFactory factory)`           |
+| **ApplicationContextAware** | **Spring 上下文**（高级容器，最常用） | `setApplicationContext(ApplicationContext ctx)` |
+| **EnvironmentAware**        | 系统 **环境变量与属性** 配置        | `setEnvironment(Environment env)`               |
+| **ResourceLoaderAware**     | 资源加载器（用于读取文件、URL等）       | `setResourceLoader(ResourceLoader loader)`      |
+
+
+&nbsp;
