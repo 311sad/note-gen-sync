@@ -272,4 +272,28 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 
 @Autowired的注入规则：类型优先，名称(变量名)备选；如有冲突，可以使用**required=false**使该依赖非必须,或者在注册组件时使用**@Primary**注释该组件为该类型的主组件(默认使用的组件),这样就不要求名字匹配了,在有多个组件与默认组件的情况下,还可以使用Qualifier 精确指定指定(**@Qualifier(“name“)**)(没有默认组件也行)。
 
-与注入对象也有关系，对象是Person若容器中**只有一个组件**,就按类型匹配;若有多个,先按类型再名字,若对象是List<User>类则全User组件都注入，若是Map<String,Person> 就是名称与组件
+与注入对象也有关系，对象是Person若容器中**只有一个组件**,就按类型匹配;若有多个,先按类型再名字,若对象是List
+
+&nbsp;
+
+类则全User组件都注入，若是Map<String,Person> 就是名称与组件
+
+## @Autowired与@Resource区别
+
+
+|             |                                                |                                                    |
+| ----------- | ---------------------------------------------- | -------------------------------------------------- |
+| **特性**      | **@Autowired (Spring)**                        | **@Resource (Java/Jakarta EE)**                    |
+| **来源**      | `org.springframework.beans.factory.annotation` | `javax.annotation.resource` 或 `jakarta.annotation` |
+| **默认匹配顺序**  | **先类型 (byType)**，再名称 (byName)                  | **先名称 (byName)**，再类型 (byType)                      |
+| **指定名称的方式** | 配合 `@Qualifier("name")`                        | 使用 `name` 属性：`@Resource(name="...")`               |
+| **注入位置**    | 属性、构造器、Setter 方法、普通方法                          | 属性、Setter 方法（不支持构造器注入）                             |
+| **空值处理**    | `required` 属性，默认必须存在 (true)                    | 不支持 `required` 配置，找不到则直接报错                         |
+| **适用范围**    | 仅限 Spring 项目                                   | 只要支持 JSR-250 规范的容器（如 GlassFish, Tomcat 等）          |
+
+
+# 实验2：构造器注入
+
+在要注入组件的组件下编写构造函数，sprig会在构造组件时自动从容器中寻找需要使用到的组件。
+
+&nbsp;
