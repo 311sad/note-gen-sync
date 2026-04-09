@@ -281,7 +281,7 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 ## @Autowired与@Resource区别
 
 
-|             |                                                |                                                    |
+|        |                                           |                                               |
 | ----------- | ---------------------------------------------- | -------------------------------------------------- |
 | **特性**      | **@Autowired (Spring)**                        | **@Resource (Java/Jakarta EE)**                    |
 | **来源**      | `org.springframework.beans.factory.annotation` | `javax.annotation.resource` 或 `jakarta.annotation` |
@@ -296,4 +296,14 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 
 在要注入组件的组件下编写构造函数，sprig会在构造组件时自动从容器中寻找需要使用到的组件。
 
-&nbsp;
+核心要点总结
+
+​强制依赖：确保 Bean 在创建时所有必需的依赖项都已准备就绪。
+
+​不可变性：配合 final 关键字使用，防止对象在初始化后被篡改。
+
+​无感注解：如果类只有一个构造函数，@Autowired 注解可以省略。
+
+​测试友好：不需要启动 Spring 容器即可通过普通 new 操作进行单元测试。
+
+缺点是对**循环依赖敏感**，发生时需重构构造函数或使用@Lazy懒加载注释
