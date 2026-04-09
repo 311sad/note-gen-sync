@@ -36,6 +36,8 @@ DI：依赖注入对象不自己创建依赖，而是由外部（Spring 容器�
 
 实现IoC需要先把对象注入到容器中
 
+# 注册实验
+
 # 实验1：创建spring项目，注册对象
 
 application文件是spring项目的主入口
@@ -100,6 +102,12 @@ Spring 会执行被该注解（@Bean）标注的方法，并将方法的**返回
 获得组件的方法
 
 ```
+getBean（）返回的对象类型是组件的类型，如下例ioc.getBean("person")返回的是Person
+getBeansOfType()是通过类型查找Bean,返回Map<String,类>
+getBeanDefinitionNames()返回字符串数组
+```
+
+```
 System.out.println("通过名字获得组件：" + ioc.getBean("person"));
 //System.out.println("通过类类型获得组件：" + ioc.getBean(Person.class));
 Map<String, Person> beansOfType = ioc.getBeansOfType(Person.class);
@@ -157,6 +165,14 @@ public class PersonConfig {
 | **适用场景** | 业务逻辑层、数据层（Service, Repository） | 第三方库集成、同一个类需要多个不同配置的 Bean        |
 | **发现机制** | 依赖 **组件扫描** (Component Scan)   | 依赖 **配置类** (Configuration 类中的方法) |
 
+
+## 问题：@component注释的组件名与类名不相同问题
+
+我发现使用组件注解与配置器注解的组件名第一个字母都是小写的（原本的 类名是大写的，如UserDao的组件名为userDao），而用@Bean注释的组件名与其方法名相同
+
+Spring 自动命名机制就像是一个**智能门卫**：它通常会贴心地把类名的首字母换成小写（如 `User` 变 `user`），方便你像使用普通变量一样调用它；但如果你给它一个像 `CPUProcessor` 这样“威严”的全大写缩写开头，它会出于尊敬（遵循规范）保持原貌，不做任何改动。
+
+**解决办法**是手动指定命名或在命名时遵循命名规则
 
 ## 2.分层注解起作用的前提是，注释的组件在主程序所在的包下及其子包结构下
 
@@ -242,4 +258,18 @@ spring在加载到这个注解时会先执行你重写的Condition类对象中�
 
 @ConditionalOnJava	@ConditionalOnJava(JavaVersion.SEVENTEEN)	根据当前运行的 Java 版本（如 Java 17）决定是否加载。
 
-&nbsp;
+---
+
+# 注入实验
+
+# 实验1：@Autowired自动装配实现**依赖注入（Dependency Injection, DI）** 的核心工具,@Qualifier,@Primary
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/3182540c-848e-4424-ac12-9278a79b39a4.png)该输出是在@Data注释后自动重写了toString方法的输出
+
+在有@Data注释的UserController类中注入两个对象，一个没用@Autowired，一个有（person）
+
+## 重点:
+
+@Autowired的注入规则：类型优先，名称(变量名)备选；如有冲突，可以使用**required=false**使该依赖非必须,或者在注册组件时使用**@Primary**注释该组件为该类型的主组件(默认使用的组件),这样就不要求名字匹配了,在有多个组件与默认组件的情况下,还可以使用Qualifier 精确指定指定(**@Qualifier(“name“)**)(没有默认组件也行)。
+
+与注入对象也有关系，对象是Person若容器中**只有一个组件**,就按类型匹配;若有多个,先按类型再名字,若对象是List<User>类则全User组件都注入，若是Map<String,Person> 就是名称与组件
