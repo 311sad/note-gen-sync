@@ -168,6 +168,8 @@ public class PersonConfig {
 | **发现机制** | 依赖 **组件扫描** (Component Scan)   | 依赖 **配置类** (Configuration 类中的方法) |
 
 
+&nbsp;
+
 ## 问题：@component注释的组件名与类名不相同问题
 
 我发现使用组件注解与配置器注解的组件名第一个字母都是小写的（原本的 类名是大写的，如UserDao的组件名为userDao），而用@Bean注释的组件名与其方法名相同
@@ -178,7 +180,11 @@ Spring 自动命名机制就像是一个**智能门卫**：它通常会贴心地
 
 ## 2.分层注解起作用的前提是，注释的组件在主程序所在的包下及其子包结构下
 
-若不在，则需使用批量扫描@ComponentScan（basePackages=“<包名>”）添加，表示在该包下进行扫描（扫描该包及其子包下的所有文件）。**一般从性能考虑，该范围越小越好。**
+若不在，则需使用批量扫描@ComponentScan（basePackages=“<包名>”）添加，表示在该包下进行扫描（扫描该包及其子包下的所有文件），同时注册其中的组件。**一般从性能考虑，该范围越小越好。**
+
+**过滤机制**：支持使用 `includeFilters`（包含）和 `excludeFilters`（排除）来微调扫描逻辑。例如，排除所有的 `@Controller` 类。
+
+@ComponentScan(basePackages = {"com.example.service", "com.example.util"})
 
 # 实验5：按需导入@import（）或@Bean导入第三方包
 
@@ -187,6 +193,20 @@ Spring 自动命名机制就像是一个**智能门卫**：它通常会贴心地
 ## 2.在组件扫描范围的任意一个组件上添加@import（类名.class）
 
 在主类上的注释添加太多会显得太臃肿,可以新创建一个配置类,将除了主类注释的其他注释移走
+
+由于 `@Import` 导入的类没有通过 `@Component("name")` 指定名字，Spring 默认会生成一个较长的全路径名。如果你需要通过名称获取它，建议配合 `@Bean` 或者在类上补上注解。
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/093b4b46-7f34-449f-83fd-37a02ac8bec9.png)
+
+
+|      |                           |                     |
+| --------- | ------------------------------ | ------------------------ |
+| **维度**    | **@ComponentScan**             | **@Import**              |
+| **工作方式**  | **被动发现**。根据路径“广撒网”。            | **主动指定**。精准定位目标。         |
+| **依赖注解**  | 被扫描的类**必须**有 `@Component` 等注解。 | 被导入的类**无需**任何 Spring 注解。 |
+| **使用场景**  | 扫描自己写的业务代码。                    | 引入第三方库、配置模块、动态逻辑组件。      |
+| **配置复杂度** | 配置简单，一行代码管一个包。                 | 功能强大，支持编写逻辑进行动态导入。       |
+
 
 # 实验6:@Scope调整组件的作用域
 
@@ -481,14 +501,14 @@ private String beanName;
 - `#{T(java.lang.Math).random()}` → 调用 Java 的静态数学函数。
 - `#{userService.getName().toUpperCase()}` → 获取名字并转大写。
 
-####  集合操作（非常强大）
+#### 集合操作（非常强大）
 
 SpEL 支持对 List 或 Map 进行“投影”和“过滤”。
 
 - `#{users.?[age > 20]}` → 过滤出所有年龄大于 20 的用户
 
 
-|          |                                   |                                             |
+|     |                              |                                        |
 | -------- | --------------------------------- | ------------------------------------------- |
 | **特性**   | **${...} (Property Placeholder)** | **#{...} (SpEL)**                           |
 | **本质**   | **查表**。从配置文件里根据 **Key 找 Value**。  | **运算**。执行一段逻辑并返回结果。                         |
@@ -500,8 +520,7 @@ SpEL 支持对 List 或 Map 进行“投影”和“过滤”。
 **可能发生的问题**：
 
 - **SpEL 注入攻击（安全风险）**： 由于 SpEL 可以执行 Java 代码（比如 `Runtime.getRuntime().exec()`），如果你的表达式是直接接收用户输入拼接而成的，黑客就可以通过 SpEL 远程执行命令。**切记：永远不要在 SpEL 中直接拼接不受信任的用户输入。**
-- **性能开销**： 相比于纯 Java 代码，SpEL 的解析是有性能损耗的。虽然 Spring 对解析后的表达式有缓存机制，但在高性能循环逻辑中，应尽量避免过度使用。  
-
+- **性能开销**： 相比于纯 Java 代码，SpEL 的解析是有性能损耗的。虽然 Spring 对解析后的表达式有缓存机制，但在高性能循环逻辑中，应尽量避免过度使用。
 
 # 实验5：@PropertySource和ResourceUtils包
 
@@ -516,7 +535,7 @@ classpath:  是资源加载协议的一种,若还未编译表示从当前项目�
 classpath*:  扫描类路径下**所有**的目录和 JAR 包，把所有符合名字的文件全部收集起来。常用于模块化开发。例如每个子模块都有一个 `bean-config.xml`，主容器需要用 `classpath*:bean-config.xml` 把它们全部加载进来。
 
 
-|              |                            |                                         |
+|         |                       |                                    |
 | ------------ | -------------------------- | --------------------------------------- |
 | **前缀**       | **示例**                     | **查找位置**                                |
 | `classpath:` | `classpath:api.prop`       | 从类路径（当前项目及 JAR 包）寻找。                    |
@@ -556,7 +575,7 @@ public class AppConfig {
 `ResourceUtils` 是一个极其轻量且实用的**资源定位辅助类**。Spring 官方更推荐使用 `ResourceLoader` 接口或 `Resource` 抽象。
 
 
-|                                    |                             |
+|                               |                        |
 | ---------------------------------- | --------------------------- |
 | **方法名**                            | **作用描述**                    |
 | `getFile(String location)`         | 将路径解析为 `File` 对象。最常用的方法。    |
@@ -583,3 +602,37 @@ public class AppConfig {
 使用方法是在需要在不同环境生效的组件上注释,@Profile(“环境标识“),环境标识可以是数组,标识多个环境标识对应该组件.默认激活default(要自己定义否则会报错).修改时在工程文件.properties中添加spring.profiles.active=环境标识,或命令行参数java -jar app.jar --spring.profiles.active=prod激活来更换环境.
 
 `@Profile` 注解是实现 **环境隔离（Environment Isolation）** 的核心工具。它允许你将某些 Bean (类或方法)标注为“特定环境专属”，只有当该环境被激活时，这些 Bean 才会加载到 Spring 容器中。通过对 Bean 分组，实现在**不同环境**（如开发、测试、生产）下切换不同的逻辑或配置。支持逻辑表达式（如 `!prod`、`dev & test`）进行更细粒度的控制。
+
+# 原生使用Spring的方法
+
+使用new的方式启动容器，Bean等文件通过配置文件定义导入
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/7069a497-7cd6-4b6e-9203-0b094e0d1c4a.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/938b78d5-0fc3-4aad-be3c-0d51044e62dc.png)
+
+# 生命周期
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f078bf8f-9c1a-4ae8-afa8-084e1d6da5b3.png)
+
+## 1，生命周期的定义
+
+一个对象从被创建到销毁所经历的过程。像Servelet，vue的生命周期
+
+# 实验1：@Bean的生命周期
+
+查看@Bean的源码，可以看见name()，initMethod()，destroyMethod()，autowireCandidate()，bootstrap()，defaultCandidate()等方法，这些方法表示可以在使用Bean注释时通过更改其参数实现对应效果，如name=“”，就是指定生成组件名。
+
+可以明确看出Bean的生命周期为initMethod()，destroyMethod()
+
+在实验中我们创建一个程序分别测试
+
+```
+@Configuration
+public class AliveConfig {
+    @Bean(initMethod = "init",destroyMethod = "destroy")
+    public Alive alive(){
+        return new Alive();
+    }
+}
+```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/76f83961-f939-49f6-a86d-c9a92a928b1d.png)
