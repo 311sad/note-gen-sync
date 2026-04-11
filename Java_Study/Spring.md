@@ -158,6 +158,8 @@ public class PersonConfig {
 
 `@Component` 是**声明式控制**（由 Spring 自动发现并实例化），而 `@Bean` 是**编程式控制**（由开发者手动实例化）
 
+`@Component`
+
 
 |     |                           |                             |
 | -------- | ------------------------------ | -------------------------------- |
@@ -617,22 +619,203 @@ public class AppConfig {
 
 一个对象从被创建到销毁所经历的过程。像Servelet，vue的生命周期
 
-# 实验1：@Bean的生命周期
+# 实验1：@Bean的生命周期(单例多例不同)
 
-查看@Bean的源码，可以看见name()，initMethod()，destroyMethod()，autowireCandidate()，bootstrap()，defaultCandidate()等方法，这些方法表示可以在使用Bean注释时通过更改其参数实现对应效果，如name=“”，就是指定生成组件名。
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/940dbe43-4737-4e06-b077-8554edd98952.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f4a0e71a-0161-4baa-a838-bc87fd01202d.png)
 
-可以明确看出Bean的生命周期为initMethod()，destroyMethod()
+> Spring Bean 的生命周期主要包含四个核心阶段：实例化（Instantiation）、属性赋值(依赖Bean注入)（Populate Properties）、初始化（Initialization）和销毁（Destruction）。这四个主轴之外，Spring 穿插了多种扩展点（如各种 Aware 感知接口、BeanPostProcessor 后置处理器），允许开发者在 Bean 的创建过程中进行高度自定义的操作。
+
+整个Bean的生命周期分为**实例化周期**（运行组件构造函数,完成实例化）[→**后置处理器** AutowiredAnnotationBeanPostProcessor(在 Bean 实例化的初期介入扫描并缓存依赖元数据(识别有@Autowired的属性),等待反射注入)]→**属性赋值**(**反射机制**，需要注入组件的创建,流程相同,套娃)→**Aware 接口回调**(如果 Bean 实现了 `BeanNameAware`、`ApplicationContextAware` 等接口，Spring 会调用对应的方法，把 Bean 的名字、甚至 Spring 容器本身传递给 Bean。)→postProcessBeforeInitialization**拦截**(AOP,需实现BeanPostProcessor接口)→**初始化周期**(@postConstruct,afterPropertiesSet(),以及Bean的init函数)→postProcessAfterInitialization**拦截**→**运行(使用Bean)**→**销毁周期**(@PreDestroy,DisposableBean的destroy,Bean的destroy)→容器结束.
+
+==多例Bean没有销毁阶段==
+
+个人认为InitializingBean是初始化Bean的工具,所以在Bean初始化方法前创建,二者为一个标准的初始化,而@postConstruct用以修饰初始化之前的操作,销毁周期亦然.
+
+在Spring框架中，Bean的创建顺序通常由依赖关系决定：**没有依赖关系的Bean会优先创建**，而有依赖关系的Bean会在其依赖的Bean创建完成后才创建,同级按字母顺序创建。==注意这里指的是Bean的初始化，是上述阶段中的属性赋值阶段==。
+
+查看@Bean的源码，可以看见name()，initMethod()，destroyMethod()，autowireCandidate()，bootstrap()，defaultCandidate()等方法，这些方法表示可以在使用Bean注释时通过**更改其参数**实现对应效果，如name=“”，就是指定生成组件名。
+
+可以明确看出Bean的生命周期中有initMethod()，destroyMethod()
 
 在实验中我们创建一个程序分别测试
 
 ```
+@Data
+public class Alive implements InitializingBean, DisposableBean {
+    private String name;
+    private String password;
+    private Dog dog;
+    private Person person;
+
+    @Autowired
+    public void setDog(Dog dog) {
+        System.out.println("Dog对象被注入了");
+        this.dog = dog;
+    }
+    @Autowired
+    public void setPerson(Person person) {
+        System.out.println("Person对象被注入了");
+        this.person = person;
+    }
+
+    public Alive() {
+        System.out.println("Alive构造方法");
+    }
+    private void init() {
+        System.out.println("Alive Bean初始化方法");
+    }
+    @PostConstruct
+    public void initAlive() {
+        System.out.println("Alive PostConstruct初始化方法");
+    }
+    @PreDestroy
+    public void predestroyAlive() {
+        System.out.println("Alive PreDestroy销毁方法");
+    }
+    private void destroyAlive() {
+        System.out.println("Alive Bean销毁方法");
+    }
+    public void destroy() {
+        System.out.println("Alive DisposableBean销毁方法");
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        System.out.println("Alive InitializingBean初始化方法");
+    }
+}
+
+```
+
+```
 @Configuration
 public class AliveConfig {
-    @Bean(initMethod = "init",destroyMethod = "destroy")
+    @Bean(initMethod = "init",destroyMethod = "destroyAlive")
     public Alive alive(){
         return new Alive();
     }
 }
 ```
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/76f83961-f939-49f6-a86d-c9a92a928b1d.png)
+```
+@Component
+public class Processor implements BeanPostProcessor {
+
+     @Override
+    public Object postProcessBeforeInitialization(Object bean, String beanName) {
+        System.out.println("BeanPostProcessor postProcessBeforeInitialization方法被调用，beanName：" + beanName);
+        return bean;
+    }
+
+    @Override
+    public Object postProcessAfterInitialization(Object bean, String beanName) {
+        System.out.println("BeanPostProcessor postProcessAfterInitialization方法被调用，beanName：" + beanName);
+        return bean;
+    }
+}
+```
+
+ ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/f9fd488a-7736-4f66-889e-12594e9be1d0.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/cac80686-e5b6-436c-9cd1-dbb5325658cf.png)![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/2b644235-a5f4-4b73-bd71-a834ac481148.png)
+
+由上图可见，当一个组件要被创建时会先创建需要被注入的组件，若需要被注入的组件有多个则按先后顺序创建与注入，最后按先创建后销毁的规则销毁。
+
+Spring容器先创建配置器组件→MVC层组件→配置器中的Bean组件,**同一阶段的组件一般按照字符顺序创建.**
+
+## 问题:
+
+### 1.为什么Person组件会先于Alive被创建
+
+这里其实遗漏了项目中的其他组件,因为userController组件先于Alive组件被创建,而前者有使用到Person,所以会先创建Person组件.否则一般情况为:
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/2d860533-6fed-47e5-8c8c-6cb015fdfc67.png)**循环依赖问题：** 假设员工 A 的工作依赖员工 B，而员工 B 的工作又依赖员工 A。Spring 遇到这种情况时，巧妙地利用了“三级缓存”机制提前暴露了刚刚经过第 1 步“**实例化**”（还没进行属性赋值）的“**半成品**”对象。这样 B 就能先拿到 A 的引用完成组装，从而完美解决了单例模式下的 setter 注入循环依赖。
+
+- **AOP 代理的提前创建：** 一般情况下，AOP 的代理对象是在生命周期的第 6 步（后置处理）创建的。但是，如果发生了上述的“循环依赖”，为了保证注入给其他 Bean 的不是原始对象而是代理对象，**AOP 代理的生成会被提前到“实例化”之后、“属性赋值”之前。**
+- **生命周期的作用域差异：** 以上描述的完整生命周期主要针对**单例**（Singleton）Bean。对于多例（Prototype）Bean，Spring 容器只负责将其“生”出来（经历**实例化到初始化完毕**），之后就把这个 Bean 抛给调用者了，容器不再管理它的生命，因此也不会触发生命周期的“销毁”阶段。
+
+如图,Dog改为多例Bean
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/b11c5cf3-0756-4c70-80c5-99eb23862cc1.png)
+
+# Spring容器的生命周期
+
+Spring容器（ApplicationContext）的生命周期是宏观层面的统筹过程，主要包含五个核心阶段：**环境准备与配置加载**、**容器初始化与核心组件注册**、**Bean的实例化与装配**（即之前提到的Bean生命周期）、**容器就绪与运行**、以及最后的**容器销毁**。这个完整的生命周期核心逻辑都高度集中在源码的 `refresh()` 方法中。
+
+# 实验2：@Autowired的实现，自定义注释
+
+> 、`@Autowired` 的底层运作是一场基于反射机制的自动化装配秀，它由后置处理器 `AutowiredAnnotationBeanPostProcessor` 在 Bean 实例化的初期介入扫描并缓存依赖元数据，随后在属性赋值阶段，依托 IoC 容器强大的解析能力（默认按类型，辅以按名称）精准匹配目标 Bean，最后利用反射强行将依赖项注入到当前对象中；它不仅彻底消除了手动硬编码依赖的耦合痛点，还能与 `@Qualifier`、`@Primary` 等注解灵活配合以应对复杂多变的多实例场景，是 Spring 框架达成高度松耦合架构不可或缺的基石。
+
+Autowired源码:
+
+```
+@Target({ElementType.CONSTRUCTOR, ElementType.METHOD, ElementType.PARAMETER, ElementType.FIELD, ElementType.ANNOTATION_TYPE})
+//表示注解可以标注的位置分别为构造器,方法,,属性,注解
+@Retention(RetentionPolicy.RUNTIME)
+//生命周期
+@Documented
+public @interface Autowired {
+    boolean required() default true;
+}
+```
+
+## 自定义注解
+
+自定义注解主要包含三个核心环节：**第一步是“声明注解”**（使用 `@interface` 及元注解），**第二步是“使用注解”**（贴在类、方法或字段上），**第三步也是最重要的一步是“解析注解”**（利用反射机制或 Spring AOP 编写拦截逻辑）。
+
+```
+@Target({ ElementType.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+@Documented
+public @interface UUID {
+    int min() default 0;
+    int max() default 100;
+}
+```
+
+BeanPostProcessor
+
+```
+
+@Component
+public class UUIDPostProcessor implements BeanPostProcessor {
+    private final Random random = new Random();
+
+    // 在 Bean 的初始化阶段（Init-method 之前）执行
+    @Override
+    public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
+        // 拿到当前正在入职的员工（Bean）的所有属性柜子
+        Field[] fields = bean.getClass().getDeclaredFields();
+
+        for (Field field : fields) {
+            // 检查柜子上有没有贴 @UUID 兑换券
+            if (field.isAnnotationPresent(UUID.class)) {
+                // 把兑换券摘下来，看看上面写的范围
+                UUID annotation = field.getAnnotation(UUID.class);
+                int min = annotation.min();
+                int max = annotation.max();
+
+                // 生成指定范围的随机数
+                int randomValue = random.nextInt((max - min) + 1) + min;
+
+                // 强行撬开私有属性的锁（暴力反射）
+                field.setAccessible(true);
+                try {
+                    // 把红包（随机数）塞进柜子（属性）里
+                    field.set(bean, String.valueOf(randomValue));
+                } catch (IllegalAccessException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        // 把处理好的员工交还给 Spring，让他继续后面的流程
+        return bean;
+    }
+
+    @Override
+    public Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+        // 后置阶段我们什么都不做，原样返回
+        return bean;
+    }
+}
+```
+
+&nbsp;
