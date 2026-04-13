@@ -63,7 +63,7 @@ Spring AOP 默认会根据目标类是否有实现接口来智能选择：如果
 - **核心原理**：基于接口代理，通过 `java.lang.reflect.Proxy` 类和 `InvocationHandler` 接口实现。
 - **实现步骤**：定义接口与实现类、创建调用处理器、使用 `newProxyInstance` 生成代理对象。
 - **应用场景**：**无侵入式（不改变原业务代码）**地为方法添加日志、事务管理或权限控制。
-- **局限性**：目标类必须实现至少一个**接口**。
+- **局限性**：目标类必须实现至少一个**接口**。无法实现接口中的private方法
 
 ```
 import java.lang.reflect.Proxy;
@@ -134,7 +134,6 @@ JVM不会重复加载代理类，**一个类型的代理对象只有一个**
 
 - 错误：`UserServiceImpl proxy = (UserServiceImpl) Proxy.newProxyInstance(...)`
 - 正确：`UserService proxy = (UserService) Proxy.newProxyInstance(...)`
-
 - **为什么一定要有接口？** 这是因为生成的代理类在底层已经继承了 `java.lang.reflect.Proxy` 类。由于Java==不支持多继承==，代理类无法再继承目标类，只能通过实现相同接口的方式来保证与目标类**具有相同的方法签名**。如果目标类没有接口，则需要使用 **CGLIB**（通过继承目标类实现代理）。
 - **自调用问题 (Self-Invocation)**： 这是一个常见的坑。如果在目标类的方法A中直接调用方法B，那么方法B上的AOP增强（如事务）将会失效。这是因为在类内部调用时，走的是 `this` 引用而不是代理对象引用，绕过了“经纪人”。
 - **性能考量**： 早期JDK代理性能较低，但从JDK 8开始，其效率已经得到了极大优化。相比CGLIB，JDK代理在生成类时的速度更快，且无需引入额外的第三方库。
