@@ -2,9 +2,17 @@
 
 Spring 是一个开源 Java 企业级一站式开发框架，主要用于简化 Java 应用（尤其是 Web 应用）的开发。学术与工程文献普遍认为，Spring 的核心价值在于通过IoC（控制反转）和 DI（依赖注入）实现松耦合设计，并结合 AOP（面向切面编程）增强模块化能力，从而提高系统的可维护性与扩展性。
 
+它负责实例化、配置和组装 Bean（对象），并将它们管理起来，从而实现控制反转（IoC）和依赖注入（DI）。
+
 Spring = IoC + DI + AOP + 模块化生态
 
-&nbsp;
+​容器职责：对象的生命周期管理与依赖关系解耦。
+
+​两种类型：基础的 BeanFactory 与功能更全的 ApplicationContext。
+
+​配置方式：从早期的 XML 到现在的 Java 配置类（@Configuration）和自动扫描。
+
+​依赖注入：通过构造器、Setter 方法或注解实现对象间的“自动装配”。
 
 Spring 是一个帮助你“管理对象 + 解耦系统 + 提升开发效率”的框架
 
@@ -393,7 +401,7 @@ method.invoke(obj); // 动态执行方法
 - **回调机制**：Spring 容器在 Bean 初始化的特定阶段，会自动调用 Aware 接口的方法。
 - **常见接口**：`BeanNameAware`（获知自己的名字）、`BeanFactoryAware`（获取工厂）、`ApplicationContextAware`（获取上下文）。
 - **设计权衡**：增强了功能，但增加了代码对 Spring 框架的**耦合度**
-- 执行时机
+- 执行时机  
 Aware 接口的回调发生在 Bean 生命周期的**初始化阶段**。 具体顺序是：**实例化 -> 属性注入 -> Aware 回调 -> BeanPostProcessor 前置处理 -> 初始化方法（@PostConstruct）**。 这保证了当你在初始化方法中使用这些感知的资源时，它们已经被赋值了。
 
 ```
