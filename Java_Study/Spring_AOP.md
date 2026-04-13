@@ -139,4 +139,59 @@ JVM不会重复加载代理类，**一个类型的代理对象只有一个**
 - **性能考量**： 早期JDK代理性能较低，但从JDK 8开始，其效率已经得到了极大优化。相比CGLIB，JDK代理在生成类时的速度更快，且无需引入额外的第三方库。
 - **稳定性**：由于它是**官方标准库的一部分**，在跨版本升级时通常比CGLIB等第三方库具有更好的兼容性与安全性。
 
-&nbsp;
+## 2. CGLIB
+
+### 1.概述
+
+​核心身份： CGLIB（Code Generation Library）是一个强大的、高性能的字节码生成库，它是 Spring AOP 实现动态代理的两大基石之一。
+
+​实现原理： 采用“继承”方案。它通过底层字节码技术（ASM）在内存中动态创建一个目标类的子类，并重写父类的方法来实现增强。
+
+​适用场景： 当一个类没有实现任何接口时，Spring AOP 会自动动用 CGLIB 来完成代理工作。
+
+​局限性： 无法代理 final 类、final 方法以及 private 方法，因为这些在 Java 语法中无法被子类继承或重写。实际应用中可能会出现问题。需要导入第三方jar包，jdk动态代理不需要。创建时性能开销比jdk方式大，执行时相反。
+
+### 2.使用
+
+CGLIB 的核心使用流程（底层视角）
+
+​虽然我们在 Spring 中感受不到 CGLIB 的存在，但其底层的核心步骤如下：
+
+(1)​创建增强器（Enhancer）： 这是 CGLIB 的核心类，负责创建代理对象。
+
+(2)​设置父类（Superclass）： 指定要给哪个类创建代理（即目标类）。
+
+(3)​设置回调（Callback）： 定义拦截逻辑。通常实现 MethodInterceptor 接口，在 intercept 方法中编写增强代码。
+
+(4)​创建代理： 调用 enhancer.create() 生成代理对象。
+
+```
+// 简易逻辑示意
+Enhancer enhancer = new Enhancer();
+enhancer.setSuperclass(UserService.class); // 设置父类
+enhancer.setCallback(new MethodInterceptor() {
+    @Override
+    public Object intercept(Object obj, Method method, Object[] args, MethodProxy proxy) throws Throwable {
+        System.out.println("CGLIB: 事务开始...");
+        Object result = proxy.invokeSuper(obj, args); // 调用父类（目标类）的方法
+        System.out.println("CGLIB: 事务提交...");
+        return result;
+    }
+});
+UserService proxy = (UserService) enhancer.create();
+
+```
+
+### 实际开发中常见的“坑”
+
+​1. 默认代理策略的变化
+
+在 Spring Boot 2.x 之后，官方修改了默认配置：spring.aop.proxy-target-class 默认为 true。这意味着哪怕你的 Service 实现了接口，Spring Boot 也会优先使用 CGLIB 代理。这是为了避免开发者在 Controller 中错误地使用实现类注入（而非接口注入）导致的应用启动失败。
+
+​2. 无参构造函数的要求
+
+由于 CGLIB 是通过继承来生成子类的，在创建子类实例时，默认会调用父类的无参构造函数。如果你的目标类只定义了有参构造函数而没有显式声明无参构造，CGLIB 可能会在运行时报错。
+
+​3. 内存溢出风险（Metaspace）
+
+因为 CGLIB 会在运行时不断生成新的类（字节码），如果代码逻辑存在缺陷，导致频繁创建大量的代理对象而没有回收，可能会导致 JVM 的元空间（Metaspace）溢出。当然，在正常的 Spring 管理下，单例 Bean 只会生成一次代理，不会有此风险。
