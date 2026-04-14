@@ -204,12 +204,226 @@ UserService proxy = (UserService) enhancer.create();
 
 # Spring AOP
 
-核心定义： Spring AOP（Aspect-Oriented Programming，面向切面编程）是一种编程范式，用于将那些与核心业务无关，但又横跨多个模块的公共功能（如日志、事务、安全校验）抽离出来。
+代理对象方法=目标对象+织入的切面类通知方法（增强器链）
 
-​解决痛点： 解决了传统面向对象编程（OOP）中大量重复代码散布在各个业务逻辑中导致的“代码冗余”和“高耦合”问题。
+## AOP实现原理
 
-​实现机制： 底层主要依赖于“动态代理”技术（JDK动态代理与CGLIB）。现在以CGLIB为主，减少用户忘记写接口引发的错误。
+所以aop实际上是通过在调用目标对象的目标方法**之前**先执行代理对象中增强器链中的通知方法来实现的
+
+如果有多层代理,则是代理对象先后套娃,其默认顺序是@Order(1)在切面类上注释,数字越小优先级越高
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c0b75de0-00e3-461d-8e49-4c84d8fd847b.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c42083fb-655e-40a4-8b38-b9f4d0a22901.png)
 
 &nbsp;
 
+![b0ad84cb08492d2419f449c339f5e1d6_720.jpg](https://cdn.jsdelivr.net/gh/311sad/1@main/c7846aa3-1897-445f-8d66-cf9b23b2b844.jpeg)
+
+
+|                |                                                 |              |
+| ------------------- | ---------------------------------------------------- | ----------------- |
+| **术语**              | **定义**                                               | **比喻理解**          |
+| **连接点 (Joinpoint)** | 程序执行中**所有可能**被切入的点。**在 Spring AOP 中，连接点指的通常就是**方法的执行 | 墙上所有可以挂画的**位置**。  |
+| **切入点 (Pointcut)**  | 你**真正选择**要切入的连接点。                                    | 你在墙上选定的**那几个钉子**。 |
+| **通知 (Advice)**     | 在连接点上执行的**具体动作**。                                    | 你挂上去的**那幅画**。     |
+
+
+![61858a674227c0ea007e837b09ec464e_720.jpg](https://cdn.jsdelivr.net/gh/311sad/1@main/42e163d0-fd9e-467d-94cb-32d883b53b4c.jpeg)![d30437a630acdb853342b80d652f609b.jpg](https://cdn.jsdelivr.net/gh/311sad/1@main/0d6b5e56-25fa-4fea-87ae-584d5d3dce81.jpeg)
+
+## 1.添加依赖
+
+```
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-aop</artifactId>
+    <version>3.4.1</version>
+</dependency>
+```
+
+可以在工程文件中切换aop的动态代理方式,默认为CGLIB
+
+[spring.application.name](http://spring.application.name)=springaop
+
+spring.aop.proxy-target-class=false
+
 &nbsp;
+
+## 2.定义切面类（Aspect）
+
+使用 `@Aspect` 注解标记一个类，这就像是声明一个“纪律检查组”。同时使用 `@Component` 将其交给 Spring 管理。
+
+## 3. 编写切点（Pointcut），切入点表达式
+
+切点决定了你的代码要插入到哪些方法的哪个位置。通常使用 `execution` 表达式。
+
+- **比喻**：切点就像是地图上的坐标，告诉程序：“当车开到‘订单服务’的‘保存’路口时，停一下。”
+
+## 4. 编写通知（Advice）
+
+通知定义了具体要干什么。主要有五种：
+
+- **@Before**：目标方法执行前执行（如：前置校验）。
+- **@After**：目标方法执行后执行（如：资源释放）。
+- **@AfterReturning**：方法正常返回后执行（如：记录日志）。
+- **@AfterThrowing**：抛出异常后执行（如：异常监控）。
+- **@Around**：环绕执行，威力最强，可以手动控制方法是否执行（如：性能统计、事务控制）。
+
+方式1：
+
+```
+@Aspect
+@Component
+public class LogAspect {
+// 定义切点：所有 service 包下的方法
+@Pointcut("execution(* com.example.service.*.*(..))")
+public void servicePointcut() {}
+
+// 环绕通知
+@Around("servicePointcut()")
+public Object recordTime(ProceedingJoinPoint joinPoint) throws Throwable {
+    long begin = System.currentTimeMillis();
+    
+    // 执行原方法
+    Object result = joinPoint.proceed();
+    
+    long end = System.currentTimeMillis();
+    System.out.println(joinPoint.getSignature() + " 执行耗时：" + (end - begin) + "ms");
+    
+    return result;
+}
+}
+```
+
+方式2：
+
+&nbsp;
+
+```
+@Aspect
+@Component
+public class LogAspect {
+    @Before("execution(* org.study.springaop.service..())")
+    public void beforeLog() {
+        System.out.println("before");
+    }
+    @AfterReturning("execution(* org.study.springaop.service..())")
+    public void afterRunningLog() {
+        System.out.println("afterRunning");
+    }
+    @AfterReturning(value = "execution(* org.study.springaop.service.())", returning = "result")
+    public void afterReturningLog(Object result) {
+        System.out.println("afterReturning: " + result);
+    }
+    @After("execution( org.study.springaop.service..(..))")
+    public void afterLog() {
+        System.out.println("after");
+    }
+    @Around("@annotation(org.study.springaop.annotation.Log)")
+    public Object aroundLog(ProceedingJoinPoint joinPoint) {
+        Object result = null;
+        System.out.println("before around");
+        try {
+            System.out.println(joinPoint);
+            System.out.println(Arrays.toString(joinPoint.getArgs()));
+            System.out.println(joinPoint.getSignature());
+            System.out.println(joinPoint.getTarget());
+            System.out.println(joinPoint.getThis());
+            result = joinPoint.proceed();
+        } catch (Throwable throwable) {
+            throwable.printStackTrace();
+        }
+        System.out.println("after around: " + result);
+        return result;
+    }
+}
+
+```
+
+你经常会在通知方法的参数里看到 `JoinPoint` 对象（或者环绕通知里的 `ProceedingJoinPoint`）。这个对象就是当前连接点的**运行时快照**。
+
+通过这个对象，你可以获取到：
+
+1. **目标方法信息**：`getSignature()`（方法名、返回类型等）。
+2. **入参数据**：`getArgs()`（调用方法时传入的实际参数）。
+3. **目标对象**：`getTarget()`（被代理的那个原组件）。
+4. **代理对象**：`getThis()`（当前正在工作的代理）。
+
+与InvocationHandler()的三个参数一样,用于感知上下文,即当前运行函数信息
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ddf4ac93-4369-4ccb-a8f6-d9dfea3555ea.png)
+
+## 实验
+
+```
+@SpringBootTest
+public class Test01 {
+    @Autowired
+    UserService userService;
+    Sev sev;
+    @Test
+    public void test01() {
+        sev = new Sev();
+        userService.addUser();
+        sev.save();
+        System.out.println(userService.getClass());
+        System.out.println(sev.getClass());
+    }
+}
+```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/ccfac973-a9c6-462d-bd7d-4090c4ad3f86.png)可见Spring默认使用CGLIB动态代理，且只有Spring管理的对象才有代理，即有注册的组件。Sev为普通类，没有创建代理对象。
+
+### 结论：
+
+正常通知方法的执行流程是前置→目标方法→返回/异常→后置
+
+当你通过注入获得对象时，Spring默认塞给你它生成的代理对象
+
+## **5.切入点表达式
+
+![42aab8a638022e757167ce3c42921365_720.jpg](https://cdn.jsdelivr.net/gh/311sad/1@main/aed77ac1-4656-421a-8cf6-447e4d29e0bc.jpeg)![b96bcdec9add2f6c8a3365073926a5e8_720.jpg](https://cdn.jsdelivr.net/gh/311sad/1@main/c68f7668-7e95-45af-85e6-7bcb221a7eea.jpeg)
+
+
+|        |          |                                  |                       |                                      |
+| ----------- | ------------- | ------------------------------------- | -------------------------- | ----------------------------------------- |
+| **类别**      | **指示符**       | **匹配范围与说明**                           | **比喻理解**                   | **典型应用场景**                                |
+| **方法签名**    | `execution`   | **最常用**。根据方法的修饰符、返回类型、类路径、方法名及参数进行匹配。 | **查户口**：按姓名、籍贯、职业精确找人。     | 所有的业务方法拦截、统一日志处理。                         |
+| **类型范围**    | `within`      | 匹配特定类型及其子包下的所有类的方法。                   | **划片区**：只要是在这个小区里的人都算。     | 给某个包（如 `service` 层）下所有类加监控。               |
+| **注解标记**    | `@annotation` | 匹配持有特定注解的方法。                          | **认路标**：谁身上贴了“贵宾”标签谁就是目标。  | 自定义权限校验、操作日志统计。                           |
+| **对象类型**    | `this`        | 匹配当前 **AOP 代理对象** 是否为指定类型。            | **看身份**：看你现在的职场身份（代理后的样子）。 | 针对被代理后的对象进行逻辑增强。                          |
+| **目标对象**    | `target`      | 匹配 **目标对象**（原始类）是否为指定类型。              | **看基因**：不管怎么变，看你原本是谁。      | 判断原始业务类是否有特定接口或父类。                        |
+| **参数匹配**    | `args`        | 匹配运行时方法传入的参数类型。                       | **验装备**：看你手里拿的是不是指定的工具。    | 拦截所有第一个参数为 `String` 的方法。                  |
+| **Bean 名称** | `bean`        | 根据 Spring 容器中 Bean 的 ID 或名称匹配（支持通配符）。 | **叫名字**：直接在点名簿上喊名字。        | 只对 `userService` 或所有以 `Impl` 结尾的 Bean 生效。 |
+
+
+解决的核心问题与技术逻辑
+解决的问题：
+表格化的分类解决了选择困难的问题。开发者不再需要纠结于复杂的语法，而是根据“我想拦截什么”来直接查表。例如：
+
+如果想拦截一类行为，选 execution。
+
+如果想拦截一个区域，选 within。
+
+如果想通过标记来解耦，选 @annotation。
+
+技术关联性：
+这些表达式在底层最终都会被 Spring 解析为 Pointcut 对象。Spring AOP 巧妙地结合了 AspectJ 的表达式解析引擎，使得我们既能享受 Spring 的简便配置，又能拥有 AspectJ 强大的匹配能力。
+
+拓展：表达式组合与实战技巧
+在实际开发中，单一的表达式往往不够灵活，通常会配合逻辑运算符使用：
+
+联合筛选：
+
+within(com.example.service..*) && @annotation(com.example.Log)
+
+意义：只有在 service 包下，且贴了 @Log 注解的方法才会被拦截。这就像是“在某个小区里寻找戴红帽子的人”，极大地提高了拦截的精确度。
+
+排除特定方法：
+
+execution(* com.example.controller..*(..)) && !bean(loginController)
+
+意义：对所有控制器生效，但排除掉登录控制器。这在处理全局异常监控时非常有用，可以避开某些特殊的校验逻辑。
+
+性能小知识：
+Spring 在匹配时是有顺序优化的。它会先检查简单的指示符（如 bean 或 within），如果这些不匹配，就不会再去解析复杂的 execution。因此，在编写组合表达式时，建议将范围小或解析快的条件放在前面。
