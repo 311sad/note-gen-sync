@@ -267,7 +267,11 @@ spring.aop.proxy-target-class=false
 - **@After**：目标方法执行后执行（如：资源释放）。
 - **@AfterReturning**：方法正常返回后执行（如：记录日志）。
 - **@AfterThrowing**：抛出异常后执行（如：异常监控）。
-- **@Around**：环绕执行，威力最强，可以手动控制方法是否执行（如：性能统计、事务控制）。**只有Around能使用ProceedingJoinPoint joinPoint参数**
+- **@Around**：环绕执行，威力最强，可以手动控制方法是否执行（如：性能统计、事务控制）。**只有Around能使用ProceedingJoinPoint joinPoint参数.环绕处理独立于其他通知方法,于目标函数紧密贴合.**
+
+图中环绕方法中的通知函数均为自定义的
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d211eac2-ecd5-40e5-8ca1-ede731445d2c.png)
 
 方式1：
 
