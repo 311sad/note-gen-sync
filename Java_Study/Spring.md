@@ -4,7 +4,7 @@ Spring 是一个开源 Java 企业级一站式开发框架，主要用于简化 
 
 Spring = IoC + DI + AOP + 模块化生态
 
-&nbsp;
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/670059f5-a27f-4d1f-b63a-6e52931a2e77.png)
 
 Spring 是一个帮助你“管理对象 + 解耦系统 + 提升开发效率”的框架
 
