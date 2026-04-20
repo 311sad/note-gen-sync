@@ -84,6 +84,18 @@ Redis主要包含5种基础数据类型（String、List、Hash、Set、ZSet）�
 | **ZRANK** / **ZREVRANK** `key member`    | 获取某成员的排名（从小到大排 / 从大到小排）。  | $O(\log N)$     |
 
 
+```markdown
+zrange key start stop [byscore] [rev] [limit offset count] [withscores
+```
+
+- start/stop：用于指定查询区间，但是在不同模式下，其代表的含义也不相同
+ - 默认模式下，`start~stop`表示的是名次区间，且该区间为闭区间。名次从0开始，且可为负数，-1表示倒数第一，-2表示倒数第二，以此类推。
+ - byscore模式下（声明了byscore参数），则`start~stop`表示的就是分数区间，该区间默认仍为闭区间。在该模式下，可以在`start`或`stop`前增加`(`来表示开区间，例如`(1 (5`，表示的就是`(1,5)`这个开区间。除此之外，还可以使用`-inf`和`+inf`表示负无穷和正无穷。
+  - byscore：用于切换到分数模式
+  - rev：表示降序排序。在byscore模式下使用rev参数需要注意查询区间，start应大于stop。
+  - limit：该选项只用于byscore模式，作用和sql语句中的limit一致
+  - withscores：用于打印分数
+
 ---
 
 ### ⚠️ 延伸探讨：生产环境中的隐患与规范
