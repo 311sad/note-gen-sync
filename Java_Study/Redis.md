@@ -110,3 +110,60 @@ zrange key start stop [byscore] [rev] [limit offset count] [withscores
   - **拓展知识点**：除了上述基础类型，Redis 还提供了 **Bitmaps（位图）**。我们可以利用它构建**布隆过滤器（Bloom Filter）**，用极小的内存开销，以 $O(1)$ 的速度快速判断一个 key 是否存在，从而将非法的穿透请求拦截在数据库之前。
 
 最后总结来说：Redis 的命令虽然繁多，但其核心设计思想始终围绕着“在内存中用最合适的数据结构做最高效的操作”展开。在实际系统开发中，恰当的数据类型选型不仅能极大简化诸如排行榜、分布式锁等复杂业务逻辑的代码量，更是保障微服务高并发性能的关键；而时刻关注时间复杂度和规避大键（BigKey），则是从“会用”走向“用好”的必经之路。
+
+# 在Spring中的使用
+
+Spring Data Redis概述
+
+**Spring Data Redis** 是Spring大家族中的一个子项目，主要用于Spring程序和Redis的交互。它基于的Redis Java客户端（[Jedis](https://github.com/redis/jedis)和[Lettuce](https://lettuce.io/)）做了抽象，提供了一个统一的编程模型，使得Spring程序与Redis的交互变得十分简单。
+
+**Spring Data Redis** 中有一个十分重要的类——`RedisTemplate`，它封装了与Redis进行的交互的各种方法，我们主要用使用它与Redis进行交互。
+
+1. **创建SpringBoot项目**
+2. **引入Maven依赖**
+  Spring Boot提供了对Spring Data Redis的支持，在Spring Boot项目中可以直接引入`spring-boot-starter-data-redis`来完成Spring Data Redis的自动配置，具体依赖如下
+3. **配置application.yml文件**
+  在`application.yml`文件中增加如下参数
+4. **RedisTemplate使用**
+  由于`spring-boot-starter-data-redis`中提供了`RedisTemplate`的自动配置，所以我们可以将`RedisTemplate`注入自己的类中，如下边的案例所示
+   根据Redis的数据类型，RedisTemplate对各种交互方法做了分组，以下是常用的几个分组
+
+  | 分组                            | 说明            |
+  | ----------------------------- | ------------- |
+  | `redisTemplate.opsForValue()` | 操作string类型的方法 |
+  | `redisTemplate.opsForList()`  | 操作list类型的方法   |
+  | `redisTemplate.opsForSet()`   | 操作set类型的方法    |
+  | `redisTemplate.opsForHash()`  | 操作hash类型的方法   |
+  | `redisTemplate.opsForZSet()`  | 操作zset类型的方法   |
+  | `redisTemplate`               | 通用方法          |
+
+   下面简单测试几个简单的方法
+5. **序列化问题**
+  - **问题演示**
+    - **问题一**
+      使用RedisTemplate向Redis中增加一个键值对
+      ```java
+      redisTemplate.opsForValue().set("key2","value2");
+      ```
+      使用RedisTemplate查询key2所对应的value，有结果
+      ```java
+      redisTemplate.opsForValue().get("key2");
+      ```
+      使用命令行客户端查询key2所对应的value，无结果
+      ```
+      get key2
+      ```
+    - **问题二**
+      在图形化客户端或者命令行客户端观察key2，显示异常
+      RedisInsight中的key2显示如下
+      ![](images/RedisInsight-Key显示异常.png)
+      命令行客户端中的key2显示如下
+      ![](images/CLI-Key显示异常.png)
+  - **问题说明**
+    上述问题的根本原因是，Redis中的key和value均是以二进制的形式存储的，因此客户端输入的key和value都会经过序列化之后才发往Redis服务端。而RedisTemplate所使用序列化方式和命令行客户端采用序列化方式不相同，进而导致序列化之后的二进制数据不同，所以才会导致上述的现象。
+    ![](images/Redis序列化问题.drawio.png)
+6. **StringRedisTemplate使用**
+  为解决上述问题，可使用`StringRedisTemplate`代替`RedisTemplate`，因为`StringRedisTemplate`使用的序列化器和命令行所使用的序列化器是相同的。
+   `spring-boot-starter-data-redis`同样提供了`StringRedisTemplate`的自动配置，因此我们也可以直接将其注入到自己的类中。实例代码如下
+
+&nbsp;
