@@ -208,7 +208,7 @@ for chunk in agent.stream(
     {"input": "讲个笑话"},
     stream_mode="values"
 ):
-    print(chunk["output"], end="")
+    print(chunk["messages"][-1].content, end="")
 ```
 
 ---
@@ -241,12 +241,14 @@ for chunk in agent.stream(
 
 👉 返回 token 级别（最细粒度）
 
+返回 (chunk, metadata)
+
 ```
-for chunk in agent.stream(
+for chunk,metadata in agent.stream(
     {"input": "介绍AI"},
     stream_mode="messages"
 ):
-    print(chunk)
+    print(chunk.content)
 ```
 
 ### 带自定义 state（如果用了 state_schema）
