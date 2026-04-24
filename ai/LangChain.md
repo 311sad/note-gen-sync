@@ -352,11 +352,117 @@ result1 = agent.stream(
 
 for chunk,metadata in result1:
         print(chunk.content, end="", flush=True)
-        print(metadata)
 ```
 
-## !!!在agent中的调用比在大模型的调用多了一段messages(必要)还有其他属性,流式调用还多了一个stream_mode(必要),流式调用的输出方式也不同
+## !!!在agent中的调用比在大模型的调用多了一段messages(必要)还有其他属性,流式调用还多了一个stream_mode(必要),不同mode流式调用的输出方式也不同
 
-&nbsp;
+# 3.消息(Message)
+
+LangChain中的Message（消息）是构建聊天模型（Chat Models）对话交互的核心基础数据单元，是一个**标准消息类型**。它不仅仅是一段纯文本，更是**带有“角色标签”的信息载体**。它定义了信息的发送方身份（如系统、用户、AI或工具），使得大模型能够清晰地理解对话的上下文逻辑与各方职责。
+
+存在langchain_core.messages包中
+
+**content属性不一定传的是字符串，还能用来传文件，称为多模态消息**
+
+           详见[Messages - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/messages) 的多模态，格式要看各个官方文档
+
+```
+messages = [
+    {"role": "system", "content": "你是一个助手"},
+    {"role": "user", "content": "你好"}
+]
+```
+
+等价于
+
+```
+from langchain_core.messages import HumanMessage, SystemMessage
+
+messages = [
+    SystemMessage(content="你是一个助手"),
+    HumanMessage(content="你好")
+]
+```
+
+
+|                         |          |                                                          |
+| ----------------------- | -------- | -------------------------------------------------------- |
+| **消息类型 (Message Type)** | **角色定位** | **核心作用与说明**                                              |
+| **SystemMessage**       | 导演/规则制定者 | 提供背景上下文、设定AI的人设或工作规则（如：“你是一个资深翻译官”）。通常放在消息列表的最开头。        |
+| **HumanMessage**        | 提问者/用户   | 代表真实用户的输入内容或需求（如：“帮我写一段Python代码”）。                       |
+| **AIMessage**           | 响应者/AI助手 | 代表大语言模型生成的回复内容。它也可能包含 AI 决定调用外部工具的指令（Tool Calls）。        |
+| **ToolMessage**         | 外部工具/执行器 | （也称 FunctionMessage）代表外部工具或函数执行后返回的结果。它告诉 AI 工具运行的产出是什么。 |
+| **ChatMessage**         | 自定义角色    | 允许开发者为其指定任意非标准角色的消息（较少使用，一般用于特定的小众模型）。                   |
+
+
+它们都有一个统一的基类**BaseMessage**
+
+**每个Message的结构也不同**
+
+```
+AIMessage(
+    content="",
+    tool_calls=[
+        {
+            "name": "calculator",
+            "args": {"expression": "2+2"},
+            "id": "call_1"
+        }
+    ]
+)
+```
+
+```
+ToolMessage(
+    content="4",
+    tool_call_id="call_1"
+)
+```
+
+```
+from langchain_core.messages import HumanMessage
+
+HumanMessage(
+    content: Union[str, List[dict]],必要，后面可选 
+    additional_kwargs: dict = {},   存额外信息
+    response_metadata: dict = {},一般由模型返回时使用（HumanMessage 很少用）
+    name: Optional[str] = None,指定用户名称（多角色对话）
+    id: Optional[str] = None唯一标识一条消息（用于追踪）
+)
+content的内部结构：可用来传图片等数据
+HumanMessage(
+    content=[
+        {"type": "text", "text": "帮我看看这张图"},
+        {
+            "type": "image_url",
+            "image_url": {"url": "https://example.com/image.png"}
+        }
+    ]
+)
+```
+
+HumanMessage在传参数时可以不写content，使用位置参数自动识别，若只有一个参数，则直接写在括号里，**若有多个参数**则需使用【】字典的形式，原本的 提问也不能直接用字符串写入，要{"type": "text", "text": "帮我看看这张图"}这种形式
+
+### 实验
+
+使用qwen3.5-plus多模态模型
+
+```
+try:
+    message = HumanMessage([
+        {"type": "text", "text": query},
+        {"type": "image", "url": "https://pic.code-nav.cn/post_cover/1610518142000300034/irOpezPH1SuofM5u.png"}
+    ])
+    result = agent.invoke(
+        {
+            "messages": message,
+            "user_id": "u123",
+            "preferences": {"lang": "zh"}
+        },
+        {"configurable": {"thread_id": "thread-1"}}
+    )
+```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/56d66115-2256-4c13-a322-7cb21293de9a.png)
 
 &nbsp;
