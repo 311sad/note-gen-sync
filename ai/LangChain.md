@@ -6,6 +6,8 @@ http协议的api的接口规范
 
 使用文档：[智能体 | LangChain 中文文档](https://langchain-doc.cn/v1/python/langchain/agents.html)
 
+常用的回答输出**:result["messages"][-1]["content"]**
+
 ```
 from langchain.agents import create_agent
 import os
@@ -91,7 +93,7 @@ if __name__ == "__main__":
 ### 1.2.1初始化大模型时使用OpenAI与ChatOpenAi的区别
 
 
-|                     |                           |                                  |
+|                |                      |                             |
 | ------------------- | ------------------------- | -------------------------------- |
 | **对比维度**            | **OpenAI (基础语言模型 LLM)**   | **ChatOpenAI (聊天模型 Chat Model)** |
 | **核心范式**            | 文本续写/补全 (Text Completion) | 角色化多轮对话 (Chat Completion)        |
@@ -136,8 +138,6 @@ def get_user_location(runtime: ToolRuntime[Context]) -> str:
 > 工具应有良好的文档说明：其名称、描述和参数名称将成为模型提示的一部分。  
 > LangChain 的 `@tool` **[装饰器](https://reference.langchain.com/python/langchain/tools/#langchain.tools.tool)** 会添加元数据，并通过 `ToolRuntime` 参数启用运行时注入
 
- 
-
 `ToolRuntime` 允许模型在调用工具时从上下文注入数据，该数据在agent调用时作为参数传入
 
 agent.invoke(  
@@ -146,4 +146,110 @@ agent.invoke(
     context=Context(user_id="1")  
 )
 
-&nbsp;
+### ** 1.2.3create_agent()使用及其参数
+
+
+| 参数名                | 类型                                            | 是否必填 | 默认值     | 作用                                                                                                                                                                                                                                |
+| ------------------ | --------------------------------------------- | ---- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`            | `str | BaseChatModel`                         | 是    | 无       | 指定 agent 使用的聊天模型。可以是模型字符串，如 `"openai:gpt-5.4"`，也可以直接传 `ChatOpenAI` 这类模型实例。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                        |
+| `tools`            | `Sequence[BaseTool | Callable | dict] | None` | 否    | `None`  | 工具列表。可传 LangChain Tool、普通函数，或工具定义字典。若为 `None` 或空列表，则 agent 只有模型节点，没有工具循环。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                         |
+| `system_prompt`    | `str | SystemMessage | None`                  | 否    | `None`  | 系统提示词。LangChain v1 中它是旧版 `prompt` 参数的重命名。可传字符串或 `SystemMessage`。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                  |
+| `middleware`       | `Sequence[AgentMiddleware]`                   | 否    | `()`    | 中间件列表。用于在 agent 执行过程中插入控制逻辑，例如动态 prompt、消息裁剪、工具拦截、容错、HITL 等。LangChain v1 很多高级能力都通过 middleware 实现。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain")) |
+| `response_format`  | `ResponseFormat | type | dict | None`         | 否    | `None`  | 配置结构化输出。可以传 `ToolStrategy`、`ProviderStrategy`、Pydantic 模型类或 schema 字典。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                            |
+| `state_schema`     | `type[AgentState] | None`                     | 否    | `None`  | 自定义 agent 状态结构。用于扩展默认 `AgentState`，例如增加 `user_id`、`preferences` 等字段。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                              |
+| `context_schema`   | `type | None`                                 | 否    | `None`  | 运行时上下文 schema。用于给 agent 注入依赖或上下文数据。LangChain v1 的迁移文档也提到，运行时上下文推荐走 `context`。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                     |
+| `checkpointer`     | `Checkpointer | None`                         | 否    | `None`  | 检查点持久化器，用于保存单线程/单会话状态，常用于短期记忆、对话记忆。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                               |
+| `store`            | `BaseStore | None`                            | 否    | `None`  | 跨线程持久化存储。适合多会话、多用户共享/长期数据保存。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                      |
+| `interrupt_before` | `list[str] | None`                            | 否    | `None`  | 在指定节点执行前中断。适合做用户确认、人审等。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                           |
+| `interrupt_after`  | `list[str] | None`                            | 否    | `None`  | 在指定节点执行后中断。适合在输出后插入额外处理。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                          |
+| `debug`            | `bool`                                        | 否    | `False` | 是否开启调试日志。开启后会输出更详细的节点执行、状态更新和流转信息。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                |
+| `name`             | `str | None`                                  | 否    | `None`  | 给编译后的 agent 图命名。嵌入到其他图里作为子图时很有用，尤其适合多 agent 系统。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                   |
+| `cache`            | `BaseCache | None`                            | 否    | `None`  | 为 graph execution 启用缓存。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                           |
+
+
+使用场景
+
+
+| 场景                                 | 常用参数                                                     |
+| ---------------------------------- | -------------------------------------------------------- |
+| 最简单的 agent                         | `model`、`tools`、`system_prompt`                          |
+| 需要结构化 JSON 输出                      | `response_format`                                        |
+| 需要会话记忆                             | `checkpointer`                                           |
+| 需要自定义状态字段                          | `state_schema`                                           |
+| 需要动态 prompt / 工具拦截 / 容错/根据文本长度选择模型 | `middleware`                                             |
+| 需要人工审批                             | `interrupt_before` / `interrupt_after` 或 HITL middleware |
+| 调试执行过程                             | `debug=True`                                             |
+
+
+### ** 1.2.4 invoke()使用
+
+注意不能在invoke中使用system_prompt
+
+
+| 参数名        | 类型                             | 是否必填 | 默认值    | 说明                              |
+| ---------- | ------------------------------ | ---- | ------ | ------------------------------- |
+| `input`    | `dict | Any`                   | ✅ 必填 | 无      | 输入数据。对于 agent，一般必须包含 `messages` |
+| `config`   | `RunnableConfig | dict | None` | ❌ 可选 | `None` | 运行时配置（线程ID、回调、标签等）              |
+| `**kwargs` | 任意                             | ❌ 可选 | -      | 透传参数（很少直接用）                     |
+
+
+### 带自定义 state（如果用了 state_schema）
+
+```
+agent.invoke({
+    "messages": [...],
+    "user_id": "123",
+    "preferences": {"lang": "zh"}
+})
+```
+
+👉 这些字段会进入 AgentState
+
+config参数
+
+```
+config = {
+    "configurable": {
+        "thread_id": "thread-1"
+    },
+    "tags": ["test"],
+    "metadata": {"source": "demo"}
+}
+```
+
+
+| 字段             | 类型        | 说明                              |
+| -------------- | --------- | ------------------------------- |
+| `configurable` | dict      | 传递运行时变量（最常用是 thread_id）用于记忆     |
+| `tags`         | list[str] | 打标签（用于 tracing / observability） |
+| `metadata`     | dict      | 附加元信息                           |
+| `callbacks`    | list      | 回调函数（日志、监控等）                    |
+| `run_name`     | str       | 本次运行名称                          |
+
+
+### !!! agent的执行流程
+
+
+```mermaid
+graph TD
+    A["agent.invoke(input, config)"] --> B["初始化 State<br/>写入 messages / 自定义状态"]
+    B --> C["进入 LangGraph Runtime"]
+    C --> D["Model Node<br/>调用 LLM + 可用 tools + system_prompt"]
+    D --> E{"模型是否返回 tool_calls?"}
+
+    E -- 否 --> F["生成最终 assistant 消息"]
+    F --> G["结束并返回完整 State"]
+
+    E -- 是 --> H["Tool Node<br/>执行一个或多个工具"]
+    H --> I["把 tool 结果写回 messages / state"]
+    I --> J{"是否中断或需人工审批?"}
+
+    J -- 是 --> K["interrupt_before / interrupt_after<br/>或 HITL 暂停"]
+    K --> L["恢复执行"]
+    L --> D
+
+    J -- 否 --> D
+```
+
+
+invoke→LLM→tool call→(interrupt)→LLM→…→输出
