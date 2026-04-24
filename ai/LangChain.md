@@ -149,22 +149,22 @@ agent.invoke(
 ### ** 1.2.3create_agent()使用及其参数
 
 
-| 参数名                | 类型                                            | 是否必填 | 默认值     | 作用                                                                                                                                                                                                                                |
-| ------------------ | --------------------------------------------- | ---- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `model`            | `str | BaseChatModel`                         | 是    | 无       | 指定 agent 使用的聊天模型。可以是模型字符串，如 `"openai:gpt-5.4"`，也可以直接传 `ChatOpenAI` 这类模型实例。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                        |
-| `tools`            | `Sequence[BaseTool | Callable | dict] | None` | 否    | `None`  | 工具列表。可传 LangChain Tool、普通函数，或工具定义字典。若为 `None` 或空列表，则 agent 只有模型节点，没有工具循环。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                         |
-| `system_prompt`    | `str | SystemMessage | None`                  | 否    | `None`  | 系统提示词。LangChain v1 中它是旧版 `prompt` 参数的重命名。可传字符串或 `SystemMessage`。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                  |
-| `middleware`       | `Sequence[AgentMiddleware]`                   | 否    | `()`    | 中间件列表。用于在 agent 执行过程中插入控制逻辑，例如动态 prompt、消息裁剪、工具拦截、容错、HITL 等。LangChain v1 很多高级能力都通过 middleware 实现。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain")) |
-| `response_format`  | `ResponseFormat | type | dict | None`         | 否    | `None`  | 配置结构化输出。可以传 `ToolStrategy`、`ProviderStrategy`、Pydantic 模型类或 schema 字典。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                            |
-| `state_schema`     | `type[AgentState] | None`                     | 否    | `None`  | 自定义 agent 状态结构。用于扩展默认 `AgentState`，例如增加 `user_id`、`preferences` 等字段。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                              |
-| `context_schema`   | `type | None`                                 | 否    | `None`  | 运行时上下文 schema。用于给 agent 注入依赖或上下文数据。LangChain v1 的迁移文档也提到，运行时上下文推荐走 `context`。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                     |
-| `checkpointer`     | `Checkpointer | None`                         | 否    | `None`  | 检查点持久化器，用于保存单线程/单会话状态，常用于短期记忆、对话记忆。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                               |
-| `store`            | `BaseStore | None`                            | 否    | `None`  | 跨线程持久化存储。适合多会话、多用户共享/长期数据保存。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                      |
-| `interrupt_before` | `list[str] | None`                            | 否    | `None`  | 在指定节点执行前中断。适合做用户确认、人审等。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                           |
-| `interrupt_after`  | `list[str] | None`                            | 否    | `None`  | 在指定节点执行后中断。适合在输出后插入额外处理。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                          |
-| `debug`            | `bool`                                        | 否    | `False` | 是否开启调试日志。开启后会输出更详细的节点执行、状态更新和流转信息。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                |
-| `name`             | `str | None`                                  | 否    | `None`  | 给编译后的 agent 图命名。嵌入到其他图里作为子图时很有用，尤其适合多 agent 系统。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                   |
-| `cache`            | `BaseCache | None`                            | 否    | `None`  | 为 graph execution 启用缓存。([reference.langchain.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com "agents | langchain"))                                                                           |
+| 参数名                | 类型                          | 是否必填           | 默认值     | 作用                                                                                                                                                                                                                                                                                                   |
+| ------------------ | --------------------------- | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`            | `str                        | BaseChatModel` | 是       | 无                                                                                                                                                                                                                                                                                                    |
+| `tools`            | `Sequence[BaseTool          | Callable       | dict]   | None`                                                                                                                                                                                                                                                                                                |
+| `system_prompt`    | `str                        | SystemMessage  | None`   | 否                                                                                                                                                                                                                                                                                                    |
+| `middleware`       | `Sequence[AgentMiddleware]` | 否              | `()`    | 中间件列表。用于在 agent 执行过程中插入控制逻辑，例如动态 prompt、消息裁剪、工具拦截、容错、HITL 等。LangChain v1 很多高级能力都通过 middleware 实现。([reference.langchain.com]([https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com) "agents |
+| `response_format`  | `ResponseFormat             | type           | dict    | None`                                                                                                                                                                                                                                                                                                |
+| `state_schema`     | `type[AgentState]           | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `context_schema`   | `type                       | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `checkpointer`     | `Checkpointer               | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `store`            | `BaseStore                  | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `interrupt_before` | `list[str]                  | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `interrupt_after`  | `list[str]                  | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `debug`            | `bool`                      | 否              | `False` | 是否开启调试日志。开启后会输出更详细的节点执行、状态更新和流转信息。([reference.langchain.com]([https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com](https://reference.langchain.com/python/langchain/agents?utm_source=chatgpt.com) "agents                                                                |
+| `name`             | `str                        | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
+| `cache`            | `BaseCache                  | None`          | 否       | `None`                                                                                                                                                                                                                                                                                               |
 
 
 使用场景
@@ -366,7 +366,9 @@ LangChain中的Message（消息）是构建聊天模型（Chat Models）对话�
 
 **当然，要求模型要支持多模态**
 
-           详见[Messages - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/messages) 的多模态，不同数据格式要看各个官方文档
+```
+       详见[Messages - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/messages) 的多模态，不同数据格式要看各个官方文档
+```
 
 ```
 messages = [
@@ -387,7 +389,7 @@ messages = [
 ```
 
 
-|                         |          |                                                          |
+|                    |     |                                                     |
 | ----------------------- | -------- | -------------------------------------------------------- |
 | **消息类型 (Message Type)** | **角色定位** | **核心作用与说明**                                              |
 | **SystemMessage**       | 导演/规则制定者 | 提供背景上下文、设定AI的人设或工作规则（如：“你是一个资深翻译官”）。通常放在消息列表的最开头。        |
@@ -468,5 +470,276 @@ try:
 ```
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/56d66115-2256-4c13-a322-7cb21293de9a.png)这里是传在线url图片，若要查看本地图片，则需要先把本地图片转化为base64的格式，再按官方文档格式上传
+
+# 4.提示词
+
+prompt是信息本身，message是信息载体
+
+
+| 维度     | system prompt       | system message    |
+| ------ | ------------------- | ----------------- |
+| 本质     | 一段文本（指令内容）          | 一种消息类型（结构）        |
+| 作用     | 定义模型行为              | 在对话中承载 prompt     |
+| 是否独立存在 | ❌ 不能单独用             | ✅ API 中必须用        |
+| 出现位置   | message 的 content 中 | message 的 role 字段 |
+| 类比     | “命令内容”              | “装命令的信封”          |
+
+
+### 在 LangChain 中：
+
+```
+from langchain.schema import SystemMessage
+
+msg = SystemMessage(
+    content="你是一个Python专家"
+)
+```
+
+- `SystemMessage` → system message  
+- `"你是一个Python专家"` → system prompt
+
+## 4.1提示词工程
+
+## Prompt 的基本结构
+
+一个高质量 prompt 通常包含 4 个核心部分：
+
+### 1️⃣ 角色（Role）
+
+告诉模型“你是谁”
+
+```
+你是一个资深后端工程师
+```
+
+---
+
+### 2️⃣ 任务（Task）
+
+明确要干什么
+
+```
+请解释什么是递归下降语法分析
+```
+
+---
+
+### 3️⃣ 约束（Constraints）
+
+限制输出方式
+
+```
+要求：
+- 使用简单语言
+- 不超过200字
+```
+
+---
+
+### 4️⃣ 输出格式（Format）
+
+规定结果长什么样
+
+```
+请按如下格式输出：
+定义：
+优点：
+缺点：
+```
+
+还有**输出示例**
+
+## 4.2常见 Prompt 技巧（非常关键）
+
+### 1️⃣ Few-shot（示例驱动）
+
+给模型“样例”，它会模仿
+
+```
+输入：1+1
+输出：2
+
+输入：2+2
+输出：4
+
+输入：3+3
+输出：
+```
+
+👉 模型会自动继续模式
+
+---
+
+### 2️⃣ Chain-of-Thought（思维链）
+
+让模型“分步骤思考”
+
+```
+请一步一步推理并给出答案
+```
+
+👉 对数学、逻辑题非常有效
+
+---
+
+### 3️⃣ 明确格式（结构化输出）
+
+```
+请用JSON格式输出：
+{
+  "定义": "",
+  "示例": ""
+}
+```
+
+👉 在工程里非常重要（方便解析）
+
+---
+
+### 4️⃣ 约束 + 负面提示
+
+```
+不要编造信息，如果不确定请说明
+```
+
+👉 可以减少“幻觉”
+
+# 5.Pydantic 模型
+
+👉 **Pydantic 模型 = 带类型校验和自动转换的 Python 类数据结构定义工具**
+
+核心能力是：
+
+- 数据校验（Validation）
+- 类型转换（Parsing）
+- 数据序列化（Serialization）
+
+```
+from pydantic import BaseModel
+
+class User(BaseModel):
+    name: str
+    age: int
+使用：
+user = User(name="Tom", age="18")
+print(user)
+```
+
+age会被自动转化为int类型，原本是string
+
+### 5.1增强校验
+
+```
+from pydantic import BaseModel, Field
+
+class User(BaseModel):
+    name: str = Field(min_length=2)
+    age: int = Field(gt=0, lt=120)
+```
+
+👉 约束：  
+name 至少 2 个字符  
+age 在 1~119
+
+## 5.2用例（tool）
+
+```
+from pydantic import BaseModel
+from langchain.tools import tool
+
+class WeatherInput(BaseModel):
+    city: str
+
+@tool(args_schema=WeatherInput)
+def get_weather(city: str):
+    """查询天气"""
+    return f"{city} 晴天"
+```
+
+👉 作用：
+
+
+| 部分           | 作用                   |
+| ------------ | -------------------- |
+| WeatherInput | 定义参数结构               |
+| args_schema  | 告诉 LLM 参数长什么样        |
+| Tool         | 自动生成 function schema |
+
+
+## 5.3工程中的真实作用
+
+### 1️⃣ 接口层（API 入参校验）
+
+类似 Spring Boot 的 RequestBody
+
+---
+
+### 2️⃣ 配置管理
+
+读取 `.env` / JSON 配置
+
+---
+
+### 3️⃣ LLM 工程
+
+- Tool 参数定义
+- 输出结构约束（Structured Output）
+
+# 6.工具
+
+在底层，**工具是可调用的函数（本质）**，输入和输出明确，传递给[聊天模式](https://docs.langchain.com/oss/python/langchain/models). 模型根据对话上下文决定何时调用工具，以及提供哪些输入论证。对应的是tool call（），模型在判断需要调用时，会执行该函数，将参数（需要的变量，要调用的工具）封装在tool call字段中。
+
+```
+{
+  "tool_call": {
+    "name": "get_weather",
+    "arguments": {"city": "北京"}
+  }
+}
+```
+
+## 6.1创建工具
+
+创建工具最简单的方法是使用`@tool`装饰器。默认情况下，函数的文档字符串会成为工具的描述，帮助模型了解何时使用：
+
+默认情况下，工具名称来源于函数名，可使用@tool("web_search"，description=（docstring内容，挑一个地方写）)定义工具名
+
+```
+from langchain.tools import tool
+
+@tool
+def search_database(query: str, limit: int = 10) -> str:
+    """Search the customer database for records matching the query.
+
+    Args:
+        query: Search terms to look for
+        limit: Maximum number of results to return
+    """
+    return f"Found {limit} results for '{query}'"
+
+```
+
+其中，""" """为docstring，是**必不可少**的，用于让LLM模型了解工具，帮助模型决定什么时候调用工具  
+
+
+## 6.2类比理解
+
+类比后端
+
+
+| LangChain | 后端         |
+| --------- | ---------- |
+| Tool      | API        |
+| Agent     | Controller |
+| LLM       | 调度器        |
+
+
+它与普通函数不同
+
+Tool：
+
+- 有语义描述（docstring）
+- 有结构化参数（Pydantic）
+- 可被 LLM 自动选择（tool call）
 
 &nbsp;
