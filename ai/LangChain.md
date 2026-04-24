@@ -364,7 +364,9 @@ LangChain中的Message（消息）是构建聊天模型（Chat Models）对话�
 
 **content属性不一定传的是字符串，还能用来传文件，称为多模态消息**
 
-           详见[Messages - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/messages) 的多模态，格式要看各个官方文档
+**当然，要求模型要支持多模态**
+
+           详见[Messages - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/messages) 的多模态，不同数据格式要看各个官方文档
 
 ```
 messages = [
@@ -465,6 +467,6 @@ try:
     )
 ```
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/56d66115-2256-4c13-a322-7cb21293de9a.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/56d66115-2256-4c13-a322-7cb21293de9a.png)这里是传在线url图片，若要查看本地图片，则需要先把本地图片转化为base64的格式，再按官方文档格式上传
 
 &nbsp;
