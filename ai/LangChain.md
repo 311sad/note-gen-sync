@@ -181,17 +181,73 @@ agent.invoke(
 | 调试执行过程                             | `debug=True`                                             |
 
 
-### ** 1.2.4 invoke()使用
+### ** 1.2.4 invoke(),stream()使用
+
+前者是阻塞式调用,后者是流式调用,区别在于返回消息的方式不同
+
+stream**多了一个**stream_mode参数
 
 注意不能在invoke中使用system_prompt
 
 
-| 参数名        | 类型                             | 是否必填 | 默认值    | 说明                              |
-| ---------- | ------------------------------ | ---- | ------ | ------------------------------- |
-| `input`    | `dict | Any`                   | ✅ 必填 | 无      | 输入数据。对于 agent，一般必须包含 `messages` |
-| `config`   | `RunnableConfig | dict | None` | ❌ 可选 | `None` | 运行时配置（线程ID、回调、标签等）              |
-| `**kwargs` | 任意                             | ❌ 可选 | -      | 透传参数（很少直接用）                     |
+| 参数名        | 类型              | 是否必填 | 默认值   | 说明          |
+| ---------- | --------------- | ---- | ----- | ----------- |
+| `input`    | `dict           | Any` | ✅ 必填  | 无           |
+| `config`   | `RunnableConfig | dict | None` | ❌ 可选        |
+| `**kwargs` | 任意              | ❌ 可选 | -     | 透传参数（很少直接用） |
 
+
+## 常见 stream_mode
+
+### 1）`values`（推荐）
+
+👉 只返回最终输出流（最像聊天）
+
+```
+for chunk in agent.stream(
+    {"input": "讲个笑话"},
+    stream_mode="values"
+):
+    print(chunk["output"], end="")
+```
+
+---
+
+### 2）`updates`
+
+👉 返回 Agent 每一步状态（调试用）
+
+```
+for chunk in agent.stream(
+    {"input": "计算 12 * 35"},
+    stream_mode="updates"
+):
+    print(chunk)
+```
+
+输出类似：
+
+```
+{
+  "actions": [...],
+  "observations": [...],
+  "output": "420"
+}
+```
+
+---
+
+### 3）`messages`
+
+👉 返回 token 级别（最细粒度）
+
+```
+for chunk in agent.stream(
+    {"input": "介绍AI"},
+    stream_mode="messages"
+):
+    print(chunk)
+```
 
 ### 带自定义 state（如果用了 state_schema）
 
@@ -253,3 +309,52 @@ graph TD
 
 
 invoke→LLM→tool call→(interrupt)→LLM→…→输出
+
+# 2.模型
+
+## 2.1初始化
+
+1. 引入依赖 pip install -U langchain
+2. 配置环境变量（api key）
+3. 初始化模型（1.x新版可以使用langchain。chat.models包可以不用导入各模型开发商专用的包,阿里云不适配该包）
+
+## 2.2调用
+
+### 2.2.1阻塞式调用
+
+使用invoke(),会在回答全部生成时才返回
+
+### 2.2.2流式调用
+
+使用stream() ,模型生成回答有多少返回多少
+
+```
+for chunk in llm.stream(user_input):
+    # chunk 是 AIMessageChunk 对象，直接访问 content
+    if hasattr(chunk, 'content'):
+        print(chunk.content, end="", flush=True)
+```
+
+在agent中的调用
+
+```
+result1 = agent.stream(
+    {
+        "messages": [{"role": "user", "content": user_input}],
+        "user_id": "u123",
+        "preferences": {"lang": "zh"}
+    },
+{"configurable": {"thread_id": "thread-1"}},
+    stream_mode="messages"
+)
+
+for chunk,metadata in result1:
+        print(chunk.content, end="", flush=True)
+        print(metadata)
+```
+
+## !!!在agent中的调用比在大模型的调用多了一段messages(必要)还有其他属性,流式调用还多了一个stream_mode(必要),流式调用的输出方式也不同
+
+&nbsp;
+
+&nbsp;
