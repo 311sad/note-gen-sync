@@ -447,6 +447,8 @@ HumanMessage在传参数时可以不写content，使用位置参数自动识别�
 
 使用qwen3.5-plus多模态模型
 
+！！！在找图片的过程中，网上直接复制的图像连接是略缩图连接，需要进行一次解码才能得到图片的直达URL，解码主要看略缩图URL的查询参数url后的内容
+
 ```
 try:
     message = HumanMessage([
