@@ -1275,4 +1275,155 @@ tools = load_tools(["serpapi", "llm-math"])
 
 &nbsp;
 
+# 7. 记忆(Memory)
+
+记忆分为短期记忆与长期记忆,二者的区别在于作用域而不在于时间长短
+
+> 短期记忆是“**当前对话上下文**”，长期记忆是“**可检索的外部知识**”，两者最终都会被拼进 prompt，但**获取方式**完全不同
+
+## 短期记忆:当前对话的上下文
+
+## 长期记忆:跨对话作用,可持久化的知识/信息（数据库 / 向量库）
+
+
+| 维度       | 短期记忆（Short-term） | 长期记忆（Long-term） |
+| -------- | ---------------- | --------------- |
+| 本质       | prompt 上下文       | 外部存储            |
+| 存储位置     | 内存 / state       | DB / 向量库        |
+| 生命周期     | 会话级              | 跨会话             |
+| 是否参与每次推理 | ✅ 一定参与           | ❌ 按需检索          |
+| 数据规模     | 小（受 token 限制）    | 大（可无限扩展）        |
+| 实现方式     | messages         | RAG / DB        |
+
+
+关键区别：
+
+- 短期记忆：**直接带上**
+- 长期记忆：**先找再带上**
+
+## 7.1短期记忆
+
+[详见Short-term memory - Docs by LangChain](https://docs.langchain.com/oss/python/langchain/short-term-memory)
+
+### 7.1.1简单调用
+
+导包→create时设定checkpointer=InMemorySaver()→会话invoke时带上"configurable": {"thread_id": "user_001"},属性,用来标识区分会话
+
+```
+from langchain.agents import create_agent
+from langgraph.checkpoint.memory import InMemorySaver
+
+def get_weather(city: str) -> str:
+    """查询城市天气"""
+    return f"{city} 今天晴天"
+
+agent = create_agent(
+    model="gpt-4o-mini",
+    tools=[get_weather],
+    checkpointer=InMemorySaver()
+)
+```
+
+==checkpoint本质上存的是过去会话的message==
+
+### 7.1.2 生产环境不要用InMemorySaver()
+
+`InMemorySaver` 只适合本地测试。服务一重启，记忆就没了。
+
+而且它是存储在内存中的,容易导致**内存溢出**问题
+
+生产环境建议用数据库型 checkpointer，比如 PostgreSQL。官方也建议生产中使用数据库-backed checkpointer。
+
+需要安装langgraph.checkpoint.postgres包
+
+概念上类似：
+
+```
+from langchain.agents import create_agent
+
+from langgraph.checkpoint.postgres import PostgresSaver  
+
+
+DB_URI = "postgresql://postgres:postgres@localhost:5442/postgres?sslmode=disable"
+with PostgresSaver.from_conn_string(DB_URI) as checkpointer:
+    checkpointer.setup() # auto create tables in PostgreSQL
+    agent = create_agent(
+        "gpt-5.4",
+        tools=[get_user_info],
+        checkpointer=checkpointer,
+    )
+```
+
+## 7.1.3 短期记忆的核心流程
+
+```
+用户输入
+   ↓
+根据 thread_id 读取历史 messages
+   ↓
+Agent 推理 / 调工具
+   ↓
+生成回复
+   ↓
+把新 messages 保存回 checkpointer
+```
+
+本质上是prompt的拼接
+
+## 必须注意：短期记忆会越来越长
+
+长对话会带来三个问题：
+
+```
+1. token 超限
+2. 成本变高
+3. 模型被旧信息干扰
+```
+
+官方文档也明确提到，长对话历史可能超出上下文窗口，即使没超出，也会让模型响应更慢、成本更高，并可能被陈旧信息干扰。
+
+常见处理方式：
+
+```
+最近消息保留：只保留最近 N 轮
+摘要压缩：把旧消息总结成 summary
+删除无用消息：过滤工具日志、重复内容
+```
+
+## 7.1.4 定制代理内存
+
+默认情况下，代理使用`AgentState`管理短期记忆，特别是通过密钥记录对话历史。`messages`你可以延长`AgentState`以添加额外字段。自定义状态模式传递给`create_agent`使用`state_schema`参数。
+
+```
+AgentState存message,拓展后可存其他字段
+```
+
+```
+from langchain.agents import create_agent, AgentState
+from langgraph.checkpoint.memory import InMemorySaver
+
+
+class CustomAgentState(AgentState):
+    user_id: str
+    preferences: dict
+
+agent = create_agent(
+    "gpt-5.4",
+    tools=[get_user_info],
+    state_schema=CustomAgentState,
+    checkpointer=InMemorySaver(),
+)
+
+# Custom state can be passed in invoke
+result = agent.invoke(
+    {
+        "messages": [{"role": "user", "content": "Hello"}],
+        "user_id": "user_123",
+        "preferences": {"theme": "dark"}
+    },
+    {"configurable": {"thread_id": "1"}})
+```
+
+### 7.1.5 记忆管理策略
+
 &nbsp;
