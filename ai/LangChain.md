@@ -1426,4 +1426,215 @@ result = agent.invoke(
 
 ### 7.1.5 记忆管理策略
 
+控制messages长度
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/77481fdb-c189-4379-a47e-3d69b85cb82f.png)1️⃣ 窗口裁剪（Window）
+
+👉 **只保留最近 N 轮**
+
+**记忆不完整,有记忆丢失的风险**
+
+### 适用
+
+- 聊天机器人
+- 实时对话
+
+### 使用
+
+&nbsp;
+
+```
+from langchain.messages import RemoveMessage
+from langgraph.graph.message import REMOVE_ALL_MESSAGES
+from langgraph.checkpoint.memory import InMemorySaver
+from langchain.agents import create_agent, AgentState
+from langchain.agents.middleware import before_model
+from langgraph.runtime import Runtime
+from langchain_core.runnables import RunnableConfig
+from typing import Any
+
+
+@before_model
+def trim_messages(state: AgentState, runtime: Runtime) -> dict[str, Any] | None:
+    """Keep only the last few messages to fit context window."""
+    messages = state["messages"]
+
+    if len(messages) <= 3:
+        return None  # No changes needed
+
+    first_msg = messages[0]
+    recent_messages = messages[-3:] if len(messages) % 2 == 0 else messages[-4:]
+    new_messages = [first_msg] + recent_messages
+
+    return {
+        "messages": [
+            RemoveMessage(id=REMOVE_ALL_MESSAGES),
+            *new_messages
+        ]
+    }
+
+agent = create_agent(
+    your_model_here,
+    tools=your_tools_here,
+    middleware=[trim_messages],
+    checkpointer=InMemorySaver(),
+)
+
+config: RunnableConfig = {"configurable": {"thread_id": "1"}}
+
+agent.invoke({"messages": "hi, my name is bob"}, config)
+agent.invoke({"messages": "write a short poem about cats"}, config)
+agent.invoke({"messages": "now do the same but for dogs"}, config)
+final_response = agent.invoke({"messages": "what's my name?"}, config)
+
+final_response["messages"][-1].pretty_print()
+"""
+================================== Ai Message ==================================
+
+Your name is Bob. You told me that earlier.
+If you'd like me to call you a nickname or use a different name, just say the word.
+"""
+```
+
+### 使用案例
+
+```
+messages = [
+    {"role": "user", "content": "你好"},
+    {"role": "assistant", "content": "你好"},
+    {"role": "user", "content": "我在学Java"},
+    {"role": "assistant", "content": "不错"},
+    {"role": "user", "content": "帮我写接口"},
+]
+
+messages = trim_window(messages, k=3)
+```
+
+👉 最终只保留最后3条
+
+---
+
+## 2️⃣ Token 限制（Token Budget）
+
+👉 **按 token 数量裁剪，而不是条数**
+
+### 适用
+
+-   
+长文本场景  
+
+-   
+多语言（长度不均）  
+
+
+### 示例（简化版）
+
+```
+def trim_by_tokens(messages, max_chars=500):
+    total = 0
+    result = []
+    for msg in reversed(messages):
+        total += len(msg["content"])
+        if total > max_chars:
+            break
+        result.insert(0, msg)
+    return result
+```
+
+### 使用案例
+
+```
+messages = trim_by_tokens(messages, max_chars=200)
+```
+
+👉 控制“输入大小”，防止 token 爆
+
+---
+
+## 3️⃣ 摘要压缩（Summary）
+
+👉 **把旧对话压缩成一句话/一段话**
+
+**最优**
+
+### 适用
+
+-   
+长对话  
+
+-   
+多轮任务  
+
+
+---
+
+### 示例
+
+```
+def summarize(old_messages):
+    # 实际应调用 LLM，这里简化
+    return "用户正在学习Java后端开发，并在写接口代码"
+```
+
+---
+
+### 使用案例
+
+```
+summary = summarize(messages[:-3])
+
+new_messages = [
+    {"role": "system", "content": f"历史摘要：{summary}"}
+] + messages[-3:]
+```
+
+---
+
+👉 最终结构：
+
+```
+摘要（长期）
++ 最近消息（短期）
+```
+
+---
+
+## 4️⃣ 内容过滤（Filtering）
+
+👉 **删除无价值信息**
+
+**有无法回滚的风险**
+
+### 应删除：
+
+-   
+Tool 中间结果  
+
+-   
+debug日志  
+
+-   
+重复内容  
+
+
+---
+
+### 示例
+
+```
+def filter_messages(messages):
+    return [
+        m for m in messages
+        if "debug" not in m["content"]
+    ]
+```
+
+---
+
+### 使用案例
+
+```
+messages = filter_messages(messages)
+```
+
 &nbsp;
