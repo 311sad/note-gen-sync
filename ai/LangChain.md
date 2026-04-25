@@ -668,22 +668,160 @@ def get_weather(city: str):
 
 ## 5.3工程中的真实作用
 
-### 1️⃣ 接口层（API 入参校验）
+### 1️⃣ Optional（可选字段）
 
-类似 Spring Boot 的 RequestBody
+默认值是必要的
+
+```
+from typing import Optional
+
+class User(BaseModel):
+    name: str
+    email: Optional[str] = None
+```
 
 ---
 
-### 2️⃣ 配置管理
+## 2️⃣ 默认值
 
-读取 `.env` / JSON 配置
+```
+age: int = 18
+```
 
 ---
 
-### 3️⃣ LLM 工程
+## 3️⃣ 别名（alias）
 
-- Tool 参数定义
-- 输出结构约束（Structured Output）
+```
+class User(BaseModel):
+    user_name: str = Field(alias="userName")
+```
+
+👉 支持前端 JSON：
+
+```
+{
+  "userName": "Tom"
+}
+```
+
+---
+
+## 4️⃣ 嵌套模型（很常用）
+
+```
+class Address(BaseModel):
+    city: str
+
+class User(BaseModel):
+    name: str
+    address: Address
+```
+
+---
+
+## 5️⃣ 列表类型
+
+```
+from typing import List
+
+class User(BaseModel):
+    tags: List[str]
+```
+
+---
+
+## 6️⃣ 自定义校验（高级）
+
+### v1 写法：
+
+```
+from pydantic import validator
+
+class User(BaseModel):
+    age: int
+
+    @validator("age")
+    def check_age(cls, v):
+        if v < 0:
+            raise ValueError("年龄不能为负")
+        return v
+```
+
+---
+
+### v2 推荐写法：
+
+```
+from pydantic import field_validator
+
+class User(BaseModel):
+    age: int
+
+    @field_validator("age")
+    def check_age(cls, v):
+        if v < 0:
+            raise ValueError("年龄不能为负")
+        return v
+```
+
+---
+
+## 7️⃣ 模型配置（Config）
+
+```
+class User(BaseModel):
+    name: str
+
+    class Config:
+        extra = "forbid"  # 禁止多余字段
+```
+
+👉 防止前端乱传字段（很实用）
+
+---
+
+## 8️⃣ ORM 模式（对接数据库）
+
+```
+class Config:
+    from_attributes = True  # v2
+```
+
+👉 可以直接解析 ORM 对象
+
+# 5.4常见类
+
+### 5.4.1 BaseModel（定结构）
+
+> **BaseModel = 数据模型基类（负责解析 + 校验 + 转换）**
+
+能自动类型转化，自动校验，支持dict/json与对象的相互转化
+
+### 5.4.2 Field（定规则）
+
+> **Field = 给字段增加“元信息 + 校验规则”**
+
+用例：
+
+```
+from pydantic import BaseModel, Field
+
+class User(BaseModel):
+    name: str = Field(..., min_length=2, max_length=10)
+    age: int = Field(gt=0, lt=120)
+```
+
+
+| 参数            | 作用                            |
+| ------------- | ----------------------------- |
+| `...`         | 必填字段（类似 @NotNull）             |
+| `default`     | 默认值（不能与…同时用）                  |
+| `gt / lt`     | 大于 / 小于                       |
+| `min_length`  | 字符串最小长度                       |
+| `description` | 描述（给 LLM 用，**影响 tool 调用准确率**） |
+| alias         | 别名                            |
+
 
 # 6.工具
 
@@ -721,7 +859,6 @@ def search_database(query: str, limit: int = 10) -> str:
 
 其中，""" """为docstring，是**必不可少**的，用于让LLM模型了解工具，帮助模型决定什么时候调用工具  
 
-
 ## 6.2类比理解
 
 类比后端
@@ -741,5 +878,33 @@ Tool：
 - 有语义描述（docstring）
 - 有结构化参数（Pydantic）
 - 可被 LLM 自动选择（tool call）
+
+## 6.3使用Pydantic模型创建
+
+```
+from pydantic import BaseModel, Field
+from typing import Literal
+
+class WeatherInput(BaseModel):
+    """Input for weather queries."""
+    location: str = Field(description="City name or coordinates")
+    units: Literal["celsius", "fahrenheit"] = Field(
+        default="celsius",
+        description="Temperature unit preference"
+    )
+    include_forecast: bool = Field(
+        default=False,
+        description="Include 5-day forecast"
+    )
+
+@tool(args_schema=WeatherInput)
+def get_weather(location: str, units: str = "celsius", include_forecast: bool = False) -> str:
+    """Get current weather and optional forecast."""
+    temp = 22 if units == "celsius" else 72
+    result = f"Current weather in {location}: {temp} degrees {units[0].upper()}"
+    if include_forecast:
+        result += "\nNext 5 days: Sunny"
+    return result
+```
 
 &nbsp;
