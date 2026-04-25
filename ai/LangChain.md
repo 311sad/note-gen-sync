@@ -907,4 +907,372 @@ def get_weather(location: str, units: str = "celsius", include_forecast: bool = 
     return result
 ```
 
+## !!! 6.4 预定义工具
+
+在 LangChain 中，“预定义工具（built-in tools）”指的是：
+👉 框架**已经帮你封装好**的、可以直接拿来用的 Tool（无需自己实现函数逻辑）
+
+这些工具本质上已经帮你做了：
+
+- 参数 schema 定义（通常基于 Pydantic）
+- description（提示 LLM 如何使用）
+- 实际执行逻辑（API / 本地调用）
+
+---
+
+# 一、LangChain 常见预定义工具分类
+
+我按**工程用途**帮你分一下（比官方文档更清晰）
+
+---
+
+## 1️⃣ 搜索类工具（最常用）
+
+### 🌐 SerpAPI / 搜索引擎
+
+```python
+from langchain.tools import SerpAPIWrapper
+```
+
+👉 用途：
+
+- 搜索互联网信息
+- 类似 Google
+
+---
+
+### 🌐 DuckDuckGo
+
+```python
+from langchain.tools import DuckDuckGoSearchRun
+```
+
+👉 特点：
+
+- 免费
+- 不需要 API Key
+
+以自定义工具的形式调用
+
+```
+@tool
+def duckduckgo_search(query: str) -> str:
+    """
+    Search for information on the internet using DuckDuckGo.
+
+    Use this tool when you need to find real-time information,
+    news, or facts that you don't know.
+
+    Args:
+        query: The search query string
+
+    Returns:
+        Search results as a text string
+    """
+    try:
+        search = DuckDuckGoSearchRun()
+        return search.invoke(query)
+    except Exception as e:
+        return f"Search error: {str(e)}"
+```
+
+---
+
+📌 工程经验：
+
+> 搜索类 Tool 通常是 Agent 的“基础能力”，没有它基本做不了开放问答
+
+---
+
+## 2️⃣ 代码执行类工具
+
+### 🐍 Python REPL
+
+```python
+from langchain.tools import PythonREPLTool
+```
+
+👉 能力：
+
+- 执行 Python 代码
+- 做计算 / 数据处理
+
+---
+
+📌 示例：
+
+```python
+agent.invoke("计算 123 * 456")
+```
+
+👉 实际流程：
+
+- LLM 生成 Python 代码
+- Tool 执行
+- 返回结果
+
+---
+
+📌 类比：
+
+> PythonREPLTool ≈ “远程代码执行引擎”
+
+---
+
+## 3️⃣ HTTP / API 调用工具
+
+### 🔗 Requests 工具
+
+```python
+from langchain.tools import RequestsGetTool
+```
+
+👉 用途：
+
+- 调 REST API
+- 抓取网页数据
+
+---
+
+📌 示例：
+
+```python
+agent.invoke("获取 https://api.example.com 的数据")
+```
+
+---
+
+## 4️⃣ 文件系统工具
+
+```python
+from langchain.tools import (
+    ReadFileTool,
+    WriteFileTool,
+    ListDirectoryTool
+)
+```
+
+---
+
+👉 能力：
+
+
+| 工具                | 作用   |
+| ----------------- | ---- |
+| ReadFileTool      | 读取文件 |
+| WriteFileTool     | 写文件  |
+| ListDirectoryTool | 查看目录 |
+
+
+---
+
+📌 使用场景：
+
+- 自动生成代码文件
+- Agent 操作本地项目
+
+---
+
+## 5️⃣ 数据库工具
+
+### 🗄 SQL Database Tool
+
+```python
+from langchain.tools.sql_database import QuerySQLDataBaseTool
+```
+
+👉 能力：
+
+- 自动生成 SQL
+- 查询数据库
+
+---
+
+📌 工程理解：
+
+> LLM → 生成 SQL → Tool 执行 → 返回结果
+
+---
+
+## 6️⃣ Shell 工具（高权限）
+
+```python
+from langchain.tools import ShellTool
+```
+
+👉 能力：
+
+- 执行 Linux 命令
+
+⚠️ 风险极高（生产慎用）
+
+---
+
+## 7️⃣ 时间 / 数学工具
+
+### ⏰ 时间工具
+
+```python
+from langchain.tools import TimeTool
+```
+
+---
+
+### ➗ 数学工具
+
+```python
+from langchain.tools import Calculator
+```
+
+👉 用于：
+
+- 精确计算（避免 LLM 算错）
+
+---
+
+## 8️⃣ 结构化工具（推荐重点掌握）
+
+### StructuredTool
+
+```python
+from langchain.tools import StructuredTool
+```
+
+👉 特点：
+
+- 基于 Pydantic
+- 参数更严谨
+- 更适合生产
+
+---
+
+📌 示例：
+
+```python
+tool = StructuredTool.from_function(func)
+```
+
+---
+
+# 二、如何加载预定义工具？
+
+LangChain 提供统一入口：
+
+```python
+from langchain.agents import load_tools
+
+tools = load_tools(["serpapi", "llm-math"])
+```
+
+---
+
+👉 常见名称：
+
+
+| 名称          | 对应工具     |
+| ----------- | -------- |
+| serpapi     | 搜索       |
+| llm-math    | 数学计算     |
+| python_repl | Python执行 |
+
+
+---
+
+# 三、预定义工具 vs 自定义工具
+
+
+| 对比   | 预定义工具 | 自定义工具 |
+| ---- | ----- | ----- |
+| 开发成本 | 低     | 高     |
+| 灵活性  | 一般    | 高     |
+| 控制能力 | 弱     | 强     |
+| 推荐场景 | 快速验证  | 生产系统  |
+
+
+---
+
+# 四、你必须知道的工程经验（重点）
+
+---
+
+## ⚠️ 1. Tool 不在多，在“准”
+
+👉 太多工具：
+
+- LLM 不知道选哪个
+- 调用错误率上升
+
+建议：
+👉 控制在 **3~8 个核心工具**
+
+---
+
+## ⚠️ 2. 搜索 + 计算 = 基础组合
+
+```text
+搜索工具 + PythonREPLTool
+```
+
+👉 这是最常见的 Agent 配置
+
+---
+
+## ⚠️ 3. Tool 描述决定效果
+
+即使是预定义工具：
+
+👉 也可以重写 description（非常建议）
+
+---
+
+## ⚠️ 4. 生产环境尽量用 StructuredTool
+
+原因：
+
+- 参数可控
+- 更安全
+- 更稳定
+
+---
+
+# 五、底层本质总结
+
+👉 所有预定义工具，本质都是：
+
+> **封装好的 Function Calling + 参数 Schema + 执行逻辑**
+
+---
+
+# 六、一句话总结
+
+> **LangChain 预定义工具 = 官方帮你封装好的“可直接被 LLM 调用的能力模块”**
+
+---
+
+如果你接下来要做项目（比如智能问答 / Agent 系统），我可以帮你设计：
+
+👉 **“最小可用 Tool 组合（新手不踩坑版）”**
+👉 或 **“企业级 Agent 工具架构（带分层设计）”**
+
+## 6.5 Runtime上下文内容
+
+## **访问上下文**
+
+当工具能够访问运行时信息，如对话历史、用户数据和持久内存时，它们最为强大。本节介绍如何在工具内访问和更新这些信息。工具可以通过`ToolRuntime`参数，提供：
+
+
+| 组成部分               | 描述                                        | 使用场景                 |
+| ------------------ | ----------------------------------------- | -------------------- |
+| **State**          | 短期记忆——当前对话（消息、计数器、自定义字段）存在的可变数据           | 访问通话记录，跟踪工具通话次数      |
+| **Context**        | 不可变配置在调用时传递（用户ID，会话信息）                    | 根据用户身份个性化回答          |
+| **Store**          | 长期记忆——能够在对话中保存下来的持久数据                     | 保存用户偏好，维护知识库         |
+| **Stream Writer**  | 在工具执行过程中实时发布更新                            | 展示长期运营的进展            |
+| **Execution Info** | 当前执行的身份和重试信息（线程ID、运行ID、尝试次数）              | 访问线程/运行ID，根据重试状态调整行为 |
+| **Server Info**    | 在LangGraph服务器上运行时的服务器特定元数据（助手ID、图ID、认证用户） | 访问助手ID、图表ID或认证用户信息   |
+| **Config**         | `RunnableConfig`执行死刑                      | 访问回调、标签和元数据          |
+| **Tool Call ID**   | 当前工具调用的唯一标识符                              | 日志调用和模型调用的相关工具       |
+
+
+&nbsp;
+
 &nbsp;
