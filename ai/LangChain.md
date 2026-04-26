@@ -1620,9 +1620,42 @@ Your name is Bob!
 
 ---
 
+使用参数表
 
 
-## 4️⃣ 内容过滤（Filtering）
+| 参数名                                   | 类型                                  | 作用             | 使用方式                       | 工程经验（重点）                                                                                                                                                                                            |
+| ------------------------------------- | ----------------------------------- | -------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `model`                               | LLM / ChatModel                     | 用于生成摘要的模型      | `model=ChatOpenAI(...)`    | ⚠️ **不要用主模型**，建议用便宜模型降低成本                                                                                                                                                                           |
+| `trigger`                             | `ContextSize`（如 `("tokens", 4000)`） | 触发摘要的条件        | `trigger=("tokens", 4000)` | 推荐用 tokens，而不是 message 数量，更稳定 ([LangChain 文档](https://docs.langchain.com/oss/python/migrate/langchain-v1?utm_source=chatgpt.com "LangChain v1 migration guide"))                                    |
+| `keep`                                | `ContextSize`（如 `("messages", 20)`） | 摘要后保留多少上下文     | `keep=("messages", 20)`    | 默认保留最近 20 条消息 ([LangChain](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware?utm_source=chatgpt.com "SummarizationMiddleware"))              |
+| `token_counter`                       | Callable                            | 自定义 token 计算函数 | `token_counter=your_fn`    | ⚠️ 默认估算不准（不含 system/tool）                                                                                                                                                                           |
+| `summary_prompt`                      | Prompt / str                        | 控制摘要生成方式       | `summary_prompt="..."`     | 强烈建议自定义，否则容易丢关键信息                                                                                                                                                                                   |
+| `max_summary_tokens`                  | int                                 | 限制摘要输出长度       | `max_summary_tokens=200`   | 防止 summary 自己膨胀                                                                                                                                                                                     |
+| `trim_messages`（或内部行为）                | bool / 内部逻辑                         | 是否在总结前裁剪输入     | 默认开启                       | 防止 summarization 调用本身爆 token                                                                                                                                                                        |
+| `context retention policy`（由 keep 控制） | tuple                               | 控制最终上下文结构      | `("tokens", 3000)` 等       | 支持 tokens / messages / 百分比 ([LangChain](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware?utm_source=chatgpt.com "SummarizationMiddleware")) |
+
+
+`trigger支持三种写法`
+
+
+| 写法                  | 含义        |
+| ------------------- | --------- |
+| `("tokens", 4000)`  | 按 token 数 |
+| `("messages", 50)`  | 按消息数      |
+| `("fraction", 0.8)` | 占模型上下文比例  |
+
+
+Keep的写法
+
+
+| 写法                  | 含义             |
+| ------------------- | -------------- |
+| `("messages", 20)`  | 保留最近20条        |
+| `("tokens", 3000)`  | 保留最近3000 token |
+| `("fraction", 0.3)` | 保留30%上下文       |
+
+
+## 4️⃣ 内容删除
 
 👉 **删除无价值信息**
 
@@ -1661,7 +1694,5 @@ def delete_messages(state):
 ```
 
 ---
-
-
 
 &nbsp;
