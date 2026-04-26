@@ -1441,7 +1441,13 @@ result = agent.invoke(
 
 ### 使用
 
-&nbsp;
+`AgentState` 是官方提供的存储message以实现短期记忆的类
+
+`@before_model` 是中间件，作用是在调用大模型之前执行，类似AOP操作
+
+`REMOVE_ALL_MESSAGES` 是 LangGraph 提供的特殊标记，用来清空消息列表。`RemoveMessage(id=REMOVE_ALL_MESSAGES)`
+
+`*new_messages` new_messages是List[BaseMessage],*new_messages是BaseMessage,可以保持结构一致
 
 ```
 from langchain.messages import RemoveMessage
@@ -1520,12 +1526,13 @@ messages = trim_window(messages, k=3)
 
 ### 适用
 
--   
+- &nbsp;
+
 长文本场景  
 
--   
-多语言（长度不均）  
+- &nbsp;
 
+多语言（长度不均）  
 
 ### 示例（简化版）
 
@@ -1559,45 +1566,61 @@ messages = trim_by_tokens(messages, max_chars=200)
 
 ### 适用
 
--   
+- &nbsp;
+
 长对话  
 
--   
+- &nbsp;
+
 多轮任务  
 
+---
+
+### 使用
+
+总结消息历史，可以使用内置的`SummarizationMiddleware`
+
+[SummarizationMiddlewareApi](https://reference.langchain.com/python/langchain/agents/middleware/summarization/SummarizationMiddleware?_gl=1*13tnmrg*_gcl_au*MTY5MjQxOTU3My4xNzc3MTg5MDkw*_ga*MjAwMTI2NzgwOC4xNzc3MTg5MDkx*_ga_47WX3HKKY2*czE3NzcxODkwOTAkbzEkZzEkdDE3NzcxOTEyMjYkajYwJGwwJGgw)
+
+```
+from langchain.agents import create_agent
+from langchain.agents.middleware import SummarizationMiddleware
+from langgraph.checkpoint.memory import InMemorySaver
+from langchain_core.runnables import RunnableConfig
+
+
+checkpointer = InMemorySaver()
+
+agent = create_agent(
+    model="gpt-5.4",
+    tools=[],
+    middleware=[
+        SummarizationMiddleware(
+            model="gpt-5.4-mini",
+            trigger=("tokens", 4000),
+            keep=("messages", 20)
+        )
+    ],
+    checkpointer=checkpointer,
+)
+
+config: RunnableConfig = {"configurable": {"thread_id": "1"}}
+agent.invoke({"messages": "hi, my name is bob"}, config)
+agent.invoke({"messages": "write a short poem about cats"}, config)
+agent.invoke({"messages": "now do the same but for dogs"}, config)
+final_response = agent.invoke({"messages": "what's my name?"}, config)
+
+final_response["messages"][-1].pretty_print()
+"""
+================================== Ai Message ==================================
+
+Your name is Bob!
+"""
+```
 
 ---
 
-### 示例
 
-```
-def summarize(old_messages):
-    # 实际应调用 LLM，这里简化
-    return "用户正在学习Java后端开发，并在写接口代码"
-```
-
----
-
-### 使用案例
-
-```
-summary = summarize(messages[:-3])
-
-new_messages = [
-    {"role": "system", "content": f"历史摘要：{summary}"}
-] + messages[-3:]
-```
-
----
-
-👉 最终结构：
-
-```
-摘要（长期）
-+ 最近消息（短期）
-```
-
----
 
 ## 4️⃣ 内容过滤（Filtering）
 
@@ -1607,34 +1630,38 @@ new_messages = [
 
 ### 应删除：
 
--   
+- &nbsp;
+
 Tool 中间结果  
 
--   
+- &nbsp;
+
 debug日志  
 
--   
-重复内容  
+- &nbsp;
 
+重复内容  
 
 ---
 
 ### 示例
 
+删除前两条信息
+
+若要删除全部:RemoveMessage(id=REMOVE_ALL_MESSAGES)
+
 ```
-def filter_messages(messages):
-    return [
-        m for m in messages
-        if "debug" not in m["content"]
-    ]
+from langchain.messages import RemoveMessage  
+
+def delete_messages(state):
+    messages = state["messages"]
+    if len(messages) > 2:
+        # remove the earliest two messages
+        return {"messages": [RemoveMessage(id=m.id) for m in messages[:2]]}
 ```
 
 ---
 
-### 使用案例
 
-```
-messages = filter_messages(messages)
-```
 
 &nbsp;
