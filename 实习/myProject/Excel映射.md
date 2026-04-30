@@ -2,7 +2,32 @@
 
 关键词：上传，excel表，前端网页，映射，新添，创新表，前端展示，下载
 
-**项目需求**  
+源码阅读：配置与日志初始化
+
+数据处理：
+
+同一格式化，主键转大写，防止大小写或空格导致匹配失败
+
+normalize_key(value: Any) -> str
+
+整形小数转化为整数      float(value).is_integer()
+
+转义文本，降低注入风险（此处指excel中特殊符号转义，如自身公式，html或js语言）
+
+```
+     def excel_safe_value(value: Any) -> Any:
+    """转义可能被 Excel 当作公式执行的文本，降低导出文件公式注入风险。"""
+
+    if isinstance(value, str) and value[:1] in {"=", "+", "-", "@"}:
+        return "'" + value
+    return value
+```
+
+&nbsp;
+
+## **项目需求**
+
+  
 这个项目是一个本地网页端 Excel 处理工具。用户上传两张 Excel，系统自动识别哪张是 Item List、哪张是 Export，然后用 Item Code 对应 Itemid，把 Item List 中的 Material Type 映射到 Export，最终导出一个新 Excel。
 
 核心业务规则：
