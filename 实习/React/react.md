@@ -101,8 +101,22 @@ filter():遍历List元素,回传ture会被保留,回传false则会被删除
 
 在子组件的签名中调用,可以叫props也可以叫别的(这里以props为例),调用方式是props.传入参数名.当然这里还可以使用物件的方式赋值(即{a,b,c})代替props,以这种方式可以添加预设值(有传则用,无传预设)
 
-### state状态
+### state(状态)
 
-&nbsp;
+每个组件的State是独立的,但你可以通过props传递给子元素
 
-&nbsp;
+`State`是组件内部自己管理、可变的数据（相当于组件的私有变量）；只要这个数据源发生变化，React就会自动重新渲染对应的组件。
+
+使用useState(初始值)函数使用state,返回值为内容,更改内容的方法
+
+一般使用方式为:顺序固定
+
+```
+const [clicks,setClicks] =useState(0);
+```
+
+## 4.渲染
+
+初次渲染(initial rendering):将jsx文件的内容渲染为html,如网页初次渲染
+
+重新渲染(re-rending):重新把jsx文件转化为html,当state改变时
