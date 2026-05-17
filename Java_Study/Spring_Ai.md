@@ -1,8 +1,14 @@
+[SpringAI入门指南 - 苏三说技术 - 博客园](https://www.cnblogs.com/12lisu/p/19914585)
+
+## 该项目使用SpringAi 1.1.6版本
+
 # 一、概念
 
 Spring AI 是ai的JDBC，起到连接的作用
 
 ## 1.1相关概念
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/6d59ca25-f20b-452d-8c79-ca97d295cda4.png)
 
 RAG：检索增强生成，通过将知识与相关数据向量化（embeddings）转换为一个多维小数数组称为向量，储存在特定的向量数据库中，大模型在调用时可以访问数据作参考。
 
@@ -18,24 +24,106 @@ model I/O（多模态输入，格式化输出），Prompt，Tool、MCP、chain�
 
 # 二、使用
 
+## 配置pom.xml
+
+引入仓库与依赖
+
+**阿里云的dashscope依赖包需要fluxweb依赖包,这两个需同时导入,同时还需注意dashscope要是最新的1.1.0.0版本,否则会与1.1.6的spring由api不兼容问题,主要是assistantMessage签名不同**
+
+```
+<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.14</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.atguigu</groupId>
+	<artifactId>backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>backend</name>
+	<description>backend</description>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>17</java.version>
+		<spring-ai.version>1.1.6</spring-ai.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.alibaba.cloud.ai</groupId>
+			<artifactId>spring-ai-alibaba-starter-dashscope</artifactId>
+			<version>1.1.0.0</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-bom</artifactId>
+				<version>${spring-ai.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+```
+
 ## 问题：
 
 ### 1.创建SpringBoot项目不要太新，否则可能与Springai的版本不相容
 
-我就是用了4.0.0以上的，ai用了2.0.0-M6，导致一大堆问题
+我就是用了4.0.0以上的，ai用了2.0.0-M6，导致一大堆问题,,1.1.6适配3.4/5.x
 
 ### 2.使用流式输出时输出乱码,或未达到预期效果(使用原生浏览器输出)
+
+使用vue等前端组件就不会有这些问题
 
 **原因:**
 
 - **UTF-8 多字节截断问题（最常见）** 
 - **HTTP 响应头缺失正确的编码声明**
 
-代码返回 Flux<String>，Spring WebFlux 默认使用 UTF-8，但浏览器可能未正确识别。
+代码返回 Flux&nbsp;，Spring WebFlux 默认使用 UTF-8，但浏览器可能未正确识别。
 
 解决方法:
 
-代码返回 Flux<String>，Spring WebFlux 默认使用 UTF-8，但浏览器可能未正确识别。
+代码返回 Flux&nbsp;，Spring WebFlux 默认使用 UTF-8，但浏览器可能未正确识别。
 
 但是这种方法使用后,浏览器变为一次性返回了
 
@@ -66,8 +154,8 @@ Spring MVC（Servlet）不支持直接流式输出 Flux
 依赖主要有，springai与其中的阿里云相关依赖，要考虑二者兼容问题
 
 ```
-<spring-ai.version>1.0.0</spring-ai.version>
-<spring-ai-alibaba.version>1.0.0.2</spring-ai-alibaba.version>
+<spring-ai.version>1.11.6</spring-ai.version>
+<spring-ai-alibaba.version>1.1.6</spring-ai-alibaba.version>
 <dependency>
 				<groupId>org.springframework.ai</groupId>
 				<artifactId>spring-ai-bom</artifactId>
@@ -207,7 +295,84 @@ public class CorsConfig implements WebMvcConfigurer {
 }
 ```
 
-## 4.
+## 4.会话记忆与历史
+
+本质上是实现chatMessage接口,创建了一个数组存每一次的聊天信息,然后在每次发送给大模型时再填上这些信息,大模型回答完后再将回答加入数组
+
+三步：定义会话存储方式（message数组、持久化数据库、实现chatMemory接口）、配置会话记忆拦截器（前文的defaultAdvisors（MessageChatMemoryAdvisor.builder(chatMemory).build()））、添加会话id `.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "123"))`（在调用时使用advisors添加，表示将会话id加入AdvisorContext，所有Advisor都能访问，类似SocketContent）MessageWindowChatMemory
+
+创建存储器，后续再通过，塞进客户端
+
+```java
+.defaultAdvisors(
+                        new SimpleLoggerAdvisor(),
+                        // 将记忆功能作为拦截器（Advisor）加入到客户端中
+                        // 参数分别为：记忆存储器，默认的 Conversation ID，保留的历史消息条数
+                        MessageChatMemoryAdvisor.builder(chatMemory).build())
+```
+
+将存储器包装为拦截器
+
+```java
+@Bean
+    public MessageWindowChatMemory chatMemory() { 
+        return MessageWindowChatMemory.builder().build();
+    }
+```
+
+### 会话历史功能
+
+查询所有会话ID   以及  查询某个会话ID下的所有聊天历史
+
+通过chatMemory对象获取会话历史信息,其中message类(继承了Connent类)中有getMessageType方法,MessageType是一个枚举类型(==user,system==,assistant,tool),
+
+会话ID的生成可以是前端传给后端,也可以从后端生成传给前端
+
+一般需要我们自己实现一个**保存会话ID的对象**,可以是map数组也可以是其他的数据库之类的方法
+
+```
+public interface ChatMemory {
+
+	/**
+	 * The key to retrieve the chat memory conversation id from the context.
+	 */
+	String CONVERSATION_ID = "chat_memory_conversation_id";
+
+	/**
+	 * Save the specified message in the chat memory for the specified conversation.
+	 */
+	default void add(String conversationId, Message message) {
+		Assert.hasText(conversationId, "conversationId cannot be null or empty");
+		Assert.notNull(message, "message cannot be null");
+		this.add(conversationId, List.of(message));
+	}
+
+	/**
+	 * Save the specified messages in the chat memory for the specified conversation.
+	 */
+	void add(String conversationId, List<Message> messages);
+
+	/**
+	 * Get the messages in the chat memory for the specified conversation.
+	 */
+	List<Message> get(String conversationId);
+
+	/**
+	 * Clear the chat memory for the specified conversation.
+	 */
+	void clear(String conversationId);
+
+}
+public interface Content {
+    String getText();
+
+    Map<String, Object> getMetadata();
+}
+```
+
+可以创建一个**VO类**专门用来接收记录要返回的message(role,connent属性,构造方法中可以添加对需要的枚举的判断转换[参数为Message])
+
+使用get方法返回的是List&nbsp;类型,可以使用messages.stream.map(MessageVO()::new[等价于m →MessageVO(m)]).toList(),来转换为MessageVO对象
 
 ## 5.尝试制作ai对话功能
 
@@ -225,7 +390,94 @@ public class CorsConfig implements WebMvcConfigurer {
 >
 > #### **接收数据 (**`onmessage`**),处理错误/结束 (**`onerror`**),关闭(close)**
 
+---
+
+fetch+Stream：  
+支持GET与POST方法
+
+```
+const response = await fetch(`/ai/chat?prompt=${encodeURIComponent(prompt)}`, {
+      method: 'GET', 
+      headers: {
+        'Accept': 'text/event-stream'
+      }
+    })
+// 【核心】获取读取流的读取器 (Reader)
+    const reader = response.body.getReader()
+    const decoder = new TextDecoder()
+    let done = false
+
+// 循环读取流中的每一块数据
+    while (!done) {
+      const { value, done: readerDone } = await reader.read()
+      done = readerDone
+      
+      if (value) {
+        // 将字节流解码为字符串
+        const chunk = decoder.decode(value, { stream: true })
+        
+        // 【注意】后端由于是 SSE 格式，chunk 可能是 "data: Hello\n\ndata: World\n\n"
+        const lines = chunk.split('\n')
+        lines.forEach(line => {
+          if (line.startsWith('data:')) {
+            const content = line.replace('data:', '').trim()
+            
+            // 更新 UI
+            const targetMsg = messages.value.find(m => m.id === aiMsgId)
+            if (targetMsg) {
+              targetMsg.content += content
+              scrollToBottom()
+            }
+          }
+        })
+      }
+    }
+```
+
+### 后端：
+
+#### 1.
+
+```java
+private final ConcurrentHashMap<String, ChatSession> sessionStore = new ConcurrentHashMap<>();
+```
+
+是线程安全的hash表内存，用来存储会话
+
+#### 2.
+
+```java
+StringBuilder aiResponseBuilder = new StringBuilder();
+```
+
+该对象用以在流式回答中接收信息，具体用法是通过流式回答的钩子实现（AOP）
+
+```java
+return chatClient
+                // 开启对话提示（Prompt）构建模式
+                .prompt()
+                // 设置用户当前输入的内容
+                .user(prompt)
+                // 配置针对本次调用的动态参数，使用 Advisor 修改请求上下文
+                .advisors(a -> a.param(
+                        // 指定要修改的参数是“会话 ID”
+                        ChatMemory.CONVERSATION_ID, 
+                        // 将 finalSessionId 作为该对话的唯一标识
+                        finalSessionId))
+                // 要求模型以流式（Stream）的方式返回结果，而不是等全部生成完再返回
+                .stream()
+                // 提取流式结果中的文本内容部分，忽略元数据，直接返回 Flux<String>
+                .content()
+                // 【关键新增】在每个数据块返回时，将其追加到 StringBuilder 中
+                .doOnNext(aiResponseBuilder::append)
+                // 【关键新增】当流完全结束时，将完整的 AI 回答持久化到内存会话中
+                .doOnComplete(() -> sessionService.addMessageToSession(finalSessionId, "ai", aiResponseBuilder.toString()));
+    
+```
+
 ### 前端:
+
+#### 1.
 
 scrollToBottom()的作用是将窗口滑动到底部,确保信息刚发送时能被看见
 
@@ -253,5 +505,21 @@ eventSource.onerror = (error) => {
       eventSource.close()
     }
 ```
+
+#### 2.滚动条
+
+ overflow-y: auto;  使用css样式实现，在文字超过聊天框高度时自动显现
+
+使用以下方法使滚动条回到底部，`scrollTop`: 当前滚动条滚过的距离
+
+```vue
+chatMessagesRef.value.scrollTop = chatMessagesRef.value.scrollHeight
+```
+
+#### 3.vue函数的定义
+
+computed 是响应式数据，即与ref与relactive相同，当函数中的元素发生变化时会自动 更新
+
+async 一般与await配合使用，表示该函数是异步函数，其存在主要是为了解决某些函数处理时间过长导致浏览器无法正常渲染问题，加上该声明表示该函数有可能是耗时久的函数，**浏览器会先去做别的任务，等耗时任务处理完后才回来执行，**它会自动返回一个Promise对象。await的是异步等待，只能在被async声明的函数中使用，表示暂停，知道其后的任务处理完成
 
 &nbsp;
