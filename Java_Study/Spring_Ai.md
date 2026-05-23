@@ -523,3 +523,192 @@ computed 是响应式数据，即与ref与relactive相同，当函数中的元�
 async 一般与await配合使用，表示该函数是异步函数，其存在主要是为了解决某些函数处理时间过长导致浏览器无法正常渲染问题，加上该声明表示该函数有可能是耗时久的函数，**浏览器会先去做别的任务，等耗时任务处理完后才回来执行，**它会自动返回一个Promise对象。await的是异步等待，只能在被async声明的函数中使用，表示暂停，知道其后的任务处理完成
 
 &nbsp;
+
+## 6.Tool的使用
+
+两种使用方式：**声明式与编程式**（基于 Java 8 的 Function<Request, Response> 接口，将其注册为 Spring Bean）
+
+### 定义
+
+可以在一个统一的Tool组件中使用@Tool注解像定义Bean一样定义，传入的参数定义为@ToolParam，这两个注解都可以携带参数description，表示描述，用来帮助大模型理解字段的含义，参数也可以是某一个实体类型，在定义该实体时也可以使用@ToolParam注解定义字段
+
+```
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.stereotype.Component;
+
+@Component
+public class WeatherTools {
+
+    // 必须提供详尽的 description，大模型靠它来理解什么时候该用这个工具
+    @Tool(description = "根据城市名称查询该城市当前的天气状况和温度")
+    public WeatherResponse getWeather(WeatherRequest request) {
+        // 模拟调用外部气象API
+        if ("厦门".equals(request.city())) {
+            return new WeatherResponse("晴天", 28.5);
+        }
+        return new WeatherResponse("阴天", 22.0);
+    }
+
+    // 建议入参和出参使用 Java Record，更方便生成 JSON Schema 传递给模型
+    public record WeatherRequest(String city) {}
+    public record WeatherResponse(String condition, double temperature) {}
+}
+```
+
+调用方式也有两种，一是在配置chatCline中使用defaultTools(new toolname())调用或在调用（call（）时）使用tools（[names]）传入
+
+## 7.advisor的使用
+
+1. 对话记忆（Chat Memory Advisors）
+
+由于大模型本身是无状态的，需要通过 Advisor 在每次请求时自动带上历史聊天记录。Spring AI 提供了三种不同的记忆机制：
+
+MessageChatMemoryAdvisor
+
+用法：从 ChatMemory 存储中读取历史记录，并以 Message 消息列表 的结构（User/Assistant 对话流）直接追加到当前的请求中。
+
+特点：最符合主流模型（如 OpenAI、DashScope）原生多轮对话接口的组织形式。
+
+PromptChatMemoryAdvisor
+
+用法：读取历史记录后，将其转换为文本，嵌入到 System Prompt（系统提示词） 内部。
+
+特点：适合一些对多轮 Message 格式支持不够好、或者需要严格在 System 级别控制记忆逻辑的模型。
+
+VectorStoreChatMemoryAdvisor
+
+用法：在大规模长文本对话中，它不会无脑携带所有历史，而是通过 向量数据库（Vector Store）进行相似度检索，只把与当前问题最相关的历史片段提取出来塞进 Prompt。
+
+2. 知识检索增强（QuestionAnswerAdvisor）
+
+用法：这是实现 RAG（检索增强生成） 的终极偷懒神器。你只需要丢给它一个 VectorStore（向量数据库），它就会在用户提问时，自动把输入拿去向量库做相似度搜索，然后将搜出来的文档（Documents）作为上下文自动拼接到 Prompt 里。
+
+3. 内容安全合规（SafeGuardAdvisor）
+
+用法：用于构建安全网。你可以传入一组敏感词或违规词列表。当用户的 Prompt 触发了这些词时，该 Advisor 可以直接拦截并阻止请求发送给 LLM，或者在 LLM 响应包含违规词时进行重写或拦截。
+
+4. 日志与监控（SimpleLoggerAdvisor）
+
+用法：在测试或生产排查问题时非常实用，它会自动打印出传给大模型的完整 ChatClientRequest（包含组装后的各种提示词）以及大模型返回的 ChatClientResponse（包含 Token 消耗、元数据等）。
+
+## 5.自定义 Advisor 的开发
+
+当内置组件无法满足你的业务（例如：你想在接口层**统一计算并记录用户扣除的 Token 积分**，或者**做统一的权限校验**）时，你可以编写自定义 Advisor。
+
+Spring AI 提供了两个核心接口：
+
+- `CallAroundAdvisor`：用于处理阻塞/非流式（Non-streaming）的请求。
+- `StreamAroundAdvisor`：用于处理流式（Streaming Flux）的请求。
+
+```
+import org.springframework.ai.chat.client.advisor.api.CallAroundAdvisor;
+import org.springframework.ai.chat.client.advisor.api.CallAroundAdvisorChain;
+import org.springframework.ai.chat.client.advisor.api.AdvisedRequest;
+import org.springframework.ai.chat.client.advisor.api.AdvisedResponse;
+import org.springframework.core.Ordered;
+
+public class TokenUsageAdvisor implements CallAroundAdvisor {
+
+    @Override
+    public AdvisedResponse aroundCall(AdvisedRequest advisedRequest, CallAroundAdvisorChain chain) {
+        // 1. 【Before 阶段】可以在这里拦截或修改请求（例如：给用户的 Prompt 强行加上后缀）
+        System.out.println("Advisor 拦截 - 准备发送给模型的 Prompt: " + advisedRequest.userText());
+
+        // 2. 放行，驱动链路流转（调用下一个 Advisor，直至进入大模型）
+        AdvisedResponse advisedResponse = chain.nextCall(advisedRequest);
+
+        // 3. 【After 阶段】模型返回结果了，在此拦截响应并读取 Metadata
+        if (advisedResponse.response().getMetadata() != null) {
+            var usage = advisedResponse.response().getMetadata().getUsage();
+            if (usage != null) {
+                System.out.printf("【Token 审计】提示词消耗: %d, 补全消耗: %d, 总计: %d%n",
+                        usage.getPromptTokens(), usage.getGenerationTokens(), usage.getTotalTokens());
+                // 在这里可以编写你的数据库扣减积分积分逻辑
+            }
+        }
+
+        return advisedResponse;
+    }
+
+    @Override
+    public int getOrder() {
+        // 返回该 Advisor 在执行链中的优先级，数字越小优先级越高
+        return Ordered.LOWEST_PRECEDENCE;
+    }
+
+    @Override
+    public String getName() {
+        return "TokenUsageAdvisor";
+    }
+}
+```
+
+## 8.结构化输出
+
+强制模型返回指定格式（如 **JSON、Java Bean、List** 或者是自定义的领域模型）的数据
+
+使用原理：`StructuredOutputConverter`（结构化输出转换器），Spring AI 会自动在你的 **Prompt 末尾追加**一段指令（形如 “*请返回如下格式的 JSON...*”），并在收到大模型响应后自动利用 Jackson 反序列化为 Java 对象。
+
+结构化输出转换器类型：`BeanOutputConverter` (返回自定义 Java 对象)、`MapOutputConverter` (返回键值对 Map)、`ListOutputConverter` (返回数组/集合 List)
+
+```
+// 1. 定义你期望的返回结构 (使用 Record 非常优雅)
+public record ActorsFilms(String actor, List<String> movies) {}
+
+// 2. 组装 ChatClient 并使用实体类直接接收
+ActorsFilms actorsFilms = chatClient.prompt()
+    .user("给我推荐演员成龙的 3 部经典电影。")
+    .entity(ActorsFilms.class) // 核心：直接指定返回的实体类型
+    .call()
+    .content();
+
+System.out.println("演员: " + actorsFilms.actor());
+System.out.println("电影列表: " + actorsFilms.movies());
+```
+
+Map
+
+```
+.entity(new ParameterizedTypeReference<Map<String, Object>>() {})
+```
+
+List
+
+```
+.entity(new ParameterizedTypeReference<List<String>>() {})
+```
+
+entity（）的作用是将返回的自然语言转化为对应对象，底层调用的是结构化输出转换器
+
+当你调用 `.entity(User.class)` 时，Spring AI 在背后为你自动完成了一系列复杂操作：
+
+1. **生成格式指令**：在发送给 AI 的提示词（Prompt）中自动追加格式要求。它会基于你传入的 `User.class` 生成一个 JSON Schema（JSON 模式），并明确指示模型“**必须以符合此 Schema 的 JSON 格式响应，且不要包含任何额外解释**”。
+2. **发送与接收**：将整合了格式要求的完整 Prompt 发送给 AI 模型，并接收模型返回的文本。理想情况下，该文本是一个符合要求的 JSON 字符串。
+3. **自动解析与映射**：模型返回文本后，`entity()` 方法的底层转换器（如 `BeanOutputConverter`）会自动执行解析和转换：
+  - 接收 AI 返回的 JSON 字符串。
+  - 使用 Jackson 等 JSON 解析库，根据 `User` 类的定义（字段名、类型）进行反序列化。
+  - 最终生成一个填充好数据的 `User` 实例返回给你。
+
+**字段名映射 (**`@JsonProperty`**) Java实体类字段名与ai生成的字段名不同**
+
+**字段描述 (**`@JsonPropertyDescription`**) 用来更好地提示ai应该填入的信息**
+
+当你定义一个 `record` 时，Java 编译器会自动为你生成以下全部内容：
+
+1. **一个全参数的构造方法**
+2. **所有字段的私有 final 存储**（因此 record 是**不可变**的）
+3. **所有字段的 public getter 方法**（注意：getter 的名称就是字段名本身，**不带 get 前缀**）
+4. **合理的** `equals()` **和** `hashCode()` **方法**（基于所有字段）
+5. **清晰的** `toString()` **方法**
+
+### 如何解决返回的输出不准确的问题
+
+1.强类型（jsonSchema）校验，可使用`@JsonPropertyDescription` 来保证准确性
+
+2.自愈（将返回的错误信息重新喂给大模型解决），通过在调用阶段.option(RetryOptions.builder().maxAttempts(3).build())
+
+3.多层兜底，小模型降级，将输出的错误信息交给小模型解析
+
+4.人工校验，本地补丁，适用于格式可预测
+
+&nbsp;
