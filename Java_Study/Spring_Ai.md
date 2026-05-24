@@ -711,4 +711,113 @@ entity（）的作用是将返回的自然语言转化为对应对象，底层�
 
 4.人工校验，本地补丁，适用于格式可预测
 
+## 9.RAG（Retrieval-Augmented Generation，检索增强生成）
+
+> ## 核心要点总结
+>
+> - **两大核心阶段**：离线数据灌入（ETL）与在线检索生成（Query）。
+> - **核心组件支撑**：`DocumentReader`（读源）、`DocumentTransformer`（切分）、`VectorStore`（存储/检索）。
+> - **极简实现技巧**：在基础应用中，利用 Spring AI 内置的 `QuestionAnswerAdvisor` 可以做到“一行代码”优雅织入 RAG。
+
+流程是提取，切片（chunk），向量化（embedding），存储（向量数据库）
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/b7b19313-c6c9-45c5-a6ce-78c34d72016d.png)要在保证精度的情况下使用算法优化
+
+## RAG 的两大阶段编码
+
+### 1. 离线阶段：构建向量输入流（ETL 管道）
+
+Spring AI 提供了一套非常直观的流式组件：`DocumentReader` -> `DocumentTransformer` -> `VectorStore`。
+
+Java
+
+```
+@Autowired
+private VectorStore vectorStore; // 注入你配置好的向量数据库（如 PGVector, Milvus, Redis 等）
+
+public void initKnowledgeBase(Resource pdfResource) {
+    // 1. 读取原始文档 (例如一份仓库管理系统的内部规范 PDF)
+    PagePdfDocumentReader pdfReader = new PagePdfDocumentReader(pdfResource);
+
+    // 2. 转换与切分 (大模型单次接收有 Token 限制，必须切成碎片)
+    // TokenTextSplitter 默认按 Token 大小切分，确保每一块(Chunk)大小适中，并带有重叠部分(Overlap)以保持语义连续
+    TokenTextSplitter splitter = new TokenTextSplitter(500, 100, 5, 10000, true);
+    List<Document> documents = splitter.apply(pdfReader.get());
+
+    // 3. 灌入向量数据库 (此步骤底层会自动调用 EmbeddingModel 将文本转为向量并持久化)
+    vectorStore.accept(documents);
+}
+
+```
+
+### 2. 在线阶段：检索并喂给大模型
+
+当向量库里已经有了数据，如何优雅地在业务接口里使用它？Spring AI 提供了两种实现手段。
+
+#### 方案 A：使用 Advisor 拦截器（极简推荐 ⭐️⭐️⭐️⭐️⭐️）
+
+如果你不需要魔改检索逻辑，可以直接挂载 `QuestionAnswerAdvisor`。它会默默帮你打理好“查库 -> 拼 Prompt”的一切脏活累活。
+
+Java
+
+```
+@RestController
+@RequestMapping("/ai")
+public class KnowledgeChatController {
+
+    private final ChatClient chatClient;
+
+    // 构造时直接将 QuestionAnswerAdvisor 声明为默认顾问
+    public KnowledgeChatController(ChatClient.builder builder, VectorStore vectorStore) {
+        this.chatClient = builder
+                .defaultAdvisors(new QuestionAnswerAdvisor(vectorStore, SearchRequest.defaults()))
+                .build();
+    }
+
+    @GetMapping("/rag/chat")
+    public String chatWithKnowledge(@RequestParam String message) {
+        // 表面上只是正常的提问，但内置的 Advisor 已经悄悄完成检索并替换了 Prompt 架构
+        return chatClient.prompt()
+                .user(message)
+                .call()
+                .content();
+    }
+}
+
+```
+
+#### 方案 B：底层手动编排（灵活度高，适合精细控制 ⭐️⭐️⭐️）
+
+如果你想在检索出来后做一层**权限过滤**、或者做**重排序（Rerank）**、或者想限制只拿匹配度大于 0.8 的数据，可以手动提取：
+
+Java
+
+```
+public String manualRagChat(String userQuery) {
+    // 1. 手动去向量库做相似度检索，并限制只拿相关度最高的前 3 条
+    List<Document> similarDocuments = vectorStore.similaritySearch(
+            SearchRequest.query(userQuery).withTopK(3)
+    );
+
+    // 2. 将捞出来的文档片段拼接成纯文本上下文
+    String context = similarDocuments.stream()
+            .map(Document::getContent)
+            .collect(Collectors.joining("\n"));
+
+    // 3. 编排进用户提示词中
+    return chatClient.prompt()
+            .user(u -> u.text("""
+                    你是一个严谨的内部助手。请根据以下参考内容回答用户的问题。如果参考内容中没有提到，请直接回答"知识库中无相关记载"，切勿胡乱编造。
+                    
+                    【参考内容】：
+                    {context}
+                    
+                    【用户问题】：
+                    {question}
+                    """).param("context", context).param("question", userQuery))
+            .call()
+            .content();
+}
+```
+
 &nbsp;
