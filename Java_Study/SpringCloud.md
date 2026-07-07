@@ -64,6 +64,135 @@ seata：分布式事务
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/014f81a3-7dfa-4e52-9daf-05106a7e8325.png)
 
-&nbsp;
+# Demo项目创建
+
+## 父项目
+
+是一个springboot项目，在pom文件中使用bom管理的方式管理依赖
+
+```yaml
+<dependencyManagement>
+    <dependencies>
+       <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-dependencies</artifactId>
+          <version>${spring-cloud.version}</version>
+          <type>pom</type>
+          <scope>import</scope>
+       </dependency>
+       <dependency>
+          <groupId>com.alibaba.cloud</groupId>
+          <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+          <version>${spring-cloud-alibaba.version}</version>
+          <type>pom</type>
+          <scope>import</scope>
+       </dependency>
+    </dependencies>
+</dependencyManagement>
+```
+
+可以有效解决依赖冲突问题，需要使用某个子依赖时，只需要在子项目中声明，会自动匹配到仓库中最合适的版本
+
+## Nacos
+
+### 安装： 以下网址为nacos官方网址
+
+### [https://nacos.io/zh-cn/docs/v2/quickstart/quick-start.html](https://nacos.io/zh-cn/docs/v2/quickstart/quick-start.html)
+
+也可以使用docker部署
+
+```bash
+docker run -d --name nacos
+-p 8848:8848 -p 9848:9848 -p 9849:9849 -e MODE=standalone
+-e JVM_XMS=256m -e JVM_XMX=256m
+-e JVM_XMN=128m -e NACOS_AUTH_TOKEN=VGhpSXNBQmFzZTY0U2VjcmV0S2V5Rm9yTmFjb3NBdXRoZW50aWNhdGlvbg==
+-e NACOS_AUTH_IDENTITY_KEY=nacos -e NACOS_AUTH_IDENTITY_VALUE=nacos
+nacos-registry.cn-hangzhou.cr.aliyuncs.com/nacos/nacos-server:v2.3.2
+```
+
+部署完成后在[http://localhost:8848/nacos/](http://localhost:8848/nacos/) 上访问查看服务数量与详细信息
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/84f08cd3-2b29-43ea-b625-1eab01e31b67.png)
+
+## Service模块
+
+  主要作用是用来定义微服务的实例
+
+  pom文件中需添加后续微服务会使用的依赖,此处为远程调用与服务发现
+
+```
+<dependencies>
+    <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+    </dependency>
+</dependencies>
+```
+
+  还需要在对应的微服务模块中application.properties中添加
+
+```
+spring.cloud.nacos.server-addr=127.0.0.1:8848
+```
+
+  可以在IDEA的服务中创建并复制实例，方便后期测试
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/37572108-91bf-42fa-b211-245513271588.png)
+
+ 步骤：复制实例配置→在修改选项中打开配置实参→添加  - -server.prot=7000
+
+## 服务发现
+
+使用DiscoveryClient或NacosServiceDiscovery对象提供的API
+
+主要有service , ServiceInstance , Host和Port
+
+```
+
+@SpringBootTest
+public class DiscoveryTest {
+    @Autowired
+    DiscoveryClient discoveryClient;
+    @Autowired
+    NacosServiceDiscovery nacosServiceDiscovery;
+    @Test
+    void  nacosServiceDiscoveryTest() throws NacosException {
+        for (String service : nacosServiceDiscovery.getServices()) {
+            System.out.println("service = " + service);
+            List<ServiceInstance> instances = nacosServiceDiscovery.getInstances(service);
+            for (ServiceInstance instance : instances) {
+
+                System.out.println("ip： "+instance.getHost()+"； "+"port = " + instance.getPort());
+            }
+        }
+    }
+    @Test
+    void discoveryClientTest(){
+        for (String service : discoveryClient.getServices()) {
+            System.out.println("service = " + service);
+            List<ServiceInstance> instances = discoveryClient.getInstances(service );
+            for (ServiceInstance instance : instances) {
+                System.out.println("ip: "+instance.getHost()+"; "+"port = " + instance.getPort());
+            }
+        }
+    }
+}
+```
+
+两个API的区别:
+
+
+| **维度** | `DiscoveryClient`    | `NacosServiceDiscovery`    |
+| ------ | -------------------- | -------------------------- |
+| 所属框架   | Spring Cloud Commons | Spring Cloud Alibaba Nacos |
+| 抽象层级   | **接口**（抽象）           | **具体类**（实现）                |
+| 耦合度    | 低，无关注册中心             | 高，绑定 Nacos                 |
+| 可移植性   | 切换注册中心无需改代码          | 切换需重写                      |
+| 异常     | 无 checked 异常         | 抛 `NacosException`         |
+
 
 &nbsp;
