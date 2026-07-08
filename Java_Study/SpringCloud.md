@@ -195,4 +195,19 @@ public class DiscoveryTest {
 | 异常     | 无 checked 异常         | 抛 `NacosException`         |
 
 
+最后使用`Product product =restTemplate.getForObject(url, Product.class);` 完成简要的远程调用。restTemplate可以使用专门的配置类定义后注册为Bean然后注入。
+
+以下是简单的远程调用：
+
+```java
+private Product getProductFormRemote(Long id) {
+    List<ServiceInstance> instances = discoveryClient.getInstances("service-product");
+    ServiceInstance instance = instances.get(0);
+    String url = "http://"+instance.getHost()+":"+instance.getPort()+"/product/"+id;
+    log.info("远程请求url:{}",url);
+    Product product =restTemplate.getForObject(url, Product.class);
+    return product;
+}
+```
+
 &nbsp;
