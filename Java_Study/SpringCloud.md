@@ -232,4 +232,6 @@ Product product = restTemplate.getForObject(url, Product.class);
  return product; }
 ```
 
-&nbsp;
+1. 负载均衡调⽤只需要传⼊服务名  
+2. 请求发起之前会⾃动去注册中⼼确定微服务地址  
+3. 如果微服务宕机，会⾃动剔除在线名单，请求将不会发过去
