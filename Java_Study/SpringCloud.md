@@ -224,4 +224,12 @@ ServiceInstance instance = loadBalancerClient.choose("service-product");
 
 引入依赖后使用@Autowired注入   或使用@LoadBalance注解Rest Template的方式直接使用
 
+```
+    // 进阶 3 ：基于注解的负载均衡 
+    private Product getProductFromRemoteWithLoadBalanceAnnotation(Long prod uctId){ 
+ String url = "http://service-product/product/"+productId; //2 、给远程发送请求； service-product 会被动态替换 
+Product product = restTemplate.getForObject(url, Product.class);
+ return product; }
+```
+
 &nbsp;
