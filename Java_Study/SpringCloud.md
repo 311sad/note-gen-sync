@@ -210,4 +210,18 @@ private Product getProductFormRemote(Long id) {
 }
 ```
 
+## 远程调用
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0e11c738-e3ef-4575-a83d-0ca19e27d9f7.png)
+
+负载均衡loadBalancerClient的choose函数是轮询服务端口的，与discoveryClient不同的就是ServiceInstance的获取方式不同。
+
+```
+ServiceInstance instance = loadBalancerClient.choose("service-product");
+```
+
+负载均衡的调用方式：
+
+引入依赖后使用@Autowired注入   或使用@LoadBalance注解Rest Template的方式直接使用
+
 &nbsp;
