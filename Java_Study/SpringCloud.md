@@ -93,7 +93,11 @@ seata：分布式事务
 
 可以有效解决依赖冲突问题，需要使用某个子依赖时，只需要在子项目中声明，会自动匹配到仓库中最合适的版本
 
+&nbsp;
+
 ## Nacos
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/cfa50654-ecdf-4df0-bcb4-cb812f0215e5.png)
 
 ### 安装： 以下网址为nacos官方网址
 
@@ -148,6 +152,8 @@ spring.cloud.nacos.server-addr=127.0.0.1:8848
 ## 服务发现
 
 使用DiscoveryClient或NacosServiceDiscovery对象提供的API
+
+发现被**@EnableDiscoveryClient**注释注解的微服务
 
 主要有service , ServiceInstance , Host和Port
 
@@ -239,6 +245,8 @@ Product product = restTemplate.getForObject(url, Product.class);
 3. 如果微服务宕机，会⾃动剔除在线名单，请求将不会发过去
 
 ## 配置中心
+
+遵循先导入优先与外部优先（在spring.config.import导入中先导入的配置优先极高,在项目配置中的配置优先级不如导入的配置）
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/7d1129ae-025d-4774-a310-5aa8c010aa02.png)
 
@@ -338,3 +346,13 @@ public class OrderMainApplication {
 ```
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/bf0d6a83-6d9a-46e8-8554-9e0b8adc69d7.png)
+
+### 数据隔离,多环境配置
+
+使用spring.profiles.active与—-多文档的方式实现不同环境下的配置文件加载
+
+#### namespace决定环境,group决定微服务
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/2ec62e8f-3472-40f8-b130-1bb2db753a81.png)
+
+&nbsp;
