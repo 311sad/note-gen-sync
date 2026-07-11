@@ -222,6 +222,8 @@ ServiceInstance instance = loadBalancerClient.choose("service-product");
 
 负载均衡的调用方式：
 
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/88a79c39-3bc5-4c3a-b632-e388c889c24e.png)
+
 引入依赖后使用@Autowired注入   或使用@LoadBalance注解Rest Template的方式直接使用
 
 ```
@@ -232,6 +234,107 @@ Product product = restTemplate.getForObject(url, Product.class);
  return product; }
 ```
 
-1. 负载均衡调⽤只需要传⼊服务名  
-2. 请求发起之前会⾃动去注册中⼼确定微服务地址  
+1. 负载均衡调⽤只需要传⼊服务名
+2. 请求发起之前会⾃动去注册中⼼确定微服务地址
 3. 如果微服务宕机，会⾃动剔除在线名单，请求将不会发过去
+
+## 配置中心
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/7d1129ae-025d-4774-a310-5aa8c010aa02.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/37cbed29-2884-42c3-9c7d-e9a644479039.png)
+
+若引入了依赖但未配置spring.config.import则会发生如下报错，解决方法也同下
+
+```
+No spring.config.import property has been defined
+
+Action:
+
+Add a spring.config.import=nacos: property to your configuration.
+	If configuration is not required add spring.config.import=optional:nacos: instead.
+	To disable this check, set spring.cloud.nacos.config.import-check.enabled=false.
+```
+
+以下代码是使用@RefreshScope自动更新地获取配置
+
+```
+@RefreshScope
+//自动配置更新
+@RestController
+public class OrderController {
+    @Autowired
+    private  OrderService orderService;
+    @Value("${order.timeout}")
+    private String timeout;
+    @Value("${order.auto-confirm}")
+    private String autoConfirm;
+    @GetMapping("/config")
+    public String getConfig()
+    {
+        return "order.timeout:"+timeout+",order.auto-confirm:"+autoConfirm;
+    }
+```
+
+也可以使用@ConfigurationProperties(prefix = "order")无感自动刷新，与实体类映射相似，只需要配置好变量名称就会自动填入，随后只需要注入对象即可，不需要写那么多**@Value**
+
+```
+@Component
+@ConfigurationProperties(prefix = "order")
+@Data
+public class OrderProperties {
+
+    private String timeout;
+
+    private String autoConfirm;
+}
+```
+
+```
+@Autowired
+OrderProperties orderProperties;
+@GetMapping("/config")
+public String getConfig()
+{
+    return "timeout: " + orderProperties.getTimeout() + ", autoConfirm: " + orderProperties.getAutoConfirm();
+}
+```
+
+### NacosConfigManage
+
+监听指定配置文件的变化，实例代码使用了**Lambda**函数简化
+
+```
+@SpringBootApplication
+public class OrderMainApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(OrderMainApplication.class, args);
+    }
+    @Bean
+    ApplicationRunner applicationRunner(NacosConfigManager manager){
+        return args -> {
+            ConfigService configService = manager.getConfigService();
+            //获取配置中心
+            //监听指定配置中心的配置变化
+            configService.addListener("service-order.properties",
+                    "DEFAULT_GROUP", new Listener() {
+            @Override
+            public Executor getExecutor() {
+                return Executors.newFixedThreadPool(4);
+                //可以自定义线程池
+            }
+
+            @Override
+            public void receiveConfigInfo(String configInfo) {
+                //当配置中心的配置发生变化时，会触发这个方法
+                System.out.println("configInfo = " + configInfo);
+                System.out.println("邮件发送。。。");
+            }
+        });
+    };
+}
+}
+
+```
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/bf0d6a83-6d9a-46e8-8554-9e0b8adc69d7.png)
