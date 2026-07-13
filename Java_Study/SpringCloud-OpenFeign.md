@@ -22,4 +22,28 @@ public interface ProductFeignClient {
 Product product = productFeignClient.getProductById(productId);
 ```
 
+### 使用场景
+
+1. 业务API，自己的微服务的注册中心中的地址，直接复制Controller业务函数的签名
+2. 第三方API，自定义URL，按照第三方调用规则调用第三方服务
+
+### 进阶用法：日志
+
+先在配置文件中打开日志
+
+```
+logging: 
+    level: 
+        com.atguigu.order.feign: debug
+```
+
+然后在任意个配置类中添加配置组件
+
+```
+@Bean
+Logger.Level feignLoggerLevel() {
+return Logger.Level.FULL;
+}
+```
+
 &nbsp;
