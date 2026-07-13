@@ -46,4 +46,16 @@ return Logger.Level.FULL;
 }
 ```
 
-&nbsp;
+### 进阶用法：超时控制
+
+防止服务雪崩（当一个服务卡住时，整个服务链都卡住）
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/e096772e-2a04-4718-b9e0-671f6e9b39cc.png)
+
+连接超时指的是建立连接的限定时间，默认为10s
+
+读取超时指的是处理业务的限定时间，默认为60s
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/a9802b48-c0cd-46ba-93ef-be8e8e5ba433.png)
+
+可以在getProductById中使用TimeUnit.SECONDS.sleep(100)来模拟商品获取服务超时的场景.
