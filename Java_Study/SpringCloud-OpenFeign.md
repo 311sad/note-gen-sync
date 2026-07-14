@@ -1,3 +1,19 @@
+# 概括
+
+### 编写OpenFeign远程调用客户端（业务API与第三方服务API）
+
+### OpenFeign的配置：连接超时，读取超时，拦截器，日志，重传等
+
+## 日志功能（配置+Bean）
+
+### 拦截器：拦截器的编写需继承RequestInterceptor重写其中的apply(RequestTemplate requestTemplate)方法
+
+###        将拦截器注册为组件整个容器共有 或 在openfeign配置中声明拦截器的引用   
+
+### 重传：注册Bean
+
+### Falback：继承一个远程调用客户端，重写其方法并注册为一个组件，在配置中开启sentinel服务熔断，在feignClient中设置fallback参数为继承的类
+
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/171d5b84-c446-4f1f-b6b7-8cec036dc856.png)
 
 分为声明式与编程式的方式,编程式在前文使用Nacos进行远程调用时使用过了(配合负载均衡的远程调用).
@@ -163,7 +179,7 @@ server:
 先继承一个FeignClient（如：ProductFeignClient），去实现其中的远程调用方法，作为兜底返回函数，注意要注册为组件，才能被SpringCloud发现，并注入到FeignClient中
 
 ```
-@Componenta
+@Component
 public class ProductFeignClientFallback implements ProductFeignClient {
     @Override
     public Product getProductById(Long id) {
