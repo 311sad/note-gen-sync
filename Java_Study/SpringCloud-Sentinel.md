@@ -232,4 +232,12 @@ public class MyBlockExceptionHandle implements BlockExceptionHandler {
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/dcaff3bd-d5dd-46aa-b94c-f2b415488fe4.png)
 
-&nbsp;
+#### 慢比例调用
+
+统计窗口内，慢请求数量 / 总请求数 超过该比例，则触发熔断。主要指标：RT  接口响应时间（指一次请求从发起调用到收到完整返回的耗时）
+
+ 比例阈值 慢请求数量/总请求数量超过该比例会触发熔断  
+
+统计时长 统计多长时间内的请求
+
+熔断时长 触发熔断后多久恢复
