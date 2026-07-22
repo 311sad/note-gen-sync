@@ -224,7 +224,7 @@
   "agentPermissionMode": "ask",
   "showEditorUndoRedo": true,
   "imageMethodModel": "note-gen-vlm",
-  "lastSettingPage": "about",
+  "lastSettingPage": "mcp",
   "githubCustomSyncRepo": "",
   "trayEnabled": true,
   "gitlabInstanceType": "gitlab.com",
