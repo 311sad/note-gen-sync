@@ -224,7 +224,7 @@
   "agentPermissionMode": "ask",
   "showEditorUndoRedo": true,
   "imageMethodModel": "note-gen-vlm",
-  "lastSettingPage": "mcp",
+  "lastSettingPage": "ai",
   "githubCustomSyncRepo": "",
   "trayEnabled": true,
   "gitlabInstanceType": "gitlab.com",
@@ -261,7 +261,7 @@
     }
   ],
   "pageView": "immersiveView",
-  "rightSidebarVisible": false,
+  "rightSidebarVisible": true,
   "primaryModel": "note-gen-vlm",
   "autoPullOnSwitch": false,
   "showCloudFiles": true,
@@ -578,9 +578,10 @@
       "enabled": true,
       "headers": {},
       "id": "mcp-1784627049491",
-      "name": "1",
+      "name": "mcp-server",
+      "trustToolAnnotations": false,
       "type": "http",
-      "url": "http://localhost:8080/mcp"
+      "url": "http://localhost:8081/mcp"
     }
   ],
   "autoPullOnOpen": true,
