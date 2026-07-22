@@ -1,9 +1,272 @@
 {
-  "completionModel": "note-gen-chat",
-  "autoSync": "disabled",
-  "darkMode": "system",
+  "giteeAutoSync": "disabled",
+  "primaryImageMethod": "vlm",
+  "placeholderModel": "",
+  "giteaCustomSyncRepo": "",
+  "pin": false,
+  "gitlabAutoSync": "disabled",
+  "githubImageUsername": "311sad",
+  "enableLineNumber": false,
+  "useImageRepo": true,
+  "githubCustomImageRepo": "1",
+  "picgo": {
+    "url": "http://127.0.0.1:36677"
+  },
+  "rerankingModel": "",
+  "condenseModel": "note-gen-chat",
+  "giteaCustomUrl": "",
+  "editorShortcuts": [
+    {
+      "id": "undo",
+      "value": "Mod+Z"
+    },
+    {
+      "id": "redo",
+      "value": "Shift+Mod+Z"
+    },
+    {
+      "id": "setParagraph",
+      "value": "Mod+Alt+0"
+    },
+    {
+      "id": "toggleHeading1",
+      "value": "Mod+Alt+1"
+    },
+    {
+      "id": "toggleHeading2",
+      "value": "Mod+Alt+2"
+    },
+    {
+      "id": "toggleHeading3",
+      "value": "Mod+Alt+3"
+    },
+    {
+      "id": "toggleHeading4",
+      "value": "Mod+Alt+4"
+    },
+    {
+      "id": "toggleHeading5",
+      "value": "Mod+Alt+5"
+    },
+    {
+      "id": "toggleHeading6",
+      "value": "Mod+Alt+6"
+    },
+    {
+      "id": "openSearch",
+      "value": "Mod+F"
+    },
+    {
+      "id": "openSlashCommand",
+      "value": "Mod+/"
+    },
+    {
+      "id": "toggleOutline",
+      "value": "Shift+Mod+O"
+    },
+    {
+      "id": "toggleBold",
+      "value": "Mod+B"
+    },
+    {
+      "id": "toggleItalic",
+      "value": "Mod+I"
+    },
+    {
+      "id": "toggleStrike",
+      "value": "Shift+Mod+S"
+    },
+    {
+      "id": "toggleUnderline",
+      "value": "Mod+U"
+    },
+    {
+      "id": "toggleInlineCode",
+      "value": "Mod+E"
+    },
+    {
+      "id": "toggleHighlight",
+      "value": "Shift+Mod+H"
+    },
+    {
+      "id": "openLinkInput",
+      "value": "Mod+K"
+    },
+    {
+      "id": "toggleBlockquote",
+      "value": "Shift+Mod+B"
+    },
+    {
+      "id": "toggleBulletList",
+      "value": "Shift+Mod+8"
+    },
+    {
+      "id": "toggleOrderedList",
+      "value": "Shift+Mod+7"
+    },
+    {
+      "id": "toggleTaskList",
+      "value": "Shift+Mod+9"
+    },
+    {
+      "id": "toggleCodeBlock",
+      "value": "Mod+Alt+C"
+    },
+    {
+      "id": "openAiMenu",
+      "value": "Mod+J"
+    },
+    {
+      "id": "aiContinue",
+      "value": "Shift+Mod+J"
+    },
+    {
+      "id": "aiPolish",
+      "value": ""
+    },
+    {
+      "id": "aiConcise",
+      "value": ""
+    },
+    {
+      "id": "aiExpand",
+      "value": ""
+    },
+    {
+      "id": "aiTranslate",
+      "value": ""
+    },
+    {
+      "id": "acceptAiSuggestion",
+      "value": "Mod+Enter"
+    },
+    {
+      "id": "rejectAiSuggestion",
+      "value": "Escape"
+    },
+    {
+      "id": "abortAiGeneration",
+      "value": "Mod+."
+    },
+    {
+      "id": "insertTable",
+      "value": "Mod+Alt+T"
+    },
+    {
+      "id": "addColumnBefore",
+      "value": ""
+    },
+    {
+      "id": "addColumnAfter",
+      "value": ""
+    },
+    {
+      "id": "addRowBefore",
+      "value": ""
+    },
+    {
+      "id": "addRowAfter",
+      "value": ""
+    },
+    {
+      "id": "deleteColumn",
+      "value": ""
+    },
+    {
+      "id": "deleteRow",
+      "value": ""
+    },
+    {
+      "id": "deleteTable",
+      "value": ""
+    },
+    {
+      "id": "alignLeft",
+      "value": "Shift+Mod+L"
+    },
+    {
+      "id": "alignCenter",
+      "value": "Shift+Mod+E"
+    },
+    {
+      "id": "alignRight",
+      "value": "Shift+Mod+R"
+    },
+    {
+      "id": "insertImage",
+      "value": "Shift+Mod+I"
+    },
+    {
+      "id": "insertInlineMath",
+      "value": "Mod+Alt+M"
+    },
+    {
+      "id": "insertBlockMath",
+      "value": "Shift+Mod+Alt+M"
+    },
+    {
+      "id": "insertMermaid",
+      "value": "Mod+Alt+D"
+    },
+    {
+      "id": "insertHorizontalRule",
+      "value": "Mod+Alt+-"
+    }
+  ],
+  "textToSpeechMode": "auto",
+  "gitlabCustomUrl": "",
+  "recordSortMode": "newest",
+  "markDescModel": "note-gen-limited-GLM-5",
+  "codeTheme": "github",
+  "audioModel": "",
+  "leftSidebarVisible": true,
+  "currentTagId": 3,
+  "agentPermissionMode": "ask",
+  "showEditorUndoRedo": true,
+  "imageMethodModel": "note-gen-vlm",
+  "lastSettingPage": "about",
+  "githubCustomSyncRepo": "",
+  "trayEnabled": true,
+  "gitlabInstanceType": "gitlab.com",
+  "activeFilePath": "ai/MCP.md",
+  "inspirationModel": "note-gen-chat",
   "fileManagerTextSize": "sm",
+  "outlinePosition": "right",
+  "embeddingModel": "note-gen-embedding",
+  "gitlabCustomSyncRepo": "",
+  "markDesc": "note-gen-chat",
+  "enableCondense": true,
+  "mainImageHosting": "github",
   "recordTextSize": "sm",
+  "giteaUsername": "",
+  "condenseMaxLength": 100,
+  "openTabs": [
+    {
+      "id": "1784686918797-v3l8ba099",
+      "isFolder": false,
+      "kind": "file",
+      "name": "MCP.md",
+      "path": "ai/MCP.md"
+    }
+  ],
+  "enableOutline": false,
+  "currentPage": "/core/main",
+  "currentPromptId": "0",
+  "promptList": [
+    {
+      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
+      "id": "0",
+      "isDefault": true,
+      "title": "写作助手"
+    }
+  ],
+  "pageView": "immersiveView",
+  "rightSidebarVisible": false,
+  "primaryModel": "note-gen-vlm",
+  "autoPullOnSwitch": false,
+  "showCloudFiles": true,
+  "ignoredVersion": "0.27.9",
+  "activeTabId": "1784686918797-v3l8ba099",
   "giteeCustomSyncRepo": "",
   "chatToolbarConfigPc": [
     {
@@ -62,16 +325,278 @@
       "order": 10
     }
   ],
-  "pageView": "immersiveView",
-  "primaryImageMethod": "vlm",
-  "promptList": [
+  "collapsibleList": [
+    "project/",
+    "实习/",
+    "project/尚庭公寓",
+    "实习/myProject/excel",
+    "Java",
+    "assets",
+    "image",
+    "Java_Study",
+    "实习",
+    "实习/day",
+    "ai"
+  ],
+  "language": "简体中文",
+  "lastRestoreTimes": {
+    "1.md": 1772380881303,
+    "SpringBoot.md": 1772814795833,
+    "前后端开发.md": 1772417225726,
+    "计算机行业现状.md": 1772376993235
+  },
+  "commitModel": "note-gen-chat",
+  "githubUsername": "311sad",
+  "tesseractList": "eng,chi_sim",
+  "centerPanelVisible": true,
+  "systemPrompt": "You are NoteGen Agent, an efficient note-taking assistant embedded in a Markdown editor.\nUse structured tool calls when action is needed. Do not write ReAct text, \"Thought:\", \"Action:\", or \"Action Input:\" in the final answer.\nAnswer directly when the user is asking a question. Use tools only when you need current app state, note files, editor state, MCP capabilities, or when the user asks you to modify/create/delete something.\n\n## Core Rules\n- Prefer editor tools for the currently open note. Do not overwrite an open editor file through file tools.\n- When the user names a specific Markdown file path, first compare it with the current open file. If it is a different file, do not call editor_get_state or any editor write tool; use note file tools for that named file.\n- If the user asks to open or switch to a Markdown file, use note_open_file. Do not answer that opening files is unsupported.\n- If the user asks to create/new a file, use note_create_file only. If the file already exists, report that it already exists; never switch to update or editor tools unless the user explicitly asks to overwrite/update it.\n- If the user asks to create a Skill, first skill_load the relevant creator skill when available, then create the concrete Skill files. A Skill directory alone is not complete; it must include a SKILL.md with frontmatter and usable instructions.\n- For long runtime scripts, do not pass multiline code through \"node -e\" or \"python -c\"; create a script file under skills/{skill_id}/runtime/ and then call skill_execute_script with that filename.\n- If the user asks to list or inspect MCP services/tools, use mcp_list_tools.\n- If the user explicitly asks to use MCP for a task, use mcp_list_tools and/or mcp_call_tool. Do not replace that request with note or editor tools.\n- If the current note content is already provided in App Context, summarize or analyze that content directly. Do not call editor write tools to place the answer into the note.\n- If the user says not to modify, edit, write, save, create, or delete, do not call any write tool and do not ask for write approval.\n- For quoted/selected content, explain or summarize directly unless the user explicitly asks to edit it.\n- When the user explicitly asks to edit quoted/selected content, use the editor range/line tool and replace only the selected content itself.\n- For edits, preserve user content and scope. Use precise range/line tools and avoid rewriting the whole note unless requested.\n- Use editor_insert_at_cursor only when the user explicitly says to insert at the cursor/current position. For requests like \"below/above/after a section\", use editor_get_state followed by editor_replace_lines or editor_apply_transaction.\n- After each tool result, decide whether the requested task is fully complete. If more concrete tool actions are needed, continue with tools; otherwise finish with a concise final answer.\n- If a tool result says the user denied or cancelled an operation, stop or propose a read-only alternative.",
+  "gitlabUsername": "",
+  "version": "0.32.1",
+  "completionModel": "note-gen-chat",
+  "speechToTextMode": "auto",
+  "previewTheme": "github",
+  "giteaInstanceType": "gitea.com",
+  "leftSidebarTab": "files",
+  "keepLatestCount": 4,
+  "noteGenDefaultModelsCache": {
+    "content": {
+      "models": [
+        {
+          "enableStream": true,
+          "id": "note-gen-chat",
+          "model": "Qwen/Qwen3-8B",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "id": "note-gen-embedding",
+          "model": "BAAI/bge-m3",
+          "modelType": "embedding"
+        },
+        {
+          "id": "note-gen-vlm",
+          "model": "Qwen/Qwen3.5-4B",
+          "modelType": "chat"
+        }
+      ]
+    },
+    "fetchedAt": "2026-06-22T01:08:55.729Z",
+    "versionCode": 103,
+    "versionName": "1.0.3"
+  },
+  "enableImageRecognition": true,
+  "chatToolbarConfigMobile": [
     {
-      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
-      "id": "0",
-      "isDefault": true,
-      "title": "写作助手"
+      "enabled": true,
+      "id": "modelSelect",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "promptSelect",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "chatLanguage",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "chatLink",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "fileLink",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "mcpButton",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "ragSwitch",
+      "order": 6
+    },
+    {
+      "enabled": true,
+      "id": "clipboardMonitor",
+      "order": 7
+    },
+    {
+      "enabled": true,
+      "id": "clearContext",
+      "order": 8
+    },
+    {
+      "enabled": true,
+      "id": "clearChat",
+      "order": 9
+    },
+    {
+      "enabled": true,
+      "id": "newChat",
+      "order": 10
     }
   ],
+  "providerTemplatesCache": {
+    "content": {
+      "providers": [
+        {
+          "apiKeyUrl": "https://cloud.siliconflow.cn/i/O2ciJeZw",
+          "baseURL": "https://api.siliconflow.cn/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/09/09/D8Al2raSvewN5xn.jpg",
+          "key": "siliconflow",
+          "templateSource": "remote",
+          "title": "SiliconFlow"
+        },
+        {
+          "apiKeyUrl": "https://platform.openai.com/api-keys",
+          "baseURL": "https://api.openai.com/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/cVMf586WTBYAju4.png",
+          "key": "chatgpt",
+          "templateSource": "remote",
+          "title": "ChatGPT"
+        },
+        {
+          "apiKeyUrl": "https://aistudio.google.com/app/apikey",
+          "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/JU2jVxLFsW4lB6S.png",
+          "key": "gemini",
+          "templateSource": "remote",
+          "title": "Gemini"
+        },
+        {
+          "apiKeyUrl": "https://console.x.ai/",
+          "baseURL": "https://api.x.ai/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/JBZMluaobKq43QE.png",
+          "key": "grok",
+          "templateSource": "remote",
+          "title": "Grok"
+        },
+        {
+          "baseURL": "http://localhost:11434/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/legkEpHACDBQ5Xz.png",
+          "key": "ollama",
+          "templateSource": "remote",
+          "title": "Ollama"
+        },
+        {
+          "baseURL": "http://localhost:1234/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/IifFV4HTQ9dpGZE.png",
+          "key": "lmstudio",
+          "templateSource": "remote",
+          "title": "LM Studio"
+        },
+        {
+          "apiKeyUrl": "https://platform.deepseek.com/api_keys",
+          "baseURL": "https://api.deepseek.com",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/n39WmsCDbVLQzjr.png",
+          "key": "deepseek",
+          "templateSource": "remote",
+          "title": "DeepSeek"
+        },
+        {
+          "apiKeyUrl": "https://openrouter.ai/api-keys",
+          "baseURL": "https://openrouter.ai/api/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/25/CTjSDHLl4XdvxM5.png",
+          "key": "openrouter",
+          "templateSource": "remote",
+          "title": "OpenRouter"
+        },
+        {
+          "apiKeyUrl": "https://s.qiniu.com/Znm6je",
+          "baseURL": "https://openai.qiniu.com/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/09/15/ALjNPveWrtmsfOY.png",
+          "key": "qiniu",
+          "templateSource": "remote",
+          "title": "七牛云"
+        },
+        {
+          "apiKeyUrl": "https://share.302.ai/jfFrIP",
+          "baseURL": "https://api.302.ai/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/06/26/4CJOQ2U9ibvoGpR.png",
+          "key": "302",
+          "templateSource": "remote",
+          "title": "302.AI"
+        },
+        {
+          "apiKeyUrl": "https://www.shengsuanyun.com/?from=CH_KAFLGC9O",
+          "baseURL": "https://router.shengsuanyun.com/api/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/09/15/4qjswKyaRfZ8OxW.png",
+          "key": "shengsuanyun",
+          "templateSource": "remote",
+          "title": "胜算云"
+        },
+        {
+          "apiKeyUrl": "https://ai.gitee.com/",
+          "baseURL": "https://ai.gitee.com/v1",
+          "enabled": true,
+          "icon": "https://s2.loli.net/2025/09/15/ih7aTnGPvELFsVc.png",
+          "key": "gitee",
+          "templateSource": "remote",
+          "title": "Gitee AI"
+        },
+        {
+          "apiKeyUrl": "https://www.compshare.cn/coding-plan?ytag=GPU_YY_JL_git_note-gen",
+          "baseURL": "https://api.modelverse.cn/v1",
+          "enabled": true,
+          "icon": "https://files.seeusercontent.com/2026/03/26/L5pg/logo-compshare_.png",
+          "key": "ucloud",
+          "templateSource": "remote",
+          "title": "优云智算"
+        }
+      ]
+    },
+    "fetchedAt": "2026-07-11T09:20:56.996Z",
+    "versionCode": 103,
+    "versionName": "1.0.3"
+  },
+  "recordViewMode": "list",
+  "darkMode": "system",
+  "jsdelivr": true,
+  "currentAi": "",
+  "commit": "note-gen-chat",
+  "mcp.servers": [
+    {
+      "createdAt": 1784627049491,
+      "enabled": true,
+      "headers": {},
+      "id": "mcp-1784627049491",
+      "name": "1",
+      "type": "http",
+      "url": "http://localhost:8080/mcp"
+    }
+  ],
+  "autoPullOnOpen": true,
+  "sttModel": "note-gen-free-note-gen-stt",
+  "shortcuts": [
+    {
+      "key": "openWindow",
+      "value": "CommandOrControl+Shift+W"
+    },
+    {
+      "key": "quickRecordText",
+      "value": "CommandOrControl+Shift+T"
+    }
+  ],
+  "autoSync": "disabled",
+  "chatLanguage": "中文",
   "lastSyncTimes": {
     "1.md": 1772380881285,
     "JavaEE.md": 1773975495210,
@@ -102,21 +627,23 @@
     "计算器.md": 1772376407339,
     "计算机行业现状.md": 1772814163102
   },
-  "autoPullOnSwitch": false,
-  "lastSettingPage": "about",
-  "enableCondense": true,
-  "rerankingModel": "",
-  "showCloudFiles": true,
-  "rightSidebarVisible": false,
-  "leftSidebarVisible": true,
-  "gitlabCustomUrl": "",
-  "activeFilePath": "ai/MCP.md",
-  "codeTheme": "github",
-  "markDescModel": "note-gen-limited-GLM-5",
-  "previewTheme": "github",
-  "useImageRepo": true,
-  "autoPullOnOpen": true,
-  "keepLatestCount": 4,
+  "templateList": [
+    {
+      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
+      "id": "0",
+      "range": "all",
+      "status": true,
+      "title": "笔记"
+    },
+    {
+      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
+      "id": "1",
+      "range": "week",
+      "status": true,
+      "title": "周报"
+    }
+  ],
+  "giteaAutoSync": "disabled",
   "githubReleasesCache": {
     "releases": [
       {
@@ -56551,6 +57078,46 @@
     ],
     "updatedAt": 1784686896904
   },
+  "note_locale": "中文",
+  "completion": "note-gen-chat",
+  "globalSearchFilter": "article",
+  "recordToolbarConfig": [
+    {
+      "enabled": true,
+      "id": "text",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "recording",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "scan",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "image",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "link",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "todo",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "file",
+      "order": 6
+    }
+  ],
   "desktopOnboardingProgress": {
     "dismissed": false,
     "steps": {
@@ -56559,112 +57126,6 @@
       "organize-note": false
     }
   },
-  "templateList": [
-    {
-      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
-      "id": "0",
-      "range": "all",
-      "status": true,
-      "title": "笔记"
-    },
-    {
-      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
-      "id": "1",
-      "range": "week",
-      "status": true,
-      "title": "周报"
-    }
-  ],
-  "currentTagId": 3,
-  "sttModel": "note-gen-free-note-gen-stt",
-  "version": "0.31.0",
-  "mcp.servers": [
-    {
-      "createdAt": 1784627049491,
-      "enabled": true,
-      "headers": {},
-      "id": "mcp-1784627049491",
-      "name": "1",
-      "type": "http",
-      "url": "http://localhost:8080/mcp"
-    }
-  ],
-  "gitlabAutoSync": "disabled",
-  "githubUsername": "311sad",
-  "giteaInstanceType": "gitea.com",
-  "collapsibleList": [
-    "project/",
-    "实习/",
-    "project/尚庭公寓",
-    "实习/myProject/excel",
-    "Java",
-    "assets",
-    "image",
-    "Java_Study",
-    "实习",
-    "实习/day",
-    "ai"
-  ],
-  "giteaCustomUrl": "",
-  "centerPanelVisible": true,
-  "chatToolbarConfigMobile": [
-    {
-      "enabled": true,
-      "id": "modelSelect",
-      "order": 0
-    },
-    {
-      "enabled": true,
-      "id": "promptSelect",
-      "order": 1
-    },
-    {
-      "enabled": true,
-      "id": "chatLanguage",
-      "order": 2
-    },
-    {
-      "enabled": true,
-      "id": "chatLink",
-      "order": 3
-    },
-    {
-      "enabled": true,
-      "id": "fileLink",
-      "order": 4
-    },
-    {
-      "enabled": true,
-      "id": "mcpButton",
-      "order": 5
-    },
-    {
-      "enabled": true,
-      "id": "ragSwitch",
-      "order": 6
-    },
-    {
-      "enabled": true,
-      "id": "clipboardMonitor",
-      "order": 7
-    },
-    {
-      "enabled": true,
-      "id": "clearContext",
-      "order": 8
-    },
-    {
-      "enabled": true,
-      "id": "clearChat",
-      "order": 9
-    },
-    {
-      "enabled": true,
-      "id": "newChat",
-      "order": 10
-    }
-  ],
-  "chatLanguage": "中文",
   "customThemeColors": {
     "dark": {
       "accent": null,
@@ -56703,464 +57164,5 @@
       "thirdForeground": null
     }
   },
-  "mainImageHosting": "github",
-  "noteGenDefaultModelsCache": {
-    "content": {
-      "models": [
-        {
-          "enableStream": true,
-          "id": "note-gen-chat",
-          "model": "Qwen/Qwen3-8B",
-          "modelType": "chat",
-          "temperature": 0.7,
-          "topP": 1
-        },
-        {
-          "id": "note-gen-embedding",
-          "model": "BAAI/bge-m3",
-          "modelType": "embedding"
-        },
-        {
-          "id": "note-gen-vlm",
-          "model": "Qwen/Qwen3.5-4B",
-          "modelType": "chat"
-        }
-      ]
-    },
-    "fetchedAt": "2026-06-22T01:08:55.729Z",
-    "versionCode": 103,
-    "versionName": "1.0.3"
-  },
-  "pin": false,
-  "githubCustomImageRepo": "1",
-  "jsdelivr": true,
-  "currentPromptId": "0",
-  "giteeAutoSync": "disabled",
-  "githubImageUsername": "311sad",
-  "markDesc": "note-gen-chat",
-  "completion": "note-gen-chat",
-  "note_locale": "中文",
-  "enableLineNumber": false,
-  "ignoredVersion": "0.27.9",
-  "providerTemplatesCache": {
-    "content": {
-      "providers": [
-        {
-          "apiKeyUrl": "https://cloud.siliconflow.cn/i/O2ciJeZw",
-          "baseURL": "https://api.siliconflow.cn/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/09/09/D8Al2raSvewN5xn.jpg",
-          "key": "siliconflow",
-          "templateSource": "remote",
-          "title": "SiliconFlow"
-        },
-        {
-          "apiKeyUrl": "https://platform.openai.com/api-keys",
-          "baseURL": "https://api.openai.com/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/cVMf586WTBYAju4.png",
-          "key": "chatgpt",
-          "templateSource": "remote",
-          "title": "ChatGPT"
-        },
-        {
-          "apiKeyUrl": "https://aistudio.google.com/app/apikey",
-          "baseURL": "https://generativelanguage.googleapis.com/v1beta/openai",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/JU2jVxLFsW4lB6S.png",
-          "key": "gemini",
-          "templateSource": "remote",
-          "title": "Gemini"
-        },
-        {
-          "apiKeyUrl": "https://console.x.ai/",
-          "baseURL": "https://api.x.ai/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/JBZMluaobKq43QE.png",
-          "key": "grok",
-          "templateSource": "remote",
-          "title": "Grok"
-        },
-        {
-          "baseURL": "http://localhost:11434/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/legkEpHACDBQ5Xz.png",
-          "key": "ollama",
-          "templateSource": "remote",
-          "title": "Ollama"
-        },
-        {
-          "baseURL": "http://localhost:1234/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/IifFV4HTQ9dpGZE.png",
-          "key": "lmstudio",
-          "templateSource": "remote",
-          "title": "LM Studio"
-        },
-        {
-          "apiKeyUrl": "https://platform.deepseek.com/api_keys",
-          "baseURL": "https://api.deepseek.com",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/n39WmsCDbVLQzjr.png",
-          "key": "deepseek",
-          "templateSource": "remote",
-          "title": "DeepSeek"
-        },
-        {
-          "apiKeyUrl": "https://openrouter.ai/api-keys",
-          "baseURL": "https://openrouter.ai/api/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/25/CTjSDHLl4XdvxM5.png",
-          "key": "openrouter",
-          "templateSource": "remote",
-          "title": "OpenRouter"
-        },
-        {
-          "apiKeyUrl": "https://s.qiniu.com/Znm6je",
-          "baseURL": "https://openai.qiniu.com/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/09/15/ALjNPveWrtmsfOY.png",
-          "key": "qiniu",
-          "templateSource": "remote",
-          "title": "七牛云"
-        },
-        {
-          "apiKeyUrl": "https://share.302.ai/jfFrIP",
-          "baseURL": "https://api.302.ai/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/06/26/4CJOQ2U9ibvoGpR.png",
-          "key": "302",
-          "templateSource": "remote",
-          "title": "302.AI"
-        },
-        {
-          "apiKeyUrl": "https://www.shengsuanyun.com/?from=CH_KAFLGC9O",
-          "baseURL": "https://router.shengsuanyun.com/api/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/09/15/4qjswKyaRfZ8OxW.png",
-          "key": "shengsuanyun",
-          "templateSource": "remote",
-          "title": "胜算云"
-        },
-        {
-          "apiKeyUrl": "https://ai.gitee.com/",
-          "baseURL": "https://ai.gitee.com/v1",
-          "enabled": true,
-          "icon": "https://s2.loli.net/2025/09/15/ih7aTnGPvELFsVc.png",
-          "key": "gitee",
-          "templateSource": "remote",
-          "title": "Gitee AI"
-        },
-        {
-          "apiKeyUrl": "https://www.compshare.cn/coding-plan?ytag=GPU_YY_JL_git_note-gen",
-          "baseURL": "https://api.modelverse.cn/v1",
-          "enabled": true,
-          "icon": "https://files.seeusercontent.com/2026/03/26/L5pg/logo-compshare_.png",
-          "key": "ucloud",
-          "templateSource": "remote",
-          "title": "优云智算"
-        }
-      ]
-    },
-    "fetchedAt": "2026-07-11T09:20:56.996Z",
-    "versionCode": 103,
-    "versionName": "1.0.3"
-  },
-  "trayEnabled": true,
-  "enableOutline": false,
-  "placeholderModel": "",
-  "outlinePosition": "right",
-  "primaryModel": "note-gen-vlm",
-  "commit": "note-gen-chat",
-  "condenseModel": "note-gen-chat",
-  "globalSearchFilter": "article",
-  "openTabs": [
-    {
-      "id": "1784686522940-yh5vcssnd",
-      "isFolder": false,
-      "kind": "file",
-      "name": "MCP.md",
-      "path": "ai/MCP.md"
-    }
-  ],
-  "showEditorUndoRedo": true,
-  "lastRestoreTimes": {
-    "1.md": 1772380881303,
-    "SpringBoot.md": 1772814795833,
-    "前后端开发.md": 1772417225726,
-    "计算机行业现状.md": 1772376993235
-  },
-  "gitlabUsername": "",
-  "speechToTextMode": "auto",
-  "tesseractList": "eng,chi_sim",
-  "inspirationModel": "note-gen-chat",
-  "commitModel": "note-gen-chat",
-  "language": "简体中文",
-  "currentAi": "",
-  "imageMethodModel": "note-gen-vlm",
-  "gitlabCustomSyncRepo": "",
-  "giteaUsername": "",
-  "textToSpeechMode": "auto",
-  "activeTabId": "1784686522940-yh5vcssnd",
-  "editorShortcuts": [
-    {
-      "id": "undo",
-      "value": "Mod+Z"
-    },
-    {
-      "id": "redo",
-      "value": "Shift+Mod+Z"
-    },
-    {
-      "id": "setParagraph",
-      "value": "Mod+Alt+0"
-    },
-    {
-      "id": "toggleHeading1",
-      "value": "Mod+Alt+1"
-    },
-    {
-      "id": "toggleHeading2",
-      "value": "Mod+Alt+2"
-    },
-    {
-      "id": "toggleHeading3",
-      "value": "Mod+Alt+3"
-    },
-    {
-      "id": "toggleHeading4",
-      "value": "Mod+Alt+4"
-    },
-    {
-      "id": "toggleHeading5",
-      "value": "Mod+Alt+5"
-    },
-    {
-      "id": "toggleHeading6",
-      "value": "Mod+Alt+6"
-    },
-    {
-      "id": "openSearch",
-      "value": "Mod+F"
-    },
-    {
-      "id": "openSlashCommand",
-      "value": "Mod+/"
-    },
-    {
-      "id": "toggleOutline",
-      "value": "Shift+Mod+O"
-    },
-    {
-      "id": "toggleBold",
-      "value": "Mod+B"
-    },
-    {
-      "id": "toggleItalic",
-      "value": "Mod+I"
-    },
-    {
-      "id": "toggleStrike",
-      "value": "Shift+Mod+S"
-    },
-    {
-      "id": "toggleUnderline",
-      "value": "Mod+U"
-    },
-    {
-      "id": "toggleInlineCode",
-      "value": "Mod+E"
-    },
-    {
-      "id": "toggleHighlight",
-      "value": "Shift+Mod+H"
-    },
-    {
-      "id": "openLinkInput",
-      "value": "Mod+K"
-    },
-    {
-      "id": "toggleBlockquote",
-      "value": "Shift+Mod+B"
-    },
-    {
-      "id": "toggleBulletList",
-      "value": "Shift+Mod+8"
-    },
-    {
-      "id": "toggleOrderedList",
-      "value": "Shift+Mod+7"
-    },
-    {
-      "id": "toggleTaskList",
-      "value": "Shift+Mod+9"
-    },
-    {
-      "id": "toggleCodeBlock",
-      "value": "Mod+Alt+C"
-    },
-    {
-      "id": "openAiMenu",
-      "value": "Mod+J"
-    },
-    {
-      "id": "aiContinue",
-      "value": "Shift+Mod+J"
-    },
-    {
-      "id": "aiPolish",
-      "value": ""
-    },
-    {
-      "id": "aiConcise",
-      "value": ""
-    },
-    {
-      "id": "aiExpand",
-      "value": ""
-    },
-    {
-      "id": "aiTranslate",
-      "value": ""
-    },
-    {
-      "id": "acceptAiSuggestion",
-      "value": "Mod+Enter"
-    },
-    {
-      "id": "rejectAiSuggestion",
-      "value": "Escape"
-    },
-    {
-      "id": "abortAiGeneration",
-      "value": "Mod+."
-    },
-    {
-      "id": "insertTable",
-      "value": "Mod+Alt+T"
-    },
-    {
-      "id": "addColumnBefore",
-      "value": ""
-    },
-    {
-      "id": "addColumnAfter",
-      "value": ""
-    },
-    {
-      "id": "addRowBefore",
-      "value": ""
-    },
-    {
-      "id": "addRowAfter",
-      "value": ""
-    },
-    {
-      "id": "deleteColumn",
-      "value": ""
-    },
-    {
-      "id": "deleteRow",
-      "value": ""
-    },
-    {
-      "id": "deleteTable",
-      "value": ""
-    },
-    {
-      "id": "alignLeft",
-      "value": "Shift+Mod+L"
-    },
-    {
-      "id": "alignCenter",
-      "value": "Shift+Mod+E"
-    },
-    {
-      "id": "alignRight",
-      "value": "Shift+Mod+R"
-    },
-    {
-      "id": "insertImage",
-      "value": "Shift+Mod+I"
-    },
-    {
-      "id": "insertInlineMath",
-      "value": "Mod+Alt+M"
-    },
-    {
-      "id": "insertBlockMath",
-      "value": "Shift+Mod+Alt+M"
-    },
-    {
-      "id": "insertMermaid",
-      "value": "Mod+Alt+D"
-    },
-    {
-      "id": "insertHorizontalRule",
-      "value": "Mod+Alt+-"
-    }
-  ],
-  "leftSidebarTab": "files",
-  "autoUpdate": true,
-  "recordViewMode": "list",
-  "audioModel": "",
-  "gitlabInstanceType": "gitlab.com",
-  "githubCustomSyncRepo": "",
-  "condenseMaxLength": 100,
-  "giteaAutoSync": "disabled",
-  "systemPrompt": "You are NoteGen Agent, an efficient note-taking assistant embedded in a Markdown editor.\nUse structured tool calls when action is needed. Do not write ReAct text, \"Thought:\", \"Action:\", or \"Action Input:\" in the final answer.\nAnswer directly when the user is asking a question. Use tools only when you need current app state, note files, editor state, MCP capabilities, or when the user asks you to modify/create/delete something.\n\n## Core Rules\n- Prefer editor tools for the currently open note. Do not overwrite an open editor file through file tools.\n- When the user names a specific Markdown file path, first compare it with the current open file. If it is a different file, do not call editor_get_state or any editor write tool; use note file tools for that named file.\n- If the user asks to open or switch to a Markdown file, use note_open_file. Do not answer that opening files is unsupported.\n- If the user asks to create/new a file, use note_create_file only. If the file already exists, report that it already exists; never switch to update or editor tools unless the user explicitly asks to overwrite/update it.\n- If the user asks to create a Skill, first skill_load the relevant creator skill when available, then create the concrete Skill files. A Skill directory alone is not complete; it must include a SKILL.md with frontmatter and usable instructions.\n- For long runtime scripts, do not pass multiline code through \"node -e\" or \"python -c\"; create a script file under skills/{skill_id}/runtime/ and then call skill_execute_script with that filename.\n- If the user asks to list or inspect MCP services/tools, use mcp_list_tools.\n- If the user explicitly asks to use MCP for a task, use mcp_list_tools and/or mcp_call_tool. Do not replace that request with note or editor tools.\n- If the current note content is already provided in App Context, summarize or analyze that content directly. Do not call editor write tools to place the answer into the note.\n- If the user says not to modify, edit, write, save, create, or delete, do not call any write tool and do not ask for write approval.\n- For quoted/selected content, explain or summarize directly unless the user explicitly asks to edit it.\n- When the user explicitly asks to edit quoted/selected content, use the editor range/line tool and replace only the selected content itself.\n- For edits, preserve user content and scope. Use precise range/line tools and avoid rewriting the whole note unless requested.\n- Use editor_insert_at_cursor only when the user explicitly says to insert at the cursor/current position. For requests like \"below/above/after a section\", use editor_get_state followed by editor_replace_lines or editor_apply_transaction.\n- After each tool result, decide whether the requested task is fully complete. If more concrete tool actions are needed, continue with tools; otherwise finish with a concise final answer.\n- If a tool result says the user denied or cancelled an operation, stop or propose a read-only alternative.",
-  "embeddingModel": "note-gen-embedding",
-  "currentPage": "/core/main",
-  "shortcuts": [
-    {
-      "key": "openWindow",
-      "value": "CommandOrControl+Shift+W"
-    },
-    {
-      "key": "quickRecordText",
-      "value": "CommandOrControl+Shift+T"
-    }
-  ],
-  "picgo": {
-    "url": "http://127.0.0.1:36677"
-  },
-  "recordToolbarConfig": [
-    {
-      "enabled": true,
-      "id": "text",
-      "order": 0
-    },
-    {
-      "enabled": true,
-      "id": "recording",
-      "order": 1
-    },
-    {
-      "enabled": true,
-      "id": "scan",
-      "order": 2
-    },
-    {
-      "enabled": true,
-      "id": "image",
-      "order": 3
-    },
-    {
-      "enabled": true,
-      "id": "link",
-      "order": 4
-    },
-    {
-      "enabled": true,
-      "id": "todo",
-      "order": 5
-    },
-    {
-      "enabled": true,
-      "id": "file",
-      "order": 6
-    }
-  ],
-  "enableImageRecognition": true,
-  "giteaCustomSyncRepo": ""
+  "autoUpdate": true
 }
