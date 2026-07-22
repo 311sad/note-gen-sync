@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-07-21T09:39:05.332Z",
-  "updatedAtMs": 1784626745332,
+  "updatedAt": "2026-07-22T02:22:12.847Z",
+  "updatedAtMs": 1784686932847,
   "deviceId": "device_1782090859712_qr5mvjo29",
   "provider": "github",
   "domains": [
@@ -21,5 +21,5 @@
     ],
     "meta": ".data/meta.json"
   },
-  "appVersion": "0.31.0"
+  "appVersion": "0.32.1"
 }
