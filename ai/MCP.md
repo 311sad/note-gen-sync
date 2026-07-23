@@ -7,10 +7,11 @@
 | **MCP Client** | 消费远程工具   | ① 配置 SSE 连接地址 → ② 注入 `ToolCallbackProvider`，其会自动访问sse地址并获取工具→ ③ Spring AI 自动识别并调用远程工具 → ④通过 `defaultToolCallbacks()` 绑定到 ChatClient |
 
 
-  
-
-
 MCP（Model Context Protocol，模型上下文协议）开发的核心在于构建一个标准化的双向通信通道，让大语言模型能够安全地访问外部数据和执行工具。开发过程主要涉及理解其C/S架构、配置资源（Resources）/提示词（Prompts）/工具（Tools）三大核心组件、选择合适的传输层，并处理好系统对接时的权限隔离与微服务框架整合。它基于 JSON-RPC 标准，规范了 AI 应用程序（MCP Client，如前端对话框或 AI 代理）与各类外部数据源或工具（MCP Server）之间的交互标准。
+
+**MCP 如何实现标准化连接**
+
+底层消息协议基于JSON-RPC协议，传输基于Studio/SSE/Streamable HTTP
 
 # 使用Java开发MCP
 
@@ -117,6 +118,40 @@ spring:
         sse-message-endpoint: /mcp
         capabilities:
           tool: true
+```
+
+支持**Streamable HTTP**
+
+**更改依赖和配置文件**
+
+&nbsp;
+
+```
+<artifactId>spring-ai-starter-mcp-server-webflux</artifactId>
+```
+
+&nbsp;
+
+```yaml
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        enabled: true
+        name: mcp-server
+        version: 1.0.0
+        # SSE 模式（已注释）
+        # sse-endpoint: /sse
+        # sse-message-endpoint: /mcp
+        # Streamable HTTP 模式
+        type: SYNC
+       protocol: STREAMABLE
+        capabilities:
+          tool: true
+server:
+  port: 8081
 ```
 
 
