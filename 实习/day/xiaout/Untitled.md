@@ -48,13 +48,19 @@
 
 /pages/aggregation/index 
 
-出海小工具页面，立即探索与更多服务按钮点击没有反应。径排查发现，更多服务按钮的前端代码只有html模板，没有绑定click事件，所以用户点击没有事件触发。
+出海小工具页面，立即探索与更多服务按钮点击没有反应。径排查发现，更多服务按钮的前端代码只有html模板，没有绑定click事件，所以用户点击没有事件触发。立即探索所在的模块名为aggregation-promo，绑定了click函数openPromoBanner，该函数的逻辑是根据前端请求GET /api/page-banners?key=aggregation返回的promoBanner.url属性路由跳转，通过控制台返回的json数据的url是NO_ACTION表示不做任何跳转,只当作普通Banner页面展示,所以用户点击后做静默反应.
 
 &nbsp;
 
-&nbsp;
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/5a74e524-fee0-4a64-855c-29e8cb6021e2.png)
 
 &nbsp;
+
+<img src="https://cdn.jsdelivr.net/gh/311sad/1@main/4008ab70-27db-496e-89c3-8659eb1a0e0e.png" alt="image.png" width="503" height="205">
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/20c71032-d001-424f-bd58-5e83344a3d48.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/e212e7e0-ec5b-4849-83e1-ba64243dbd4b.png)
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/913e15d6-8efe-4188-9151-532e1ab1ccd5.png)
 
