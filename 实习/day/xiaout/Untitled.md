@@ -16,9 +16,9 @@
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/b866b94e-6a53-45f7-8e83-8637a17bfc0b.png)
 
-`pages/features/ai-recommend/index` **(AI 智能推荐)**
+`pages/features/ai-recommend/index` **(AI 智能推荐)         1**
 
-**入口在首页**，但似乎功能尚未实现完全，当用户发送消息后，前端发送请求POST [http://127.0.0.1:8080/api/ai/recommend/chat](http://127.0.0.1:8080/api/ai/recommend/chat) 与[http://127.0.0.1:8080/api/ai/recommend/chat/stream](http://127.0.0.1:8080/api/ai/recommend/chat/stream) 但后端只实现了返回大文本的/api/consult/chat没有实现流式返回接口，与前端请求存在差异，返回404.应该是前端使用了错误的请求路径。
+**入口在首页**，但似乎功能尚未实现完全，当用户发送消息后，前端发送请求POST [http://127.0.0.1:8080/api/ai/recommend/chat](http://127.0.0.1:8080/api/ai/recommend/chat) 与[http://127.0.0.1:8080/api/ai/recommend/chat/stream](http://127.0.0.1:8080/api/ai/recommend/chat/stream) ,并返回404但后端只实现了返回大文本的/api/consult/chat没有实现流式返回接口，与前端请求存在差异，返回404.应该是前端使用了错误的请求路径。
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/9af56eaa-0145-41ca-a617-b3dca9bd22e0.png)
 
@@ -28,9 +28,9 @@
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/13c5a3ad-db4f-4cfe-95a1-f5577be626a7.png)
 
-`pages/profile/work-orders/index` **(机构工单系统)**
+`pages/profile/work-orders/index` **(机构工单系统)  1**
 
-该入口被隐藏是因为渲染菜单时设置了参数canManageWorkOrders判断，而该参数在逻辑上应该由后端的GET /api/user/me接口返回，但后端该接口根本就没有计算返回该字段，所以该字段的默认值为false，该功能入口默认隐藏。没有起到根据用户不同身份开关的效果。
+在阅读前端代码时发现一个被隐藏的入口代码,该入口被隐藏是因为渲染菜单时设置了参数canManageWorkOrders判断，而该参数在逻辑上应该由后端的GET /api/user/me接口返回，但后端该接口根本就没有计算返回该字段，所以该字段的默认值为false，该功能入口默认隐藏。没有起到根据用户不同身份开关的效果。
 
 解决办法：`MiniAppPortalService.java` 的 `getCurrentUser()` 响应数据中，根据账号类型添加can_manage_work_orders字段的返回值即可。
 
@@ -58,7 +58,7 @@
 
 <img src="https://cdn.jsdelivr.net/gh/311sad/1@main/4008ab70-27db-496e-89c3-8659eb1a0e0e.png" alt="image.png" width="503" height="205">
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/20c71032-d001-424f-bd58-5e83344a3d48.png)
+<img src="https://cdn.jsdelivr.net/gh/311sad/1@main/20c71032-d001-424f-bd58-5e83344a3d48.png" alt="image.png" width="503" height="132">
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/e212e7e0-ec5b-4849-83e1-ba64243dbd4b.png)
 
