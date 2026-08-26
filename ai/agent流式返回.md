@@ -67,3 +67,26 @@ _extract_json_block 提取json
 `model_dump_json`：Pydantic 模型 → JSON 字符串（V2 版 `.json()`）
 
 yield是一种用于创建生成器的关键字,它不会像return一样直接销毁函数的运行状态,而是停下来输出后继续运行函数.
+
+---
+
+## 前端接收流式消息（SSE）的方式
+
+### **一、 主流实现方式**
+
+#### **1. Fetch API +** `ReadableStream`**（最常用，推荐）**
+
+- **特点**：支持 `POST` 请求（可带请求头、复杂 Body 参数），非常适合大模型对话场景。
+- **原理**：通过 `response.body.getReader()` 获取字节流读取器，配合 `TextDecoder` 实时转码并追加到 UI。
+
+#### **2. 原生** `EventSource` **(SSE - Server-Sent Events)**
+
+- **特点**：浏览器原生支持 HTTP 长连接推送。
+- **局限**：仅支持 `GET` 请求，且无法方便地配置 Header（如传输 Auth Token）。
+
+#### **3.** `WebSocket`
+
+- **特点**：双向全双工通信。**双向、高频、低延迟、有状态**的场景才使用。
+- **适用场景**：实时游戏、多方协作、聊天室等需要客户端频繁向服务端推送数据的场景。
+
+&nbsp;
