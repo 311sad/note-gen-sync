@@ -1,0 +1,461 @@
+{
+  "enableCondense": true,
+  "gitlabCustomUrl": "",
+  "githubImageUsername": "311sad",
+  "leftSidebarTab": "files",
+  "giteaUsername": "",
+  "giteaCustomSyncRepo": "",
+  "mainImageHosting": "github",
+  "currentPromptId": "0",
+  "gitlabUsername": "",
+  "contentTextScale": 100,
+  "darkMode": "system",
+  "giteaAccessToken": "",
+  "recordTextSize": "sm",
+  "githubCustomImageRepo": "1",
+  "condenseMaxLength": 100,
+  "gitlabAutoSync": "disabled",
+  "centerPanelVisible": true,
+  "giteaCustomUrl": "",
+  "note_locale": "中文",
+  "primaryBackupMethod": "github",
+  "markDescModel": "note-gen-chat",
+  "picgo": {
+    "url": "http://127.0.0.1:36677"
+  },
+  "outlinePosition": "right",
+  "workspacePath": "",
+  "gitlabInstanceType": "gitlab.com",
+  "tesseractList": "eng,chi_sim",
+  "useImageRepo": true,
+  "uiScale": 100,
+  "giteaAutoSync": "disabled",
+  "activeTabId": "1773634842522-yvq5409ah",
+  "showEditorUndoRedo": true,
+  "primaryModel": "note-gen-chat",
+  "jsdelivr": true,
+  "workspaceHistory": [],
+  "chatToolbarConfigPc": [
+    {
+      "enabled": true,
+      "id": "modelSelect",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "promptSelect",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "chatLanguage",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "chatLink",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "fileLink",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "mcpButton",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "ragSwitch",
+      "order": 6
+    },
+    {
+      "enabled": true,
+      "id": "clipboardMonitor",
+      "order": 7
+    },
+    {
+      "enabled": true,
+      "id": "clearContext",
+      "order": 8
+    },
+    {
+      "enabled": true,
+      "id": "clearChat",
+      "order": 9
+    },
+    {
+      "enabled": true,
+      "id": "newChat",
+      "order": 10
+    }
+  ],
+  "placeholderModel": "",
+  "githubUsername": "311sad",
+  "aiModelList": [
+    {
+      "apiKey": "sk-1eaNsBvrfrF4hpwdo6AiQlFzcEtZK7GUpBlOcg03Dm3xunbQ",
+      "baseURL": "https://api.notegen.top/v1",
+      "key": "note-gen-free",
+      "models": [
+        {
+          "enableStream": true,
+          "id": "note-gen-chat",
+          "model": "Qwen/Qwen3-8B",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "id": "note-gen-embedding",
+          "model": "BAAI/bge-m3",
+          "modelType": "embedding",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "enableStream": true,
+          "id": "note-gen-vlm",
+          "model": "THUDM/GLM-4.1V-9B-Thinking",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        }
+      ],
+      "title": "NoteGen Free"
+    },
+    {
+      "apiKey": "sk-1eaNsBvrfrF4hpwdo6AiQlFzcEtZK7GUpBlOcg03Dm3xunbQ",
+      "baseURL": "https://api.notegen.top/v1",
+      "key": "note-gen-limited",
+      "models": [
+        {
+          "enableStream": true,
+          "id": "note-gen-limited-GLM-5",
+          "model": "GLM-5",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "enableStream": true,
+          "id": "note-gen-limited-Qwen/Qwen3.5-4B",
+          "model": "Qwen/Qwen3.5-4B",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "enableStream": true,
+          "id": "note-gen-limited-deepseek-ai/DeepSeek-V3.2",
+          "model": "deepseek-ai/DeepSeek-V3.2",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "enableStream": true,
+          "id": "note-gen-limited-MiniMax-M2.5",
+          "model": "MiniMax-M2.5",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        },
+        {
+          "enableStream": true,
+          "id": "note-gen-limited-Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "modelType": "chat",
+          "temperature": 0.7,
+          "topP": 1
+        }
+      ],
+      "title": "NoteGen Limited"
+    }
+  ],
+  "language": "简体中文",
+  "collapsibleList": [
+    "",
+    "assets",
+    "image",
+    "images",
+    "SpringBoot",
+    "Java",
+    "Java/Stream"
+  ],
+  "commitModel": "note-gen-chat",
+  "condenseModel": "note-gen-chat",
+  "currentTagId": 1,
+  "enableLineNumber": false,
+  "promptList": [
+    {
+      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
+      "id": "0",
+      "isDefault": true,
+      "title": "写作助手"
+    }
+  ],
+  "keepLatestCount": 4,
+  "lastSettingPage": "dev",
+  "rerankingModel": "",
+  "customThemeColors": {
+    "dark": {
+      "accent": null,
+      "accentForeground": null,
+      "background": null,
+      "border": null,
+      "card": null,
+      "cardForeground": null,
+      "foreground": null,
+      "muted": null,
+      "mutedForeground": null,
+      "primary": null,
+      "primaryForeground": null,
+      "secondary": null,
+      "secondaryForeground": null,
+      "shadow": null,
+      "third": null,
+      "thirdForeground": null
+    },
+    "light": {
+      "accent": null,
+      "accentForeground": null,
+      "background": null,
+      "border": null,
+      "card": null,
+      "cardForeground": null,
+      "foreground": null,
+      "muted": null,
+      "mutedForeground": null,
+      "primary": null,
+      "primaryForeground": null,
+      "secondary": null,
+      "secondaryForeground": null,
+      "shadow": null,
+      "third": null,
+      "thirdForeground": null
+    }
+  },
+  "currentPage": "/core/main",
+  "giteeCustomSyncRepo": "",
+  "version": "0.27.0",
+  "sttModel": "",
+  "gitlabCustomSyncRepo": "",
+  "assetsPath": "assets",
+  "lastSyncTimes": {
+    "1.md": 1772380881285,
+    "SpringBoot.md": 1773478676390,
+    "SpringBoot项目.md": 1773478946362,
+    "app开发.md": 1772376083086,
+    "readme.md": 1772814028562,
+    "stream.md": 1772814030043,
+    "前后端开发.md": 1772774082653,
+    "学习spring_boot的线路.md": 1772522471247,
+    "计算器.md": 1772376407339,
+    "计算机行业现状.md": 1772814163102
+  },
+  "pin": false,
+  "commit": "note-gen-chat",
+  "completion": "note-gen-chat",
+  "autoUpdate": true,
+  "autoPullOnSwitch": false,
+  "recordToolbarConfig": [
+    {
+      "enabled": true,
+      "id": "text",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "recording",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "scan",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "image",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "link",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "file",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "todo",
+      "order": 6
+    }
+  ],
+  "templateList": [
+    {
+      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
+      "id": "0",
+      "range": "all",
+      "status": true,
+      "title": "笔记"
+    },
+    {
+      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
+      "id": "1",
+      "range": "week",
+      "status": true,
+      "title": "周报"
+    }
+  ],
+  "codeTheme": "github",
+  "primaryImageMethod": "vlm",
+  "markDesc": "note-gen-chat",
+  "githubImageAccessToken": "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",
+  "embeddingModel": "note-gen-embedding",
+  "autoSync": "120",
+  "imageMethodModel": "note-gen-vlm",
+  "openTabs": [
+    {
+      "id": "1773554539769-ocs0r8xjx",
+      "isFolder": false,
+      "name": "readme.md",
+      "path": "readme.md"
+    },
+    {
+      "id": "1773634837965-t8742vp2x",
+      "isFolder": false,
+      "name": "项目2__StudentsSystem.md",
+      "path": "SpringBoot/项目2__StudentsSystem.md"
+    },
+    {
+      "id": "1773634842522-yvq5409ah",
+      "isFolder": false,
+      "name": "SpringBoot项目1.md",
+      "path": "SpringBoot/SpringBoot项目1.md"
+    },
+    {
+      "id": "1773634843304-ooiey5fl2",
+      "isFolder": false,
+      "name": "学习spring_boot的线路.md",
+      "path": "SpringBoot/学习spring_boot的线路.md"
+    }
+  ],
+  "githubCustomSyncRepo": "",
+  "currentAi": "",
+  "giteaInstanceType": "gitea.com",
+  "autoPullOnOpen": false,
+  "showCloudFiles": true,
+  "syncedFileShas": {
+    "1.md": "56a6051ca2b02b04ef92d5150c9ef600403cb1de",
+    "Java_IO.md": "c6a8a3689a739c0e97329fb73413cfebdaf8bb94",
+    "Maven.md": "9a7fe78340a80a161e6cfabf17a0e992aca1f8af",
+    "SpringBoot.md": "cfc0233cd1f8549d655c173fc68fca30646f328b",
+    "SpringBoot/SpringBoot项目1.md": "9f91198a0ec45ee027ad94903488d8a8d0672a13",
+    "SpringBoot/项目2__StudentsSystem.md": "7e6d9731e287ec3d20a80596e54a68f6cede6e7e",
+    "SpringBoot项目.md": "840c7ef179fbb6ebdf151af6350522190a36ad53",
+    "StringBoot.md": "31d679c9d679032e89518b6d420a87dd179be179",
+    "app开发.md": "44e4f9ef25a83bb189bc6205c879673cfb8435ba",
+    "readme.md": "f322297be4077aecec1e269c9455f5670fcfde66",
+    "stream.md": "07b42959ec3c8a84a243e585fcbf24649c4d4f7b",
+    "前后端开发.md": "7f664286514e8ac1e679e6901d413b85a9afa4e6",
+    "学习spring_boot的线路.md": "fdf2dd7ea77bc717ea1287bbd43fe04d9992410c",
+    "计算器.md": "efd2c5356d696267b4d9a88184f58051b889d0c9",
+    "计算机行业现状.md": "3ecdf94f7e78ee0badcf22c951b727960b6821a3"
+  },
+  "audioModel": "",
+  "lastRestoreTimes": {
+    "1.md": 1772380881303,
+    "SpringBoot.md": 1772814795833,
+    "前后端开发.md": 1772417225726,
+    "计算机行业现状.md": 1772376993235
+  },
+  "completionModel": "note-gen-chat",
+  "accessToken": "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",
+  "inspirationModel": "note-gen-chat",
+  "trayEnabled": true,
+  "giteeAccessToken": "",
+  "gitlabAccessToken": "",
+  "leftSidebarVisible": true,
+  "shortcuts": [
+    {
+      "key": "openWindow",
+      "value": "CommandOrControl+Shift+W"
+    },
+    {
+      "key": "quickRecordText",
+      "value": "CommandOrControl+Shift+T"
+    }
+  ],
+  "previewTheme": "github",
+  "chatLanguage": "中文",
+  "enableImageRecognition": true,
+  "fileManagerTextSize": "sm",
+  "giteeAutoSync": "disabled",
+  "pageView": "immersiveView",
+  "rightSidebarVisible": false,
+  "activeFilePath": "SpringBoot/SpringBoot项目1.md",
+  "chatToolbarConfigMobile": [
+    {
+      "enabled": true,
+      "id": "modelSelect",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "promptSelect",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "chatLanguage",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "chatLink",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "fileLink",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "mcpButton",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "ragSwitch",
+      "order": 6
+    },
+    {
+      "enabled": true,
+      "id": "clipboardMonitor",
+      "order": 7
+    },
+    {
+      "enabled": true,
+      "id": "clearContext",
+      "order": 8
+    },
+    {
+      "enabled": true,
+      "id": "clearChat",
+      "order": 9
+    },
+    {
+      "enabled": true,
+      "id": "newChat",
+      "order": 10
+    }
+  ]
+}
