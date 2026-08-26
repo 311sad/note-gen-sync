@@ -27,7 +27,6 @@ normalize_key(value: Any) -> str
 
 ## **项目需求**
 
-  
 这个项目是一个本地网页端 Excel 处理工具。用户上传两张 Excel，系统自动识别哪张是 Item List、哪张是 Export，然后用 Item Code 对应 Itemid，把 Item List 中的 Material Type 映射到 Export，最终导出一个新 Excel。
 
 核心业务规则：
