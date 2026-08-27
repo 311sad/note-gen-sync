@@ -65,7 +65,7 @@
   ],
   "centerPanelVisible": true,
   "completion": "note-gen-chat",
-  "leftSidebarTab": "canvases",
+  "leftSidebarTab": "files",
   "canvasGridStyle": "dots",
   "ragStructuredKnowledgeConsent": false,
   "giteaCustomUrl": "",
@@ -411,7 +411,7 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1787707946491-22h3xkrma",
+        "activeTabId": "1787816561052-969gn3dlx",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1787306243461-a0f378kfi",
@@ -423,7 +423,10 @@
           "1787630133490-lqzz2kmkr",
           "1787730806975-7hetlylsp",
           "1787707946491-22h3xkrma",
-          "1787793324700-ut6xjj2hj"
+          "1787793324700-ut6xjj2hj",
+          "1787800392035-ay72orsn6",
+          "1787802964238-2hn5mpe7o",
+          "1787816561052-969gn3dlx"
         ]
       }
     },
@@ -498,7 +501,7 @@
   "canvasGridVisible": true,
   "showEditorStats": true,
   "currentAi": "",
-  "editorViewMode": "visual",
+  "editorViewMode": "source",
   "recordTextSize": "sm",
   "gitlabAutoSync": "disabled",
   "commit": "note-gen-chat",
