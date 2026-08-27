@@ -498,7 +498,7 @@
   "canvasGridVisible": true,
   "showEditorStats": true,
   "currentAi": "",
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "recordTextSize": "sm",
   "gitlabAutoSync": "disabled",
   "commit": "note-gen-chat",
