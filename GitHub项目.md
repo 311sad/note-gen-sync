@@ -9,3 +9,7 @@ croc  跨设备文件传输工具
 ++**[maka](https://github.com/apache/maka)**++  本地优先的agent
 
 ++**[system-design-primer](https://github.com/donnemartin/system-design-primer)**++  系统设计入门    
+
+#### **[tt-a1i/archify](https://github.com/tt-a1i/archify)**   生成代码模块架构图的skill
+
+&nbsp;
