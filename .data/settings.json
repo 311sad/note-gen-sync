@@ -435,7 +435,7 @@
   "markDescModel": "note-gen-limited-GLM-5",
   "gitlabCustomUrl": "",
   "trayEnabled": true,
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "outlinePosition": "right",
   "language": "简体中文",
   "githubUsername": "311sad",
