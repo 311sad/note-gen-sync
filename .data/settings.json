@@ -440,7 +440,7 @@
   "editorSourceWrap": true,
   "leftSidebarTab": "files",
   "giteeAutoSync": "disabled",
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "giteaAutoSync": "disabled",
   "recordCompletionBehavior": "highlight",
   "canvasWheelBehavior": "zoom",
