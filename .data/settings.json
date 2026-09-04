@@ -1,89 +1,10 @@
 {
-  "showCloudFiles": true,
-  "recordCompletionBehavior": "highlight",
-  "darkMode": "system",
-  "canvasSnapToGrid": false,
-  "enableOutline": false,
-  "leftSidebarTab": "files",
-  "showEditorUndoRedo": true,
-  "giteaCustomUrl": "",
-  "pin": false,
-  "rightSidebarVisible": false,
-  "recordViewMode": "list",
-  "inspirationModel": "note-gen-chat",
-  "currentPromptId": "0",
-  "agentSystemPromptExtension": "",
-  "completion": "note-gen-chat",
-  "primaryImageMethod": "vlm",
-  "leftSidebarVisible": true,
-  "codeTheme": "github",
+  "chatLanguage": "中文",
+  "mcp.selectedServerIds": [
+    "mcp-1784707205659-pvpi4mv"
+  ],
   "rerankingModel": "",
-  "editorWorkspaceLayout:main": {
-    "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
-    "groups": {
-      "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1787881286426-x9cqjuvix",
-        "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
-        "tabIds": [
-          "1787306243461-a0f378kfi",
-          "1787622318429-7gzas5nu5",
-          "1787623483115-klujt3fuw",
-          "1787623506830-pmps15qrz",
-          "1787630125107-dk07niu4j",
-          "1787630127775-nkoidjtkk",
-          "1787630133490-lqzz2kmkr",
-          "1787730806975-7hetlylsp",
-          "1787793324700-ut6xjj2hj",
-          "1787800392035-ay72orsn6",
-          "1787802964238-2hn5mpe7o",
-          "1787816561052-969gn3dlx",
-          "1787881286426-x9cqjuvix"
-        ]
-      }
-    },
-    "root": {
-      "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
-      "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
-      "type": "group"
-    },
-    "version": 1
-  },
-  "githubCustomImageRepo": "1",
-  "currentTagId": 3,
-  "canvasGridVisible": true,
-  "note_locale": "中文",
-  "canvasInsertBehavior": "select",
-  "templateList": [
-    {
-      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
-      "id": "0",
-      "range": "all",
-      "status": true,
-      "title": "笔记"
-    },
-    {
-      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
-      "id": "1",
-      "range": "week",
-      "status": true,
-      "title": "周报"
-    }
-  ],
-  "ragStructuredKnowledgeConsent": false,
-  "canvasManagerSortMode": "updated",
-  "shortcuts": [
-    {
-      "key": "openWindow",
-      "value": "CommandOrControl+Shift+W"
-    },
-    {
-      "key": "quickRecordText",
-      "value": "CommandOrControl+Shift+T"
-    }
-  ],
-  "canvasManagerViewMode": "grid",
   "textToSpeechMode": "auto",
-  "audioModel": "",
   "chatToolbarConfigPc": [
     {
       "enabled": true,
@@ -141,16 +62,116 @@
       "order": 10
     }
   ],
-  "canvasWheelBehavior": "zoom",
-  "recordSortMode": "newest",
-  "editorContentWidth": "full",
-  "chatLanguage": "中文",
-  "recordTextSize": "sm",
-  "jsdelivr": true,
+  "centerPanelVisible": true,
+  "globalSearchFilter": "all",
+  "fileManagerTextSize": "sm",
+  "note_locale": "中文",
+  "canvasManagerSortMode": "updated",
+  "agentCorePromptVersion": 4,
+  "giteaCustomUrl": "",
+  "autoUpdate": true,
+  "canvasManagerViewMode": "grid",
+  "customThemeColors": {
+    "dark": {
+      "accent": null,
+      "accentForeground": null,
+      "background": null,
+      "border": null,
+      "card": null,
+      "cardForeground": null,
+      "foreground": null,
+      "muted": null,
+      "mutedForeground": null,
+      "primary": null,
+      "primaryForeground": null,
+      "secondary": null,
+      "secondaryForeground": null,
+      "shadow": null,
+      "third": null,
+      "thirdForeground": null
+    },
+    "light": {
+      "accent": null,
+      "accentForeground": null,
+      "background": null,
+      "border": null,
+      "card": null,
+      "cardForeground": null,
+      "foreground": null,
+      "muted": null,
+      "mutedForeground": null,
+      "primary": null,
+      "primaryForeground": null,
+      "secondary": null,
+      "secondaryForeground": null,
+      "shadow": null,
+      "third": null,
+      "thirdForeground": null
+    }
+  },
+  "canvasGridStyle": "dots",
+  "markDescModel": "note-gen-limited-GLM-5",
   "commit": "note-gen-chat",
-  "autoSync": "disabled",
-  "ignoredVersion": "0.27.9",
-  "giteaAutoSync": "disabled",
+  "githubCustomImageRepo": "1",
+  "chatToolbarConfigMobile": [
+    {
+      "enabled": true,
+      "id": "modelSelect",
+      "order": 0
+    },
+    {
+      "enabled": true,
+      "id": "promptSelect",
+      "order": 1
+    },
+    {
+      "enabled": true,
+      "id": "chatLanguage",
+      "order": 2
+    },
+    {
+      "enabled": true,
+      "id": "chatLink",
+      "order": 3
+    },
+    {
+      "enabled": true,
+      "id": "fileLink",
+      "order": 4
+    },
+    {
+      "enabled": true,
+      "id": "mcpButton",
+      "order": 5
+    },
+    {
+      "enabled": true,
+      "id": "ragSwitch",
+      "order": 6
+    },
+    {
+      "enabled": true,
+      "id": "clipboardMonitor",
+      "order": 7
+    },
+    {
+      "enabled": true,
+      "id": "clearContext",
+      "order": 8
+    },
+    {
+      "enabled": true,
+      "id": "clearChat",
+      "order": 9
+    },
+    {
+      "enabled": true,
+      "id": "newChat",
+      "order": 10
+    }
+  ],
+  "autoPullOnOpen": true,
+  "recordViewMode": "list",
   "editorShortcuts": [
     {
       "id": "undo",
@@ -349,8 +370,88 @@
       "value": "Mod+Alt+-"
     }
   ],
+  "canvasInsertBehavior": "select",
+  "autoPullOnSwitch": false,
+  "agentSystemPromptExtension": "",
+  "codeTheme": "github",
+  "canvasSnapToGrid": false,
+  "canvasDefaultZoom": 1,
+  "markDesc": "note-gen-chat",
+  "showCloudFiles": true,
+  "promptList": [
+    {
+      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
+      "id": "0",
+      "isDefault": true,
+      "title": "写作助手"
+    }
+  ],
+  "agentPermissionMode": "ask",
   "embeddingModel": "note-gen-embedding",
-  "enableLineNumber": false,
+  "currentAi": "",
+  "audioModel": "",
+  "gitlabAutoSync": "disabled",
+  "recordTextSize": "sm",
+  "showMobileEditorToolbar": true,
+  "leftSidebarVisible": true,
+  "primaryImageMethod": "vlm",
+  "completion": "note-gen-chat",
+  "sttModel": "note-gen-free-note-gen-stt",
+  "editorWorkspaceLayout:main": {
+    "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
+    "groups": {
+      "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
+        "activeTabId": "1787881286426-x9cqjuvix",
+        "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
+        "tabIds": [
+          "1787802964238-2hn5mpe7o",
+          "1787816561052-969gn3dlx",
+          "1787881286426-x9cqjuvix",
+          "1787885445032-hm8nfcw0e",
+          "1787897232385-culcrdck8",
+          "1788141236853-pgitqovqd",
+          "1788141299064-g91i2rw0n",
+          "1788141316241-0vcd7mq4h",
+          "1788148211301-ti003j0us"
+        ]
+      }
+    },
+    "root": {
+      "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
+      "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
+      "type": "group"
+    },
+    "version": 1
+  },
+  "editorModel": "",
+  "giteaUsername": "",
+  "showSourceLineNumbers": true,
+  "darkMode": "system",
+  "shortcuts": [
+    {
+      "key": "openWindow",
+      "value": "CommandOrControl+Shift+W"
+    },
+    {
+      "key": "quickRecordText",
+      "value": "CommandOrControl+Shift+T"
+    }
+  ],
+  "editorSourceWrap": true,
+  "leftSidebarTab": "files",
+  "giteeAutoSync": "disabled",
+  "editorViewMode": "source",
+  "giteaAutoSync": "disabled",
+  "recordCompletionBehavior": "highlight",
+  "canvasWheelBehavior": "zoom",
+  "inspirationModel": "note-gen-chat",
+  "canvasGridVisible": true,
+  "githubImageUsername": "311sad",
+  "autoSync": "disabled",
+  "recordSortMode": "newest",
+  "giteaInstanceType": "gitea.com",
+  "condenseModel": "note-gen-chat",
+  "commitModel": "note-gen-chat",
   "mcp.servers": [
     {
       "createdAt": 1784627049491,
@@ -374,104 +475,41 @@
       "url": "http://127.0.0.1:8080/mcp"
     }
   ],
-  "chatToolbarConfigMobile": [
-    {
-      "enabled": true,
-      "id": "modelSelect",
-      "order": 0
-    },
-    {
-      "enabled": true,
-      "id": "promptSelect",
-      "order": 1
-    },
-    {
-      "enabled": true,
-      "id": "chatLanguage",
-      "order": 2
-    },
-    {
-      "enabled": true,
-      "id": "chatLink",
-      "order": 3
-    },
-    {
-      "enabled": true,
-      "id": "fileLink",
-      "order": 4
-    },
-    {
-      "enabled": true,
-      "id": "mcpButton",
-      "order": 5
-    },
-    {
-      "enabled": true,
-      "id": "ragSwitch",
-      "order": 6
-    },
-    {
-      "enabled": true,
-      "id": "clipboardMonitor",
-      "order": 7
-    },
-    {
-      "enabled": true,
-      "id": "clearContext",
-      "order": 8
-    },
-    {
-      "enabled": true,
-      "id": "clearChat",
-      "order": 9
-    },
-    {
-      "enabled": true,
-      "id": "newChat",
-      "order": 10
-    }
-  ],
-  "fileManagerTextSize": "sm",
-  "markDescModel": "note-gen-limited-GLM-5",
-  "gitlabCustomUrl": "",
-  "trayEnabled": true,
-  "editorViewMode": "visual",
-  "outlinePosition": "right",
-  "language": "简体中文",
-  "githubUsername": "311sad",
-  "fixedRecordTagId": null,
-  "githubImageUsername": "311sad",
-  "systemPrompt": "You are NoteGen Agent, an efficient note-taking assistant embedded in a Markdown editor.\nUse structured tool calls when action is needed. Do not write ReAct text, \"Thought:\", \"Action:\", or \"Action Input:\" in the final answer.\nAnswer directly when the user is asking a question. Use tools only when you need current app state, note files, editor state, MCP capabilities, or when the user asks you to modify/create/delete something.\n\n## Core Rules\n- Prefer editor tools for the currently open note. Do not overwrite an open editor file through file tools.\n- When the user names a specific Markdown file path, first compare it with the current open file. If it is a different file, do not call editor_get_state or any editor write tool; use note file tools for that named file.\n- If the user asks to open or switch to a Markdown file, use note_open_file. Do not answer that opening files is unsupported.\n- If the user asks to create/new a file, use note_create_file only. If the file already exists, report that it already exists; never switch to update or editor tools unless the user explicitly asks to overwrite/update it.\n- If the user asks to create a Skill, first skill_load the relevant creator skill when available, then create the concrete Skill files. A Skill directory alone is not complete; it must include a SKILL.md with frontmatter and usable instructions.\n- For long runtime scripts, do not pass multiline code through \"node -e\" or \"python -c\"; create a script file under skills/{skill_id}/runtime/ and then call skill_execute_script with that filename.\n- If the user asks to list or inspect MCP services/tools, use mcp_list_tools.\n- If the user explicitly asks to use MCP for a task, use mcp_list_tools and/or mcp_call_tool. Do not replace that request with note or editor tools.\n- If the current note content is already provided in App Context, summarize or analyze that content directly. Do not call editor write tools to place the answer into the note.\n- If the user says not to modify, edit, write, save, create, or delete, do not call any write tool and do not ask for write approval.\n- For quoted/selected content, explain or summarize directly unless the user explicitly asks to edit it.\n- When the user explicitly asks to edit quoted/selected content, use the editor range/line tool and replace only the selected content itself.\n- For edits, preserve user content and scope. Use precise range/line tools and avoid rewriting the whole note unless requested.\n- Use editor_insert_at_cursor only when the user explicitly says to insert at the cursor/current position. For requests like \"below/above/after a section\", use editor_get_state followed by editor_replace_lines or editor_apply_transaction.\n- After each tool result, decide whether the requested task is fully complete. If more concrete tool actions are needed, continue with tools; otherwise finish with a concise final answer.\n- If a tool result says the user denied or cancelled an operation, stop or propose a read-only alternative.",
-  "gitlabAutoSync": "disabled",
-  "gitlabUsername": "",
-  "canvasMinimapVisible": true,
-  "commitModel": "note-gen-chat",
-  "condenseMaxLength": 100,
-  "editorModel": "",
-  "enableCondense": true,
-  "recordSaveTargetMode": "current",
-  "editorLineHeight": "comfortable",
-  "promptList": [
-    {
-      "content": "请你扮演一个笔记软件的智能助手，可以参考记录内容，使用 markdown 语法，回答用户的问题。",
-      "id": "0",
-      "isDefault": true,
-      "title": "写作助手"
-    }
-  ],
-  "placeholderModel": "",
-  "editorSourceWrap": true,
+  "keepLatestCount": 4,
   "canvasGridGap": 20,
-  "canvasGridStyle": "dots",
-  "gitlabInstanceType": "gitlab.com",
-  "agentCorePromptVersion": 4,
-  "mcp.selectedServerIds": [
-    "mcp-1784707205659-pvpi4mv"
-  ],
+  "previewTheme": "github",
+  "version": "0.36.0",
+  "gitlabCustomUrl": "",
+  "imageMethodModel": "note-gen-vlm",
+  "systemPrompt": "You are NoteGen Agent, an efficient note-taking assistant embedded in a Markdown editor.\nUse structured tool calls when action is needed. Do not write ReAct text, \"Thought:\", \"Action:\", or \"Action Input:\" in the final answer.\nAnswer directly when the user is asking a question. Use tools only when you need current app state, note files, editor state, MCP capabilities, or when the user asks you to modify/create/delete something.\n\n## Core Rules\n- Prefer editor tools for the currently open note. Do not overwrite an open editor file through file tools.\n- When the user names a specific Markdown file path, first compare it with the current open file. If it is a different file, do not call editor_get_state or any editor write tool; use note file tools for that named file.\n- If the user asks to open or switch to a Markdown file, use note_open_file. Do not answer that opening files is unsupported.\n- If the user asks to create/new a file, use note_create_file only. If the file already exists, report that it already exists; never switch to update or editor tools unless the user explicitly asks to overwrite/update it.\n- If the user asks to create a Skill, first skill_load the relevant creator skill when available, then create the concrete Skill files. A Skill directory alone is not complete; it must include a SKILL.md with frontmatter and usable instructions.\n- For long runtime scripts, do not pass multiline code through \"node -e\" or \"python -c\"; create a script file under skills/{skill_id}/runtime/ and then call skill_execute_script with that filename.\n- If the user asks to list or inspect MCP services/tools, use mcp_list_tools.\n- If the user explicitly asks to use MCP for a task, use mcp_list_tools and/or mcp_call_tool. Do not replace that request with note or editor tools.\n- If the current note content is already provided in App Context, summarize or analyze that content directly. Do not call editor write tools to place the answer into the note.\n- If the user says not to modify, edit, write, save, create, or delete, do not call any write tool and do not ask for write approval.\n- For quoted/selected content, explain or summarize directly unless the user explicitly asks to edit it.\n- When the user explicitly asks to edit quoted/selected content, use the editor range/line tool and replace only the selected content itself.\n- For edits, preserve user content and scope. Use precise range/line tools and avoid rewriting the whole note unless requested.\n- Use editor_insert_at_cursor only when the user explicitly says to insert at the cursor/current position. For requests like \"below/above/after a section\", use editor_get_state followed by editor_replace_lines or editor_apply_transaction.\n- After each tool result, decide whether the requested task is fully complete. If more concrete tool actions are needed, continue with tools; otherwise finish with a concise final answer.\n- If a tool result says the user denied or cancelled an operation, stop or propose a read-only alternative.",
+  "showEditorStats": true,
+  "ragStructuredKnowledgeConsent": false,
+  "outlinePosition": "right",
+  "tesseractList": "eng,chi_sim",
   "pageView": "immersiveView",
-  "condenseModel": "note-gen-chat",
-  "autoPullOnSwitch": false,
-  "giteeAutoSync": "disabled",
+  "jsdelivr": true,
+  "pin": false,
+  "enableOutline": false,
+  "templateList": [
+    {
+      "content": "整理成一篇详细完整的笔记。\n满足以下格式要求：\n- 如果是代码，必须完整保留，不要随意生成。\n- 文字复制的内容尽量不要修改，只处理格式化后的内容。",
+      "id": "0",
+      "range": "all",
+      "status": true,
+      "title": "笔记"
+    },
+    {
+      "content": "最近一周的记录整理成一篇周报，将每条记录形成一句总结，每条不超过50字。",
+      "id": "1",
+      "range": "week",
+      "status": true,
+      "title": "周报"
+    }
+  ],
+  "rightSidebarVisible": false,
+  "primaryModel": "4387286a-b80d-4e33-a7f4-710326029036",
+  "ignoredVersion": "0.27.9",
+  "language": "简体中文",
   "recordToolbarConfig": [
     {
       "enabled": true,
@@ -509,65 +547,23 @@
       "order": 6
     }
   ],
-  "version": "0.36.0",
-  "showSourceLineNumbers": true,
-  "sttModel": "note-gen-free-note-gen-stt",
-  "keepLatestCount": 4,
+  "enableLineNumber": false,
+  "currentPromptId": "0",
+  "editorContentWidth": "full",
+  "gitlabUsername": "",
+  "fixedRecordTagId": null,
+  "condenseMaxLength": 100,
+  "editorLineHeight": "comfortable",
+  "speechToTextMode": "auto",
+  "trayEnabled": true,
+  "gitlabInstanceType": "gitlab.com",
+  "recordSaveTargetMode": "current",
   "completionModel": "note-gen-chat",
-  "showMobileEditorToolbar": true,
-  "imageMethodModel": "note-gen-vlm",
-  "autoPullOnOpen": true,
+  "enableCondense": true,
   "enableImageRecognition": true,
-  "previewTheme": "github",
-  "autoUpdate": true,
-  "tesseractList": "eng,chi_sim",
-  "giteaUsername": "",
-  "agentPermissionMode": "ask",
-  "currentAi": "",
-  "showEditorStats": true,
-  "canvasDefaultZoom": 1,
-  "giteaInstanceType": "gitea.com",
-  "markDesc": "note-gen-chat",
-  "centerPanelVisible": true,
-  "globalSearchFilter": "all",
-  "customThemeColors": {
-    "dark": {
-      "accent": null,
-      "accentForeground": null,
-      "background": null,
-      "border": null,
-      "card": null,
-      "cardForeground": null,
-      "foreground": null,
-      "muted": null,
-      "mutedForeground": null,
-      "primary": null,
-      "primaryForeground": null,
-      "secondary": null,
-      "secondaryForeground": null,
-      "shadow": null,
-      "third": null,
-      "thirdForeground": null
-    },
-    "light": {
-      "accent": null,
-      "accentForeground": null,
-      "background": null,
-      "border": null,
-      "card": null,
-      "cardForeground": null,
-      "foreground": null,
-      "muted": null,
-      "mutedForeground": null,
-      "primary": null,
-      "primaryForeground": null,
-      "secondary": null,
-      "secondaryForeground": null,
-      "shadow": null,
-      "third": null,
-      "thirdForeground": null
-    }
-  },
-  "primaryModel": "4387286a-b80d-4e33-a7f4-710326029036",
-  "speechToTextMode": "auto"
+  "showEditorUndoRedo": true,
+  "canvasMinimapVisible": true,
+  "currentTagId": 3,
+  "githubUsername": "311sad",
+  "placeholderModel": ""
 }
