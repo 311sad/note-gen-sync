@@ -1,25 +1,13 @@
-# 前端
+&nbsp;
 
-1.ui-ux pro max
+ui-ux pro max  前端构建技能
 
-[UI/UX Pro Max | AI 全能设计技能教程](https://ui.cod.ndjp.net/)
+ponytail   **极简主义老法师**，优化agent的多动症（多余输出），使代码变得简洁
 
-一个专为 AI 编码助手打造的可搜索设计数据库
+mattpocock/skills  用**严肃的传统软件工程方法学（Real Engineering）来约束和引导 AI Agen**
 
-# 全局安装 CLI 工具
+coreyhaines31/marketingskills  市场营销技能
 
-npm install -g uipro-cli
+microsoft/markitdown  多模态转MD工具，适合RAG使用
 
-# 进入你的项目目录
-
-cd /path/to/your/project
-
-# 为指定 AI 助手安装技能
-
-uipro init --ai claude      # Claude Code
-uipro init --ai cursor      # Cursor
-uipro init --ai windsurf    # Windsurf
-uipro init --ai antigravity # Antigravity (.agent + .shared)
-uipro init --ai copilot     # GitHub Copilot
-uipro init --ai kiro        # Kiro
-uipro init --ai all         # 所有 AI 助手
+`ksglu/context-mode` agent上下文压缩工具，适合应对冗余日志输出，有效延长对话与降低token消耗
