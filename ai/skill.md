@@ -1,5 +1,7 @@
 &nbsp;
 
+**sickn33/agentic-awesome-skills**  优秀的ai技能库，包含多个方面模块的skills，需要使用时安装对应模块包
+
 ui-ux pro max  前端构建技能
 
 ponytail   **极简主义老法师**，优化agent的多动症（多余输出），使代码变得简洁
