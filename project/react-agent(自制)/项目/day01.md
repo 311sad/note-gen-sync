@@ -8,20 +8,22 @@
 
   我在这里留给自己几个问题，等着明天的自己去回答：
 
-1. 调用文件的流程是什么？  
+1. 调用文件的流程是什么？
+
 就是调用工具的过程,从读取→写入
 2. 如何使用命令行工具的？使用的函数是什么？参数是什么？在其它操作系统也一样吗？  
 
-  ```python
-  subprocess.run(
-                  cmd,
-                  shell=True,
-                  cwd=str(sandbox_dir),
-                  capture_output=True,
-                  text=False,
-                  timeout=30
-              )
-  ```
+```python
+subprocess.run(
+                cmd,
+                shell=True,
+                cwd=str(sandbox_dir),
+                capture_output=True,
+                text=False,
+                timeout=30
+            )
+```
+
   固定返回三个字段:exitcode,stdout,stderr
 3. agent有个step步骤，这是怎么实现的？
 4. 沙箱与安全审计的原理？
@@ -29,10 +31,10 @@
 6. 这个agent有将错误信息返回重试的机制，这个机制是什么样的？有没有重试限制？没有的话死循环怎么办？
   后面我还将为这个agent添加几个功能：
 
-- [ ] 使用/ 可以唤出skill列表，就和antigravity一样
-- [ ] 加一个日志打印，或专门一个日志排查页面
-- [ ] token消耗量监控，或者其它数据的监控
+- [x] 使用/ 可以唤出skill列表，就和antigravity一样
+- [x] 加一个日志打印，或专门一个日志排查页面
+- [x] token消耗量监控，或者其它数据的监控
 - [ ] 回答兜底策略，超时限制
-- [ ] 流式打字输出
+- [x] 流式打字输出
 
 算了，先把基本实现代码看一遍再说吧
