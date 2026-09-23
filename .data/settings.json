@@ -6,17 +6,17 @@
   "recordToolbarConfig": [
     {
       "enabled": true,
-      "id": "recording",
+      "id": "scan",
       "order": 0
     },
     {
       "enabled": true,
-      "id": "scan",
+      "id": "image",
       "order": 1
     },
     {
       "enabled": true,
-      "id": "image",
+      "id": "recording",
       "order": 2
     },
     {
