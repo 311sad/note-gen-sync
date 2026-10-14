@@ -6,7 +6,7 @@
   "gitlabInstanceType": "gitlab.com",
   "giteaUsername": "",
   "canvasGridGap": 20,
-  "editorViewMode": "visual",
+  "editorViewMode": "source",
   "codeTheme": "github",
   "recordTextSize": "sm",
   "keepLatestCount": 4,
@@ -26,7 +26,7 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791966221732-h477fmgfj",
+        "activeTabId": "1791968694744-a28qzetpn",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
@@ -34,7 +34,9 @@
           "1791950814311-20gqdq0qd",
           "1791951102506-jofo8lzqm",
           "1791959019001-h6i1gbtuw",
-          "1791966221732-h477fmgfj"
+          "1791967085522-22ebvsf41",
+          "1791967105915-m2kqin9au",
+          "1791968694744-a28qzetpn"
         ]
       }
     },
@@ -138,8 +140,8 @@
       {
         "isFolder": false,
         "kind": "file",
-        "name": "Untitled.md",
-        "path": "Untitled.md"
+        "name": "问自答.md",
+        "path": "问自答.md"
       },
       {
         "isFolder": false,
@@ -512,9 +514,57 @@
         "kind": "file",
         "name": "1.采购合同公告附件_20261014_162300.md",
         "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1.采购合同公告附件_20261014_162300.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "1.采购合同公告附件_20261014_162300.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1.采购合同公告附件_20261014_162300.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "Untitled.md",
+        "path": "project/rag/合同转换/Untitled.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "问自答.md",
+        "path": "问自答.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261014_170042.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261014_170042.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "问自答.md",
+        "path": "问自答.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261014_170042.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261014_170042.md"
       }
     ],
-    "navigationIndex": 78,
+    "navigationIndex": 86,
     "root": {
       "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
       "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
