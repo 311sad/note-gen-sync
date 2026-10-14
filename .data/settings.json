@@ -6,7 +6,7 @@
   "gitlabInstanceType": "gitlab.com",
   "giteaUsername": "",
   "canvasGridGap": 20,
-  "editorViewMode": "visual",
+  "editorViewMode": "source",
   "codeTheme": "github",
   "recordTextSize": "sm",
   "keepLatestCount": 4,
