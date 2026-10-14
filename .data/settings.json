@@ -6,7 +6,7 @@
   "gitlabInstanceType": "gitlab.com",
   "giteaUsername": "",
   "canvasGridGap": 20,
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "codeTheme": "github",
   "recordTextSize": "sm",
   "keepLatestCount": 4,
@@ -26,11 +26,13 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791950529341-i35hzt2w2",
+        "activeTabId": "1791951102506-jofo8lzqm",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
-          "1791950685761-dganw3f75"
+          "1791950685761-dganw3f75",
+          "1791950814311-20gqdq0qd",
+          "1791951102506-jofo8lzqm"
         ]
       }
     },
@@ -472,9 +474,21 @@
         "kind": "file",
         "name": "1_20261014_114925.md",
         "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1_20261014_114925.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "1.采购合同公告附件_20261014_120630.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1.采购合同公告附件_20261014_120630.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
       }
     ],
-    "navigationIndex": 72,
+    "navigationIndex": 74,
     "root": {
       "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
       "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
