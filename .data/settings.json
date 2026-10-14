@@ -6,7 +6,7 @@
   "gitlabInstanceType": "gitlab.com",
   "giteaUsername": "",
   "canvasGridGap": 20,
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "codeTheme": "github",
   "recordTextSize": "sm",
   "keepLatestCount": 4,
@@ -26,11 +26,12 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791950529341-i35hzt2w2",
+        "activeTabId": "1791950685761-dganw3f75",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
-          "1791950579247-ckjorages"
+          "1791950579247-ckjorages",
+          "1791950685761-dganw3f75"
         ]
       }
     },
@@ -454,9 +455,15 @@
         "kind": "file",
         "name": "1_20261014_114925.md",
         "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1_20261014_114925.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "README.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/README.md"
       }
     ],
-    "navigationIndex": 69,
+    "navigationIndex": 70,
     "root": {
       "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
       "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
