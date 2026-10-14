@@ -26,11 +26,10 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791950685761-dganw3f75",
+        "activeTabId": "1791950529341-i35hzt2w2",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
-          "1791950579247-ckjorages",
           "1791950685761-dganw3f75"
         ]
       }
@@ -461,9 +460,21 @@
         "kind": "file",
         "name": "README.md",
         "path": "D:/project/agentDemo/rag/multimodal_ingest/README.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "1.采购合同公告附件_20261014_114555.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1.采购合同公告附件_20261014_114555.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "1_20261014_114925.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/1_20261014_114925.md"
       }
     ],
-    "navigationIndex": 70,
+    "navigationIndex": 72,
     "root": {
       "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
       "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
