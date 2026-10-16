@@ -39,7 +39,7 @@
       "thirdForeground": null
     }
   },
-  "editorViewMode": "visual",
+  "editorViewMode": "source",
   "inspirationModel": "note-gen-chat",
   "editorShortcuts": [
     {
@@ -246,7 +246,7 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791951102506-jofo8lzqm",
+        "activeTabId": "1792133953736-8c5gka0ug",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
@@ -255,35 +255,12 @@
           "1791951102506-jofo8lzqm",
           "1791959019001-h6i1gbtuw",
           "1791967105915-m2kqin9au",
-          "1792118406585-t2u2k0tb5"
+          "1792118406585-t2u2k0tb5",
+          "1792133953736-8c5gka0ug"
         ]
       }
     },
     "navigationHistory": [
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "1.md",
-        "path": "project/rag/合同转换/1.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "resume_project_v2.md",
-        "path": "D:/project/agentDemo/actAgent/actagent_v2/docs/05_retrospective/resume_project_v2.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "记录.md",
-        "path": "D:/project/agentDemo/rag/记录.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "1.md",
-        "path": "project/rag/合同转换/1.md"
-      },
       {
         "isFolder": false,
         "kind": "file",
@@ -859,6 +836,30 @@
         "kind": "file",
         "name": "3.md",
         "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "4.md",
+        "path": "project/rag/合同转换/4.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261016_145236.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261016_145236.md"
       }
     ],
     "navigationIndex": 99,
