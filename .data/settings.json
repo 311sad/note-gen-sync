@@ -39,7 +39,7 @@
       "thirdForeground": null
     }
   },
-  "editorViewMode": "source",
+  "editorViewMode": "visual",
   "inspirationModel": "note-gen-chat",
   "editorShortcuts": [
     {
@@ -246,7 +246,7 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1792117292984-h06ydv5jc",
+        "activeTabId": "1792118406585-t2u2k0tb5",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
@@ -255,17 +255,12 @@
           "1791951102506-jofo8lzqm",
           "1791959019001-h6i1gbtuw",
           "1791967105915-m2kqin9au",
-          "1792117292984-h06ydv5jc"
+          "1792117292984-h06ydv5jc",
+          "1792118406585-t2u2k0tb5"
         ]
       }
     },
     "navigationHistory": [
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "GitHub项目.md",
-        "path": "GitHub项目.md"
-      },
       {
         "isFolder": false,
         "kind": "file",
@@ -859,6 +854,12 @@
         "kind": "file",
         "name": "合同_20261016_100500.md",
         "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261016_100500.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "4.md",
+        "path": "project/rag/合同转换/4.md"
       }
     ],
     "navigationIndex": 99,
