@@ -39,7 +39,7 @@
       "thirdForeground": null
     }
   },
-  "editorViewMode": "visual",
+  "editorViewMode": "source",
   "inspirationModel": "note-gen-chat",
   "editorShortcuts": [
     {
@@ -246,7 +246,7 @@
     "activeGroupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
     "groups": {
       "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9": {
-        "activeTabId": "1791951102506-jofo8lzqm",
+        "activeTabId": "1792117292984-h06ydv5jc",
         "id": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
         "tabIds": [
           "1791950529341-i35hzt2w2",
@@ -254,95 +254,12 @@
           "1791950814311-20gqdq0qd",
           "1791951102506-jofo8lzqm",
           "1791959019001-h6i1gbtuw",
-          "1791967105915-m2kqin9au"
+          "1791967105915-m2kqin9au",
+          "1792117292984-h06ydv5jc"
         ]
       }
     },
     "navigationHistory": [
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "拟添加功能.md",
-        "path": "project/react-agent(自制)/拟添加功能.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "day01.md",
-        "path": "project/react-agent(自制)/项目/day01.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "day08.md",
-        "path": "project/react-agent(自制)/项目/day08.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "day09.md",
-        "path": "project/react-agent(自制)/项目/day09.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "README.md",
-        "path": "C:/Users/13085/Downloads/northwind-SQLite3-0.1.0/northwind-SQLite3-0.1.0/README.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "day09.md",
-        "path": "project/react-agent(自制)/项目/day09.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "day10.md",
-        "path": "project/react-agent(自制)/项目/day10.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "NORTHWIND_TEST_BENCHMARK.md",
-        "path": "D:/project/agentDemo/actAgent/actagent_v2/test/NORTHWIND_TEST_BENCHMARK.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "growth_log.md",
-        "path": "D:/project/agentDemo/actAgent/actagent_v2/docs/growth_log.md"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "NORTHWIND_TEST_BENCHMARK.md",
-        "path": "D:/project/agentDemo/actAgent/actagent_v2/test/NORTHWIND_TEST_BENCHMARK.md"
-      },
-      {
-        "isFolder": true,
-        "kind": "file",
-        "name": "实习",
-        "path": "实习"
-      },
-      {
-        "isFolder": true,
-        "kind": "file",
-        "name": "pi项目阅读",
-        "path": "project/pi项目阅读"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "project/pi项目阅读/",
-        "path": "project/pi项目阅读/"
-      },
-      {
-        "isFolder": false,
-        "kind": "file",
-        "name": "agent.md",
-        "path": "project/pi项目阅读/agent.md"
-      },
       {
         "isFolder": false,
         "kind": "file",
@@ -816,9 +733,135 @@
         "kind": "file",
         "name": "3.md",
         "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "README.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/README.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261014_170042.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261014_170042.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "问自答.md",
+        "path": "问自答.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "问自答.md",
+        "path": "问自答.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261015_143054.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261015_143054.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261015_163532.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261015_163532.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261015_143054.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261015_143054.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261014_170042.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261014_170042.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "问自答.md",
+        "path": "问自答.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "3.md",
+        "path": "project/rag/合同转换/3.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "日志.md",
+        "path": "project/rag/合同转换/日志.md"
+      },
+      {
+        "isFolder": false,
+        "kind": "file",
+        "name": "合同_20261016_100500.md",
+        "path": "D:/project/agentDemo/rag/multimodal_ingest/outputs/合同_20261016_100500.md"
       }
     ],
-    "navigationIndex": 92,
+    "navigationIndex": 99,
     "root": {
       "groupId": "editor-group-aa0dbbb1-517b-49a5-9e3c-71ff6def22c9",
       "id": "editor-node-32ab3984-f6af-4e58-ae37-268b98674992",
