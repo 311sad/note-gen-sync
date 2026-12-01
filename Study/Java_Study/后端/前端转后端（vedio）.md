@@ -73,3 +73,5 @@ explain是关系型数据库分析SQL查询的执行效果的命令
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/92107807-bfb6-4a6a-b4e9-4938927ad841.png)
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/acff8135-056a-4006-b7ca-88a4f9f35dfe.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/482c1855-aad7-47b4-9218-484914b96d52.png)
