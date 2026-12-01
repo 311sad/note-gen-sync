@@ -104,4 +104,6 @@ explain是关系型数据库分析SQL查询的执行效果的命令
 
 ==比较的是对象内存地址（引用），equal比较的是对象的值
 
-![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/1c044904-a6f5-4f1b-aa35-1ec3ba3c7d79.png)
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/854dcd5c-c776-40a1-9269-303d9fd944d4.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/5d8e1f4d-89df-445c-bf57-55287b0abe45.png)
