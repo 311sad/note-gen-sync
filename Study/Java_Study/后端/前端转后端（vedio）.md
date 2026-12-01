@@ -65,3 +65,5 @@ RBAC 权限控制系统
 **冒烟测试**：简单测试核心功能，判断是否有严重缺陷。  **回归测试**：修改代码后跑回归测试，主要看历史功能是否被破坏（旧功能是否还能用）
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d4274b48-bfce-4314-9147-0a00d37b858b.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/6e43707a-1276-4c90-b2fc-fd3105b93343.png)
