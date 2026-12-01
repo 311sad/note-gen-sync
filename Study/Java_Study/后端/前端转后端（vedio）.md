@@ -67,3 +67,5 @@ RBAC 权限控制系统
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/d4274b48-bfce-4314-9147-0a00d37b858b.png)
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/6e43707a-1276-4c90-b2fc-fd3105b93343.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/92107807-bfb6-4a6a-b4e9-4938927ad841.png)
