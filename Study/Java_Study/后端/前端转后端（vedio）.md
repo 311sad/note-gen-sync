@@ -99,3 +99,5 @@ explain是关系型数据库分析SQL查询的执行效果的命令
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/afff48e9-a527-4753-8f7a-13793d9b28da.png)
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/55e52eb6-3036-4aeb-9f7e-2422a13d6f12.png)
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/48988490-0e8f-4e3d-a206-880c87c1d3a4.png)
