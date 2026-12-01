@@ -101,3 +101,5 @@ explain是关系型数据库分析SQL查询的执行效果的命令
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/55e52eb6-3036-4aeb-9f7e-2422a13d6f12.png)
 
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/48988490-0e8f-4e3d-a206-880c87c1d3a4.png)
+
+==比较的是对象内存地址（引用），equal比较的是对象的值
