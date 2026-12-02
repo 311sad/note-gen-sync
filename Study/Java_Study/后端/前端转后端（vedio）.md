@@ -2,6 +2,8 @@
 
 思维导图见xmind文件
 
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/0e622b1a-5573-4922-904f-66c602031a5d.png)
+
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/9395baa6-7d87-4bcf-8dd6-9bd057bdee3b.png)
 
 后端的完整请求：
