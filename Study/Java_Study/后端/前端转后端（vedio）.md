@@ -1,5 +1,7 @@
 ## 后端编码流程
 
+思维导图见xmind文件
+
 ![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/9395baa6-7d87-4bcf-8dd6-9bd057bdee3b.png)
 
 后端的完整请求：
