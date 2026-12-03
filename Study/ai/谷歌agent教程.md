@@ -8,6 +8,8 @@
 
 比对方式：**规则正则匹配**、代码断言测试、**LLM-as-Judge**、语义相似度匹配
 
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/c6c1cbfb-6581-430b-a93e-45359dfbad30.png)
+
 Comparator：对比参考答案与真实回答。
 
 Checker：检查模型回答是否符合需求（比如餐厅推荐agent，根据不同人群需求推荐餐厅，检查推荐的餐厅是否符合需求），即根据**需求评估生成效果**。
