@@ -61,3 +61,5 @@ Checker：检查模型回答是否符合需求（比如餐厅推荐agent，根�
 ## 第四章  图工程的使用
 
 图工作流：就是LangGraph，可以以agent、工具、LLM或逻辑函数作为节点，以条件判断作为边
+
+![image.png](https://cdn.jsdelivr.net/gh/311sad/1@main/34c132f3-e437-4dd5-902e-ea15b89e2a62.png)
